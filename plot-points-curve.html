@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Points to a Curve — Plotting y = f(x)</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1:      #fcfcfb;
+    --page:           #f9f9f7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --muted:          #898781;
+    --grid:           #e1e0d9;
+    --axis:           #c3c2b7;
+    --border:         rgba(11,11,11,0.10);
+    --series-1:       #2a78d6;   /* points & curve */
+    --accent:         #eb6834;   /* latest point highlight */
+    --row-highlight:  rgba(235,104,52,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1:      #1a1a19;
+      --page:           #0d0d0d;
+      --text-primary:   #ffffff;
+      --text-secondary: #c3c2b7;
+      --muted:          #898781;
+      --grid:           #2c2c2a;
+      --axis:           #383835;
+      --border:         rgba(255,255,255,0.10);
+      --series-1:       #3987e5;
+      --accent:         #d95926;
+      --row-highlight:  rgba(217,89,38,0.16);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page);
+    color: var(--text-primary);
+    padding: 20px;
+    min-height: 100vh;
+  }
+  .app { max-width: 1060px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 650; margin-bottom: 2px; }
+  .subtitle { color: var(--text-secondary); font-size: 13.5px; margin-bottom: 14px; }
+
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
+  }
+  .controls label { font-size: 12.5px; color: var(--text-secondary); }
+  select, button {
+    font: inherit; font-size: 13.5px; color: var(--text-primary);
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer;
+  }
+  select:hover, button:hover { border-color: var(--muted); }
+  button.primary { background: var(--series-1); color: #fff; border-color: transparent; font-weight: 600; min-width: 84px; }
+  .slider-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 220px; }
+  input[type=range] { flex: 1; accent-color: var(--series-1); cursor: pointer; }
+  .step-label { font-size: 12.5px; color: var(--text-secondary); min-width: 118px; text-align: right; font-variant-numeric: tabular-nums; }
+  .chk { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--text-secondary); cursor: pointer; user-select: none; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr); gap: 12px; }
+  @media (max-width: 780px) { .layout { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+  }
+  .plot-panel { padding: 8px; position: relative; }
+  svg { display: block; width: 100%; height: auto; }
+
+  .side { display: flex; flex-direction: column; gap: 12px; }
+  .working {
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .working .wk-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+  .working .wk-line { font-size: 17px; font-weight: 600; min-height: 24px; }
+  .working .wk-line .hl { color: var(--accent); }
+  .working .wk-note { font-size: 12.5px; color: var(--text-secondary); margin-top: 6px; min-height: 32px; line-height: 1.45; }
+
+  .table-panel { padding: 10px 12px 12px; }
+  .table-panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-size: 11.5px; color: var(--muted); font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--grid); }
+  td { padding: 4.5px 8px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+  tr.pending td { color: transparent; }
+  tr.pending td:first-child { color: var(--grid); }
+  tr.pending td:nth-child(2) { color: var(--muted); }
+  tr.pending td .pt { color: transparent; }
+  tr.done td { color: var(--text-primary); }
+  tr.current td { background: var(--row-highlight); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  td .pt { color: var(--series-1); font-weight: 600; }
+  tr.current td .pt { color: var(--accent); }
+
+  .tooltip {
+    position: absolute; pointer-events: none; z-index: 5;
+    background: var(--text-primary); color: var(--page);
+    font-size: 12px; font-weight: 600; padding: 4px 8px;
+    border-radius: 6px; transform: translate(-50%, -135%);
+    white-space: nowrap; opacity: 0; transition: opacity 0.12s;
+  }
+
+  .foot { margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+  /* SVG element styling */
+  .gridline { stroke: var(--grid); stroke-width: 1; }
+  .axisline { stroke: var(--axis); stroke-width: 1.5; }
+  .ticktext { fill: var(--muted); font-size: 11px; font-family: system-ui, sans-serif; }
+  .axname  { fill: var(--text-secondary); font-size: 12px; font-weight: 600; font-style: italic; }
+  .guide { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; }
+  .guide.hot { stroke: var(--accent); }
+  .guidelabel { font-size: 11.5px; font-weight: 700; }
+  .curve { stroke: var(--series-1); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+  .dot { fill: var(--series-1); }
+  .dot.hot { fill: var(--accent); }
+  .dot-ring { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0.55; }
+  .dot-halo { fill: transparent; cursor: pointer; } /* big hit target */
+</style>
+</head>
+<body class="viz-root">
+<div class="app">
+  <h1>From Points to a Curve</h1>
+  <p class="subtitle">A graph is built from pairs (x, f(x)). Plot the points one at a time, then draw the smooth curve that passes through them.</p>
+
+  <div class="controls">
+    <label for="fnSelect">Function</label>
+    <select id="fnSelect" aria-label="Choose function"></select>
+    <button class="primary" id="playBtn">▶ Play</button>
+    <button id="resetBtn">Reset</button>
+    <div class="slider-wrap">
+      <input type="range" id="stepSlider" min="0" max="11" value="0" step="1" aria-label="Step through points">
+      <span class="step-label" id="stepLabel">Start — axes only</span>
+    </div>
+    <label class="chk"><input type="checkbox" id="keepGuides"> keep dotted guides</label>
+  </div>
+
+  <div class="layout">
+    <div class="panel plot-panel">
+      <svg id="plot" viewBox="0 0 640 480" role="img" aria-label="Coordinate plane where points of the chosen function are plotted one by one and then connected by a smooth curve"></svg>
+      <div class="tooltip" id="tooltip"></div>
+    </div>
+
+    <div class="side">
+      <div class="working">
+        <div class="wk-title">Current step</div>
+        <div class="wk-line" id="workLine">Press ▶ Play or drag the slider</div>
+        <div class="wk-note" id="workNote">Each step substitutes one x-value into the function to get a y-value — that pair becomes one point on the plane.</div>
+      </div>
+
+      <div class="panel table-panel">
+        <h2>Table of values</h2>
+        <table id="valTable">
+          <thead><tr><th>#</th><th>x</th><th>f(x)</th><th>point</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">Dotted lines show how each point is located: go along the x-axis to x, then up (or down) to the height f(x). The curve is simply <em>all</em> such points, not just the ten sampled here.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- helpers ----------
+  const fmt = v => {
+    if (!isFinite(v)) return '–';
+    const r = Math.round(v * 1000) / 1000;
+    return (Object.is(r, -0) ? 0 : r).toString();
+  };
+  const fx = x => (x < 0 ? `(${fmt(x)})` : fmt(x));
+
+  // ---------- function definitions ----------
+  const FUNCS = {
+    sq: {
+      label: 'y = x²',
+      f: x => x * x,
+      xs: [0, 1, -1, 2, -2, 3, -3, 4, -4, 5],
+      work: x => `f(${fmt(x)}) = ${fx(x)}² = ${fmt(x * x)}`,
+      note: (x, i, xs) => {
+        if (x === 0) return 'Start at the origin: 0² = 0.';
+        if (x < 0 && xs.includes(-x)) return `Same height as x = ${fmt(-x)}: squaring removes the sign, so f(−x) = f(x). The parabola is symmetric about the y-axis.`;
+        return 'Squaring grows fast: each step right climbs more than the last.';
+      },
+      summary: 'The smooth curve through all points (x, x²) is a parabola — symmetric, with its lowest point at the origin.'
+    },
+    cube: {
+      label: 'y = x³',
+      f: x => x * x * x,
+      xs: [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 2.5],
+      work: x => `f(${fmt(x)}) = ${fx(x)}³ = ${fmt(x ** 3)}`,
+      note: (x, i, xs) => {
+        if (x === 0) return 'Start at the origin: 0³ = 0.';
+        if (x < 0 && xs.includes(-x)) return `Opposite height to x = ${fmt(-x)}: cubing keeps the sign, so f(−x) = −f(x). The curve has point symmetry through the origin.`;
+        return 'Cubing a small number shrinks it (0.5³ = 0.125); cubing a number above 1 grows it fast.';
+      },
+      summary: 'The curve through (x, x³) rises through the origin — flat near zero, steep at the ends, symmetric through the origin (not the y-axis).'
+    },
+    sqrt: {
+      label: 'y = √x',
+      f: x => Math.sqrt(x),
+      xlo: 0,
+      xs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      work: x => `f(${fmt(x)}) = √${fmt(x)} = ${fmt(Math.sqrt(x))}`,
+      note: (x) => {
+        if (x === 0) return 'Start at the origin. Note there is nothing to the left: √x is not a real number for x < 0.';
+        if (Number.isInteger(Math.sqrt(x))) return `A perfect square: √${fmt(x)} is exactly ${fmt(Math.sqrt(x))}.`;
+        return 'Between perfect squares the value is irrational — the table shows a rounded decimal.';
+      },
+      summary: 'The curve climbs quickly at first, then flattens — the mirror image of y = x² (for x ≥ 0), reflected across the line y = x.'
+    },
+    sin: {
+      label: 'y = sin x',
+      f: x => Math.sin(x),
+      xs: [0, 1, -1, 2, -2, 3, -3, 4, -4, 5],
+      work: x => `f(${fmt(x)}) = sin ${fx(x)} = ${fmt(Math.sin(x))}`,
+      note: (x, i, xs) => {
+        if (x === 0) return 'Start at the origin: sin 0 = 0. Here x is measured in radians.';
+        if (x < 0 && xs.includes(-x)) return `Opposite height to x = ${fmt(-x)}: sin(−x) = −sin(x), like x³.`;
+        return 'Every output stays between −1 and 1 — sine is bounded, unlike the others.';
+      },
+      summary: 'The curve through (x, sin x) is a wave — it oscillates forever between −1 and 1 instead of running off to infinity.'
+    },
+    exp: {
+      label: 'y = eˣ',
+      f: x => Math.exp(x),
+      xs: [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 2.5],
+      work: x => `f(${fmt(x)}) = e<sup>${fmt(x)}</sup> = ${fmt(Math.exp(x))}`,
+      note: (x) => {
+        if (x === 0) return 'e⁰ = 1 — every exponential passes through (0, 1), not the origin.';
+        if (x < 0) return 'A negative exponent means division: the value shrinks toward 0 but never reaches it — the x-axis is a horizontal asymptote.';
+        return `Each step of +1 in x multiplies y by e ≈ 2.718 — that multiplying (not adding) is what makes exponential growth explode.`;
+      },
+      summary: 'A J-shaped growth curve: nearly flat along the x-axis on the left (asymptote), through (0, 1), then climbing faster and faster — equal steps in x multiply y by the same factor.'
+    },
+    abs: {
+      label: 'y = |x|',
+      f: x => Math.abs(x),
+      xs: [0, 1, -1, 2, -2, 3, -3, 4, -4, 5],
+      work: x => `f(${fmt(x)}) = |${fmt(x)}| = ${fmt(Math.abs(x))}`,
+      note: (x, i, xs) => {
+        if (x === 0) return 'Start at the origin — but watch this point: the two halves of the graph will meet here at a sharp corner.';
+        if (x < 0 && xs.includes(-x)) return `Same height as x = ${fmt(-x)}: |−x| = |x|, symmetric like x². But compare the heights — they grow in a straight line, not a curve.`;
+        return 'For positive x, |x| is just x — the right half is the straight line y = x.';
+      },
+      summary: 'A V shape: two straight lines (y = −x and y = x) meeting at the origin. Symmetric like the parabola, but with a sharp corner at 0 instead of a smooth turn — the one graph here that is not smooth everywhere.'
+    },
+    log: {
+      label: 'y = ln x',
+      f: x => Math.log(x),
+      xlo: 0.05,
+      xs: [1, 0.5, 2, 3, 4, 5, 6, 7, 8, 9],
+      work: x => `f(${fmt(x)}) = ln ${fmt(x)} = ${fmt(Math.log(x))}`,
+      note: (x) => {
+        if (x === 1) return 'Start here: ln 1 = 0 — every logarithm passes through (1, 0). (ln is the natural log, base e.)';
+        if (x < 1) return 'Inputs between 0 and 1 give negative outputs, and the curve plunges toward the vertical asymptote at x = 0. There are no points at all for x ≤ 0.';
+        if (Math.abs(x - Math.E) < 0.3) return `ln x asks “e to what power gives x?” — near x = e ≈ 2.718 the answer is near 1.`;
+        return 'The curve keeps rising forever, but ever more slowly — to gain +1 in height, x must be multiplied by e ≈ 2.718.';
+      },
+      summary: 'The mirror image of y = eˣ across the line y = x (they are inverse functions). It rises forever but ever more slowly, crosses at (1, 0), and dives to −∞ at the vertical asymptote x = 0.'
+    }
+  };
+
+  // ---------- layout constants ----------
+  const W = 640, H = 480, M = { l: 46, r: 18, t: 16, b: 34 };
+  const IW = W - M.l - M.r, IH = H - M.t - M.b;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+
+  // ---------- state ----------
+  let fnKey = 'sq';
+  let step = 0;           // 0 = axes only, 1..10 = points, 11 = curve
+  let playing = false;
+  let playTimer = null;
+  let sweepAnim = null;
+  let scale = null;       // {x0,x1,y0,y1,sx,sy}
+
+  // ---------- DOM ----------
+  const svg = document.getElementById('plot');
+  const fnSelect = document.getElementById('fnSelect');
+  const playBtn = document.getElementById('playBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const slider = document.getElementById('stepSlider');
+  const stepLabel = document.getElementById('stepLabel');
+  const keepGuides = document.getElementById('keepGuides');
+  const workLine = document.getElementById('workLine');
+  const workNote = document.getElementById('workNote');
+  const tbody = document.querySelector('#valTable tbody');
+  const tooltip = document.getElementById('tooltip');
+
+  for (const [k, def] of Object.entries(FUNCS)) {
+    const o = document.createElement('option');
+    o.value = k; o.textContent = def.label;
+    fnSelect.appendChild(o);
+  }
+
+  // ---------- scales ----------
+  function computeScale() {
+    const def = FUNCS[fnKey];
+    const xsAll = def.xs;
+    let x0 = Math.min(...xsAll), x1 = Math.max(...xsAll);
+    const xPad = (x1 - x0) * 0.08 || 1;
+    x0 -= xPad; x1 += xPad;
+    if (def.xlo !== undefined) x0 = Math.min(x0, -0.6); // restricted domain: show a sliver left of 0
+
+    // y-range from a dense sample of the curve over the visible domain
+    const lo = def.xlo !== undefined ? def.xlo : x0;
+    let ymin = Infinity, ymax = -Infinity;
+    for (let i = 0; i <= 200; i++) {
+      const x = lo + (x1 - lo) * i / 200;
+      const y = def.f(x);
+      if (isFinite(y)) { ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); }
+    }
+    ymin = Math.min(ymin, 0); ymax = Math.max(ymax, 0);
+    const yPad = (ymax - ymin) * 0.10 || 1;
+    let y0 = ymin - yPad, y1 = ymax + yPad;
+
+    const sx = x => M.l + (x - x0) / (x1 - x0) * IW;
+    const sy = y => M.t + (y1 - y) / (y1 - y0) * IH;
+    scale = { x0, x1, y0, y1, sx, sy };
+  }
+
+  function niceStep(range, target) {
+    const raw = range / target;
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    for (const m of [1, 2, 2.5, 5, 10]) if (raw <= m * mag) return m * mag;
+    return 10 * mag;
+  }
+
+  // ---------- SVG builders ----------
+  function el(name, attrs, parent) {
+    const n = document.createElementNS(SVGNS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(n);
+    return n;
+  }
+
+  function drawFrame() {
+    svg.innerHTML = '';
+    const { x0, x1, y0, y1, sx, sy } = scale;
+
+    const gGrid = el('g', {});
+    const gAxes = el('g', {});
+
+    // gridlines + ticks
+    const xs = niceStep(x1 - x0, 10), ys = niceStep(y1 - y0, 8);
+    for (let x = Math.ceil(x0 / xs) * xs; x <= x1 + 1e-9; x += xs) {
+      const X = sx(x);
+      el('line', { x1: X, y1: M.t, x2: X, y2: M.t + IH, class: 'gridline' }, gGrid);
+      if (Math.abs(x) > 1e-9)
+        el('text', { x: X, y: sy(0) + 15, 'text-anchor': 'middle', class: 'ticktext' }, gGrid).textContent = fmt(x);
+    }
+    for (let y = Math.ceil(y0 / ys) * ys; y <= y1 + 1e-9; y += ys) {
+      const Y = sy(y);
+      el('line', { x1: M.l, y1: Y, x2: M.l + IW, y2: Y, class: 'gridline' }, gGrid);
+      if (Math.abs(y) > 1e-9)
+        el('text', { x: sx(0) - 6, y: Y + 3.5, 'text-anchor': 'end', class: 'ticktext' }, gGrid).textContent = fmt(y);
+    }
+
+    // axes through the origin
+    el('line', { x1: M.l, y1: sy(0), x2: M.l + IW, y2: sy(0), class: 'axisline' }, gAxes);
+    el('line', { x1: sx(0), y1: M.t, x2: sx(0), y2: M.t + IH, class: 'axisline' }, gAxes);
+    el('text', { x: M.l + IW - 8, y: sy(0) - 7, 'text-anchor': 'end', class: 'axname' }, gAxes).textContent = 'x';
+    el('text', { x: sx(0) + 9, y: M.t + 12, class: 'axname' }, gAxes).textContent = 'y';
+    el('text', { x: sx(0) - 6, y: sy(0) + 15, 'text-anchor': 'end', class: 'ticktext' }, gAxes).textContent = '0';
+
+    // layer groups (order = paint order)
+    el('g', { id: 'gGuides' });
+    el('g', { id: 'gCurve' });
+    el('g', { id: 'gPoints' });
+  }
+
+  function curvePathD() {
+    const { x0, x1, sx, sy } = scale;
+    const def = FUNCS[fnKey];
+    const lo = def.xlo !== undefined ? def.xlo : x0;
+    let d = '';
+    for (let i = 0; i <= 240; i++) {
+      const x = lo + (x1 - lo) * i / 240;
+      const y = def.f(x);
+      if (!isFinite(y)) continue;
+      d += (d ? ' L ' : 'M ') + sx(x).toFixed(2) + ' ' + sy(y).toFixed(2);
+    }
+    return d;
+  }
+
+  // ---------- render current step ----------
+  function render(animateSweep) {
+    const def = FUNCS[fnKey];
+    const { sx, sy } = scale;
+    const gGuides = document.getElementById('gGuides');
+    const gCurve = document.getElementById('gCurve');
+    const gPoints = document.getElementById('gPoints');
+    gGuides.innerHTML = ''; gCurve.innerHTML = ''; gPoints.innerHTML = '';
+    tooltip.style.opacity = 0;
+    if (sweepAnim) { cancelAnimationFrame(sweepAnim); sweepAnim = null; }
+
+    const n = Math.min(step, 10);
+
+    // curve (step 11)
+    if (step >= 11) {
+      const path = el('path', { d: curvePathD(), class: 'curve' }, gCurve);
+      if (animateSweep) {
+        const L = path.getTotalLength();
+        path.style.strokeDasharray = L;
+        path.style.strokeDashoffset = L;
+        const t0 = performance.now(), DUR = 1600;
+        const tick = now => {
+          const p = Math.min(1, (now - t0) / DUR);
+          path.style.strokeDashoffset = L * (1 - (1 - Math.pow(1 - p, 3))); // ease-out cubic
+          if (p < 1) sweepAnim = requestAnimationFrame(tick);
+          else { path.style.strokeDasharray = 'none'; sweepAnim = null; }
+        };
+        sweepAnim = requestAnimationFrame(tick);
+      }
+    }
+
+    // points + guides
+    for (let i = 0; i < n; i++) {
+      const x = def.xs[i], y = def.f(x);
+      const X = sx(x), Y = sy(y);
+      const isLatest = (i === n - 1) && step <= 10;
+
+      if ((isLatest || keepGuides.checked) && (Math.abs(x) > 1e-9 || Math.abs(y) > 1e-9)) {
+        const cls = 'guide' + (isLatest ? ' hot' : '');
+        // vertical: from (x, 0) up/down to the point
+        el('line', { x1: X, y1: sy(0), x2: X, y2: Y, class: cls }, gGuides);
+        // horizontal: from (0, y) across to the point
+        el('line', { x1: sx(0), y1: Y, x2: X, y2: Y, class: cls }, gGuides);
+        if (isLatest) {
+          const lx = el('text', { x: X, y: sy(0) + (y >= 0 ? 29 : -9), 'text-anchor': 'middle', class: 'guidelabel', fill: 'var(--accent)' }, gGuides);
+          lx.textContent = 'x = ' + fmt(x);
+          if (Math.abs(y) > 1e-9) {
+            const ly = el('text', { x: sx(0) + (x >= 0 ? -6 : 8), y: Y + 3.5, 'text-anchor': x >= 0 ? 'end' : 'start', class: 'guidelabel', fill: 'var(--accent)' }, gGuides);
+            ly.textContent = fmt(y);
+          }
+        }
+      }
+
+      if (isLatest) el('circle', { cx: X, cy: Y, r: 10, class: 'dot-ring' }, gPoints);
+      el('circle', { cx: X, cy: Y, r: isLatest ? 5.5 : 4.5, class: 'dot' + (isLatest ? ' hot' : '') }, gPoints);
+      // invisible larger hit target for hover
+      const halo = el('circle', { cx: X, cy: Y, r: 13, class: 'dot-halo' }, gPoints);
+      halo.addEventListener('pointerenter', () => showTip(X, Y, x, y));
+      halo.addEventListener('pointerleave', () => { tooltip.style.opacity = 0; });
+    }
+
+    updatePanels();
+  }
+
+  function showTip(X, Y, x, y) {
+    const box = svg.getBoundingClientRect();
+    tooltip.textContent = `(${fmt(x)}, ${fmt(y)})`;
+    tooltip.style.left = (X / W * box.width + 8) + 'px';
+    tooltip.style.top = (Y / H * box.height + 8) + 'px';
+    tooltip.style.opacity = 1;
+  }
+
+  // ---------- side panels ----------
+  function buildTable() {
+    const def = FUNCS[fnKey];
+    tbody.innerHTML = '';
+    def.xs.forEach((x, i) => {
+      const y = def.f(x);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${i + 1}</td><td>${fmt(x)}</td><td>${fmt(y)}</td><td><span class="pt">(${fmt(x)}, ${fmt(y)})</span></td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function updatePanels() {
+    const def = FUNCS[fnKey];
+    const n = Math.min(step, 10);
+
+    [...tbody.rows].forEach((tr, i) => {
+      tr.className = i < n ? (i === n - 1 && step <= 10 ? 'done current' : 'done') : 'pending';
+    });
+
+    if (step === 0) {
+      stepLabel.textContent = 'Start — axes only';
+      workLine.textContent = 'Press ▶ Play or drag the slider';
+      workNote.textContent = 'Each step substitutes one x-value into the function to get a y-value — that pair becomes one point on the plane.';
+    } else if (step <= 10) {
+      const x = def.xs[step - 1];
+      stepLabel.textContent = `Point ${step} of 10`;
+      workLine.innerHTML = def.work(x).replace(/= ([^=]+)$/, '= <span class="hl">$1</span>');
+      workNote.textContent = def.note(x, step - 1, def.xs);
+    } else {
+      stepLabel.textContent = 'Curve drawn ✓';
+      workLine.textContent = def.label + '  — all points connected';
+      workNote.textContent = def.summary;
+    }
+    slider.value = step;
+  }
+
+  // ---------- playback ----------
+  function setStep(s, animateSweep) {
+    step = Math.max(0, Math.min(11, s));
+    render(animateSweep && step === 11);
+  }
+
+  function stopPlay() {
+    playing = false;
+    clearTimeout(playTimer);
+    playBtn.textContent = '▶ Play';
+  }
+
+  function playTick() {
+    if (!playing) return;
+    if (step >= 11) { stopPlay(); return; }
+    setStep(step + 1, true);
+    if (step >= 11) { stopPlay(); return; }
+    playTimer = setTimeout(playTick, step === 10 ? 1100 : 950);
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (playing) { stopPlay(); return; }
+    if (step >= 11) setStep(0, false);
+    playing = true;
+    playBtn.textContent = '❚❚ Pause';
+    playTimer = setTimeout(playTick, 350);
+  });
+
+  resetBtn.addEventListener('click', () => { stopPlay(); setStep(0, false); });
+
+  slider.addEventListener('input', () => {
+    stopPlay();
+    const target = +slider.value;
+    setStep(target, target === 11 && step !== 11);
+  });
+
+  keepGuides.addEventListener('change', () => render(false));
+
+  fnSelect.addEventListener('change', () => {
+    stopPlay();
+    fnKey = fnSelect.value;
+    computeScale();
+    drawFrame();
+    buildTable();
+    setStep(0, false);
+  });
+
+  // ---------- init ----------
+  computeScale();
+  drawFrame();
+  buildTable();
+  setStep(0, false);
+})();
+</script>
+</body>
+</html>

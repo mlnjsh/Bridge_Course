@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conic Sections — Interactive Course</title>
+<link rel="stylesheet" href="conics.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="brand">Conic Sections · Bridge Course · Week 5</div>
+<div class="deck" id="deck">
+
+<section class="slide active" data-acc="found">
+ <div class="pad" style="justify-content:center">
+  <div class="kicker">Bridge Course · Week 5</div>
+  <h1 class="title">Conic Sections</h1>
+  <div class="body muted" style="max-width:680px">Circle, parabola, ellipse, hyperbola — one concept per page,
+   each with a definition, worked examples, and an interactive you can drive with sliders and dropdowns.</div>
+  <div class="btnrow" style="margin-top:18px">
+   <button class="btn" onclick="show(1)">Contents · Foundations &amp; Parabola</button>
+   <button class="btn" onclick="show(2)">Contents · Ellipse &amp; Hyperbola</button>
+  </div>
+ </div>
+ <div class="foot">start</div>
+</section>
+
+<section class="slide" data-acc="found">
+ <div class="pad">
+  <div class="kicker">Contents · Part A</div>
+  <h2 class="heading">5.1 Foundations &amp; 5.2 Parabola</h2>
+  <div class="tocgrid">
+   <button class="tocitem" onclick="show(4)"><b>1</b> What is a Conic Section?</button>
+   <button class="tocitem" onclick="show(6)"><b>2</b> The Four Conics at a Glance</button>
+   <button class="tocitem" onclick="show(8)"><b>3</b> Focus, Directrix &amp; Eccentricity</button>
+   <button class="tocitem" onclick="show(10)"><b>4</b> Eccentricity Shapes the Family</button>
+   <button class="tocitem" onclick="show(12)"><b>5</b> General Equation &amp; Discriminant</button>
+   <button class="tocitem" onclick="show(14)"><b>6</b> Comparing the Four Conics</button>
+   <button class="tocitem" onclick="show(17)"><b>7</b> Definition of a Parabola</button>
+   <button class="tocitem" onclick="show(19)"><b>8</b> Standard Equation $y^2=4ax$</button>
+   <button class="tocitem" onclick="show(21)"><b>9</b> Four Orientations</button>
+   <button class="tocitem" onclick="show(23)"><b>10</b> Vertex, Axis, Focus &amp; Directrix</button>
+   <button class="tocitem" onclick="show(25)"><b>11</b> Latus Rectum</button>
+   <button class="tocitem" onclick="show(27)"><b>12</b> Parabola with Vertex $(h,k)$</button>
+   <button class="tocitem" onclick="show(29)"><b>13</b> Reflective Property</button>
+  </div>
+ </div>
+ <div class="foot">contents A</div>
+</section>
+<section class="slide" data-acc="elli">
+ <div class="pad">
+  <div class="kicker">Contents · Part B</div>
+  <h2 class="heading">5.3 Ellipse &amp; 5.4 Hyperbola</h2>
+  <div class="tocgrid">
+   <button class="tocitem" onclick="show(32)"><b>14</b> Definition of an Ellipse</button>
+   <button class="tocitem" onclick="show(34)"><b>15</b> Standard Equation</button>
+   <button class="tocitem" onclick="show(36)"><b>16</b> Axes &amp; Vertices</button>
+   <button class="tocitem" onclick="show(38)"><b>17</b> Foci &amp; the Relation $c^2=a^2-b^2$</button>
+   <button class="tocitem" onclick="show(40)"><b>18</b> Eccentricity of an Ellipse</button>
+   <button class="tocitem" onclick="show(42)"><b>19</b> Directrix &amp; Latus Rectum</button>
+   <button class="tocitem" onclick="show(44)"><b>20</b> Orientation &amp; Shifted Centre</button>
+   <button class="tocitem" onclick="show(47)"><b>21</b> Definition of a Hyperbola</button>
+   <button class="tocitem" onclick="show(49)"><b>22</b> Standard Equation</button>
+   <button class="tocitem" onclick="show(51)"><b>23</b> Transverse &amp; Conjugate Axes</button>
+   <button class="tocitem" onclick="show(53)"><b>24</b> Foci &amp; the Relation $c^2=a^2+b^2$</button>
+   <button class="tocitem" onclick="show(55)"><b>25</b> Asymptotes</button>
+   <button class="tocitem" onclick="show(57)"><b>26</b> Eccentricity &amp; Properties</button>
+   <button class="tocitem" onclick="show(59)"><b>27</b> Orientation &amp; Conjugate Hyperbola</button>
+   <button class="tocitem" onclick="show(61)"><b>Q</b> Practice Quiz</button>
+  </div>
+ </div>
+ <div class="foot">contents B</div>
+</section>
+
+<section class="slide divider" data-acc="found">
+ <div class="pad"><div class="kicker">Part 5.1</div>
+  <div class="big">Foundations</div>
+  <div class="sub">What conic sections are, how slicing a cone produces them, and the unifying ideas of focus, directrix, and eccentricity.</div>
+ </div><div class="foot">5.1</div>
+</section>
+
+<section class="slide" data-acc="found">
+ <div class="pad">
+  <div class="kicker">5.1 Foundations · Concept 1</div>
+  <h2 class="heading"><span class="num">1</span> What is a Conic Section?</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A <b>conic section</b> is the curve formed when a flat <b>plane</b> cuts through a
+     <b>double right circular cone</b>. The tilt of the plane decides which curve you get.</div>
+    <div class="box prop"><span class="lab">The four curves</span>
+     <b>circle</b> · <b>ellipse</b> · <b>parabola</b> · <b>hyperbola</b> — all from one cone, just different cuts.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">How the cut decides</span>
+     <div class="ex"><span class="tag">•</span> Perpendicular to axis → circle.</div>
+     <div class="ex"><span class="tag">•</span> Slightly tilted → ellipse.</div>
+     <div class="ex"><span class="tag">•</span> Parallel to a slant edge → parabola.</div>
+     <div class="ex"><span class="tag">•</span> Steeper than the slant (cuts both nappes) → hyperbola.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 1</div>
+</section>
+
+<section class="slide" data-acc="found" data-viz="coneSlice">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Slicing the Cone</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Choose how the plane cuts the cone</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="cs_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>cutting plane</label>
+     <select id="cs_sel">
+      <option value="circle">Perpendicular → Circle</option>
+      <option value="ellipse">Tilted → Ellipse</option>
+      <option value="parabola">Parallel to slant → Parabola</option>
+      <option value="hyperbola">Steep → Hyperbola</option>
+     </select></div>
+    <div class="readout" id="cs_out"></div>
+    <div class="body muted" style="font-size:14px">The grey "X" is the double cone seen side-on; the colored line is the cutting plane.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 1</div>
+</section>
+
+<section class="slide" data-acc="found">
+ <div class="pad">
+  <div class="kicker">5.1 Foundations · Concept 2</div>
+  <h2 class="heading"><span class="num">2</span> The Four Conics at a Glance</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Each conic is a smooth curve with its own shape and equation, yet all share a hidden link:
+     the <b>eccentricity</b> $e$.</div>
+    <div class="box formula"><span class="lab">Standard equations</span>
+     <div class="ex">circle: $x^2+y^2=r^2$</div>
+     <div class="ex">ellipse: $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$</div>
+     <div class="ex">parabola: $y^2=4ax$</div>
+     <div class="ex">hyperbola: $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$</div></div>
+   </div>
+   <div class="col">
+    <div class="box prop"><span class="lab">Eccentricity tells them apart</span>
+     <div class="ex"><span class="tag">•</span> circle: $e=0$</div>
+     <div class="ex"><span class="tag">•</span> ellipse: $0<e<1$</div>
+     <div class="ex"><span class="tag">•</span> parabola: $e=1$</div>
+     <div class="ex"><span class="tag">•</span> hyperbola: $e>1$</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 2</div>
+</section>
+
+<section class="slide" data-acc="found" data-viz="fourConics">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Meet the Four Conics</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Switch between the curves</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="fc_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>conic</label>
+     <select id="fc_sel">
+      <option value="circle">Circle</option><option value="ellipse">Ellipse</option>
+      <option value="parabola">Parabola</option><option value="hyperbola">Hyperbola</option>
+     </select></div>
+    <div class="readout" id="fc_eq"></div>
+    <div id="fc_e"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 2</div>
+</section>
+
+<section class="slide" data-acc="found">
+ <div class="pad">
+  <div class="kicker">5.1 Foundations · Concept 3</div>
+  <h2 class="heading"><span class="num">3</span> Focus, Directrix &amp; Eccentricity</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A conic is the set of points $P$ whose distance to a fixed <b>focus</b> $F$ and distance to a fixed line
+     (the <b>directrix</b>) keep a constant ratio — the <b>eccentricity</b> $e$.</div>
+    <div class="box formula"><span class="lab">Focus–directrix property</span>
+     <div style="text-align:center">$$ \dfrac{PF}{PM}=e $$</div>
+     where $PM$ is the perpendicular distance from $P$ to the directrix.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Reading the ratio</span>
+     <div class="ex"><span class="tag">1.</span> $e<1$: $P$ stays closer to $F$ → ellipse.</div>
+     <div class="ex"><span class="tag">2.</span> $e=1$: equal distances → parabola.</div>
+     <div class="ex"><span class="tag">3.</span> $e>1$: $P$ stays closer to the directrix → hyperbola.</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 3</div>
+</section>
+
+<section class="slide" data-acc="found" data-viz="focusDirectrix">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Focus &amp; Directrix</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Move P and read the ratio PF / PM</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="fd_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>P · x <b id="fd_px">3</b></label><input id="fd_pxs" type="range" min="-7" max="7" step="1" value="3"></div>
+    <div class="ctrl"><label>P · y <b id="fd_py">2</b></label><input id="fd_pys" type="range" min="-5" max="5" step="1" value="2"></div>
+    <div class="readout" id="fd_out"></div>
+    <div id="fd_type"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 3</div>
+</section>
+
+<section class="slide" data-acc="found">
+ <div class="pad">
+  <div class="kicker">5.1 Foundations · Concept 4</div>
+  <h2 class="heading"><span class="num">4</span> Eccentricity Shapes the Family</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     <b>Eccentricity</b> $e$ is a single number measuring how much a conic deviates from a circle.
+     One focus-based equation generates the whole family.</div>
+    <div class="box formula"><span class="lab">Polar (focus) form</span>
+     <div style="text-align:center">$$ r=\dfrac{l}{1+e\cos\theta} $$</div>
+     $l$ is the semi-latus rectum; vary $e$ to morph the curve.</div>
+   </div>
+   <div class="col">
+    <div class="box prop"><span class="lab">Watch the morph</span>
+     <div class="ex"><span class="tag">•</span> $e=0$ → perfect circle</div>
+     <div class="ex"><span class="tag">•</span> growing $e$ → ellipse stretches</div>
+     <div class="ex"><span class="tag">•</span> $e=1$ → opens into a parabola</div>
+     <div class="ex"><span class="tag">•</span> $e>1$ → splits into a hyperbola</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 4</div>
+</section>
+
+<section class="slide" data-acc="found" data-viz="eccMorph">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Morph by Eccentricity</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Slide e from 0 upward</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="em_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>eccentricity e <b id="em_e">0.50</b></label><input id="em_es" type="range" min="0" max="2" step="0.05" value="0.5"></div>
+    <div class="btnrow"><button class="btn" data-e="0">circle</button><button class="btn" data-e="0.6">ellipse</button>
+     <button class="btn" data-e="1">parabola</button><button class="btn" data-e="1.5">hyperbola</button></div>
+    <div id="em_type"></div>
+    <div class="readout" id="em_out"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 4</div>
+</section>
+
+<section class="slide" data-acc="found">
+ <div class="pad">
+  <div class="kicker">5.1 Foundations · Concept 5</div>
+  <h2 class="heading"><span class="num">5</span> General Equation &amp; Discriminant</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Every conic is a second-degree equation
+     $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$. The <b>discriminant</b> classifies it.</div>
+    <div class="box formula"><span class="lab">Discriminant test</span>
+     <div style="text-align:center">$$ \Delta=B^2-4AC $$</div>
+     <div class="ex">$\Delta<0$ → ellipse (circle if $A=C,B=0$)</div>
+     <div class="ex">$\Delta=0$ → parabola · $\Delta>0$ → hyperbola</div></div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $x^2+y^2-4=0$: $\Delta=-4<0$ → circle.</div>
+     <div class="ex"><span class="tag">2.</span> $y^2-4x=0$: $\Delta=0$ → parabola.</div>
+     <div class="ex"><span class="tag">3.</span> $x^2-y^2-1=0$: $\Delta=4>0$ → hyperbola.</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 5</div>
+</section>
+
+<section class="slide" data-acc="found" data-viz="discriminant">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Classify by Δ</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Tune A, B, C and read the type</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="di_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>A <b id="di_A">1</b></label><input id="di_As" type="range" min="1" max="4" step="1" value="1"></div>
+    <div class="ctrl"><label>B <b id="di_B">0</b></label><input id="di_Bs" type="range" min="-4" max="4" step="1" value="0"></div>
+    <div class="ctrl"><label>C <b id="di_C">1</b></label><input id="di_Cs" type="range" min="1" max="4" step="1" value="1"></div>
+    <div class="readout" id="di_calc"></div>
+    <div id="di_state"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 5</div>
+</section>
+
+<section class="slide" data-acc="found">
+ <div class="pad">
+  <div class="kicker">5.1 Foundations · Concept 6</div>
+  <h2 class="heading"><span class="num">6</span> Comparing the Four Conics</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Seeing the conics overlaid highlights how they relate: as eccentricity grows, a circle opens into an
+     ellipse, then a parabola, then a hyperbola.</div>
+    <div class="box prop"><span class="lab">Quick comparison</span>
+     <div class="ex">circle — closed, $e=0$</div>
+     <div class="ex">ellipse — closed, $0<e<1$</div>
+     <div class="ex">parabola — open, one branch, $e=1$</div>
+     <div class="ex">hyperbola — open, two branches, $e>1$</div></div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Why it matters</span>
+     These curves model planetary orbits, satellite dishes, bridge cables, and navigation systems —
+     the same four shapes appear everywhere.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 6</div>
+</section>
+
+<section class="slide" data-acc="found" data-viz="compareConics">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Overlay &amp; Compare</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Highlight one against the others</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="co_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>highlight</label>
+     <select id="co_sel">
+      <option value="circle">Circle</option><option value="ellipse">Ellipse</option>
+      <option value="parabola">Parabola</option><option value="hyperbola">Hyperbola</option>
+     </select></div>
+    <div id="co_out"></div>
+    <div class="body muted" style="font-size:14px">All four are drawn faintly; your selection is bold.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 6</div>
+</section>
+<section class="slide divider" data-acc="para">
+ <div class="pad"><div class="kicker">Part 5.2</div>
+  <div class="big" style="color:#7c3aed">Parabola</div>
+  <div class="sub">A single open curve where every point is equidistant from a focus and a directrix. We build its equation, parts, and orientations.</div>
+ </div><div class="foot">5.2</div>
+</section>
+
+<section class="slide" data-acc="para">
+ <div class="pad">
+  <div class="kicker">5.2 Parabola · Concept 7</div>
+  <h2 class="heading"><span class="num">7</span> Definition of a Parabola</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A <b>parabola</b> is the set of all points equidistant from a fixed point (the <b>focus</b> $F$)
+     and a fixed line (the <b>directrix</b>).</div>
+    <div class="box formula"><span class="lab">Locus condition</span>
+     <div style="text-align:center">$$ PF = PM \quad (e=1) $$</div>
+     $PM$ = perpendicular distance from $P$ to the directrix.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Focus $(1,0)$, directrix $x=-1$ → $y^2=4x$.</div>
+     <div class="ex"><span class="tag">2.</span> The vertex sits halfway between focus and directrix.</div>
+     <div class="ex"><span class="tag">3.</span> Every point obeys $PF=PM$ exactly.</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 7</div>
+</section>
+
+<section class="slide" data-acc="para" data-viz="parDef">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · PF = PM</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Slide P along the parabola</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="pd_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>parameter t <b id="pd_t">1.5</b></label><input id="pd_ts" type="range" min="-3" max="3" step="0.1" value="1.5"></div>
+    <div class="readout" id="pd_out"></div>
+    <div class="body muted" style="font-size:14px">Purple = PF (to focus), amber dashed = PM (to directrix). They stay equal.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 7</div>
+</section>
+
+<section class="slide" data-acc="para">
+ <div class="pad">
+  <div class="kicker">5.2 Parabola · Concept 8</div>
+  <h2 class="heading"><span class="num">8</span> Standard Equation $y^2=4ax$</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The simplest parabola opens right, with vertex at the origin and axis along the x-axis.</div>
+    <div class="box formula"><span class="lab">Equation</span>
+     <div style="text-align:center">$$ y^2=4ax $$</div>
+     $a>0$ is the focal distance (vertex to focus).</div>
+   </div>
+   <div class="col">
+    <div class="box prop"><span class="lab">Read straight off it</span>
+     <div class="ex">focus $F=(a,0)$</div>
+     <div class="ex">directrix $x=-a$</div>
+     <div class="ex">latus rectum $=4a$</div></div>
+    <div class="box note"><span class="lab">Example</span>
+     $y^2=12x \Rightarrow 4a=12 \Rightarrow a=3$: focus $(3,0)$, directrix $x=-3$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 8</div>
+</section>
+
+<section class="slide" data-acc="para" data-viz="parStd">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · y² = 4ax</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Grow a, watch focus &amp; directrix move</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ps_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>a <b id="ps_a">1.0</b></label><input id="ps_as" type="range" min="0.5" max="2.5" step="0.1" value="1"></div>
+    <div class="readout" id="ps_eq"></div>
+    <div class="readout" id="ps_info"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 8</div>
+</section>
+
+<section class="slide" data-acc="para">
+ <div class="pad">
+  <div class="kicker">5.2 Parabola · Concept 9</div>
+  <h2 class="heading"><span class="num">9</span> Four Orientations</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Swapping signs and swapping $x \leftrightarrow y$ rotates the parabola to open in any of four directions.</div>
+    <div class="box formula"><span class="lab">The four forms</span>
+     <div class="ex">$y^2=4ax$ → opens right</div>
+     <div class="ex">$y^2=-4ax$ → opens left</div>
+     <div class="ex">$x^2=4ay$ → opens up</div>
+     <div class="ex">$x^2=-4ay$ → opens down</div></div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Tip</span>
+     If $y$ is squared the axis is horizontal; if $x$ is squared the axis is vertical. The sign points the opening.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 9</div>
+</section>
+
+<section class="slide" data-acc="para" data-viz="parOrient">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Orientation</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Flip the parabola four ways</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="po_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>opening direction</label>
+     <select id="po_sel">
+      <option value="right">Right · y² = 4ax</option><option value="left">Left · y² = −4ax</option>
+      <option value="up">Up · x² = 4ay</option><option value="down">Down · x² = −4ay</option>
+     </select></div>
+    <div class="readout" id="po_eq"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 9</div>
+</section>
+
+<section class="slide" data-acc="para">
+ <div class="pad">
+  <div class="kicker">5.2 Parabola · Concept 10</div>
+  <h2 class="heading"><span class="num">10</span> Vertex, Axis, Focus &amp; Directrix</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Key parts</span>
+     <div class="ex"><b>Vertex</b> — the turning point.</div>
+     <div class="ex"><b>Axis</b> — line of symmetry through vertex and focus.</div>
+     <div class="ex"><b>Focus</b> — fixed point inside the curve.</div>
+     <div class="ex"><b>Directrix</b> — fixed line outside the curve.</div></div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">For $y^2=4ax$</span>
+     <div class="ex">vertex $(0,0)$, axis: the x-axis</div>
+     <div class="ex">focus $(a,0)$, directrix $x=-a$</div></div>
+    <div class="box prop"><span class="lab">Symmetry</span>
+     The parabola is a mirror image across its axis.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 10</div>
+</section>
+
+<section class="slide" data-acc="para" data-viz="parParts">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Labelled Parts</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">See every part named on the curve</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="pt_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>a <b id="pt_a">1.5</b></label><input id="pt_as" type="range" min="0.5" max="2.5" step="0.1" value="1.5"></div>
+    <div class="readout" id="pt_out"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 10</div>
+</section>
+
+<section class="slide" data-acc="para">
+ <div class="pad">
+  <div class="kicker">5.2 Parabola · Concept 11</div>
+  <h2 class="heading"><span class="num">11</span> Latus Rectum</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <b>latus rectum</b> is the chord through the focus, perpendicular to the axis. It measures how
+     "wide" the parabola is at the focus.</div>
+    <div class="box formula"><span class="lab">Length</span>
+     <div style="text-align:center">$$ \text{LR}=4a $$</div>
+     endpoints $(a,\ 2a)$ and $(a,\ -2a)$.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $y^2=8x$: $4a=8$, LR $=8$.</div>
+     <div class="ex"><span class="tag">2.</span> $y^2=4x$: LR $=4$, ends $(1,\pm2)$.</div>
+     <div class="ex"><span class="tag">3.</span> Bigger $a$ → wider opening.</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 11</div>
+</section>
+
+<section class="slide" data-acc="para" data-viz="parLR">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Latus Rectum</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">The focal chord of length 4a</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="lr_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>a <b id="lr_a">1.5</b></label><input id="lr_as" type="range" min="0.5" max="3" step="0.1" value="1.5"></div>
+    <div class="readout" id="lr_len"></div>
+    <div class="body muted" style="font-size:14px">The amber chord through F is the latus rectum.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 11</div>
+</section>
+
+<section class="slide" data-acc="para">
+ <div class="pad">
+  <div class="kicker">5.2 Parabola · Concept 12</div>
+  <h2 class="heading"><span class="num">12</span> Parabola with Vertex $(h,k)$</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Shifting the vertex from the origin to $(h,k)$ just shifts the whole curve — the shape is unchanged.</div>
+    <div class="box formula"><span class="lab">Shifted form</span>
+     <div style="text-align:center">$$ (y-k)^2=4a(x-h) $$</div>
+     vertex $(h,k)$, focus $(h+a,\ k)$, directrix $x=h-a$.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Example</span>
+     $(y-2)^2=8(x-1)$: vertex $(1,2)$, $a=2$, focus $(3,2)$, directrix $x=-1$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 12</div>
+</section>
+
+<section class="slide" data-acc="para" data-viz="parShift">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Shift the Vertex</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Move (h, k) and reshape with a</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="px_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>h <b id="px_h">0</b></label><input id="px_hs" type="range" min="-4" max="4" step="1" value="0"></div>
+    <div class="ctrl"><label>k <b id="px_k">0</b></label><input id="px_ks" type="range" min="-4" max="4" step="1" value="0"></div>
+    <div class="ctrl"><label>a <b id="px_a">1.0</b></label><input id="px_as" type="range" min="0.5" max="2" step="0.1" value="1"></div>
+    <div class="readout" id="px_eq"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 12</div>
+</section>
+
+<section class="slide" data-acc="para">
+ <div class="pad">
+  <div class="kicker">5.2 Parabola · Concept 13</div>
+  <h2 class="heading"><span class="num">13</span> Reflective Property</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Any ray travelling parallel to the axis reflects off the parabola straight through the <b>focus</b> —
+     and vice versa.</div>
+    <div class="box prop"><span class="lab">Why it is useful</span>
+     This focusing property powers satellite dishes, car headlights, telescopes, and solar collectors.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Two directions</span>
+     <div class="ex"><span class="tag">•</span> Incoming parallel rays → gather at the focus (receivers).</div>
+     <div class="ex"><span class="tag">•</span> A source at the focus → exits as a parallel beam (headlights).</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 13</div>
+</section>
+
+<section class="slide" data-acc="para" data-viz="parReflect">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Rays to the Focus</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Every parallel ray bounces through F</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="pf_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>ray position x <b id="pf_x">4.0</b></label><input id="pf_xs" type="range" min="0.5" max="9" step="0.5" value="4"></div>
+    <div class="readout" id="pf_out"></div>
+    <div class="body muted" style="font-size:14px">Blue = incoming ray, orange = reflected path to the focus.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 13</div>
+</section>
+<section class="slide divider" data-acc="elli">
+ <div class="pad"><div class="kicker">Part 5.3</div>
+  <div class="big" style="color:#0d9488">Ellipse</div>
+  <div class="sub">A closed oval where the sum of distances to two foci is constant. We cover its equation, axes, foci, and eccentricity.</div>
+ </div><div class="foot">5.3</div>
+</section>
+
+<section class="slide" data-acc="elli">
+ <div class="pad">
+  <div class="kicker">5.3 Ellipse · Concept 14</div>
+  <h2 class="heading"><span class="num">14</span> Definition of an Ellipse</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     An <b>ellipse</b> is the set of points the <b>sum</b> of whose distances to two fixed points
+     (the <b>foci</b> $F_1,F_2$) is constant.</div>
+    <div class="box formula"><span class="lab">Locus condition</span>
+     <div style="text-align:center">$$ r_1+r_2=2a $$</div>
+     $2a$ is the length of the major axis.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Pin-and-string</span>
+     Pin two ends of a string at the foci and trace with a taut pencil — the curve is an ellipse because the
+     string length ($=2a$) never changes.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 14</div>
+</section>
+
+<section class="slide" data-acc="elli" data-viz="ellDef">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · r₁ + r₂ = 2a</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Move P — the sum stays constant</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ed_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>P position <b id="ed_t">0°</b></label><input id="ed_ts" type="range" min="0" max="360" step="5" value="40"></div>
+    <div class="readout teal" id="ed_out"></div>
+    <div class="body muted" style="font-size:14px">Blue = r₁ (to F₁), purple = r₂ (to F₂).</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 14</div>
+</section>
+
+<section class="slide" data-acc="elli">
+ <div class="pad">
+  <div class="kicker">5.3 Ellipse · Concept 15</div>
+  <h2 class="heading"><span class="num">15</span> Standard Equation</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Centred at the origin with axes along the coordinate axes, the ellipse has a clean equation.</div>
+    <div class="box formula"><span class="lab">Equation ($a>b$)</span>
+     <div style="text-align:center">$$ \dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1 $$</div>
+     $a$ = semi-major, $b$ = semi-minor.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$: $a=5,b=3$.</div>
+     <div class="ex"><span class="tag">2.</span> Vertices $(\pm5,0)$, co-vertices $(0,\pm3)$.</div>
+     <div class="ex"><span class="tag">3.</span> If $b>a$ the major axis is vertical.</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 15</div>
+</section>
+
+<section class="slide" data-acc="elli" data-viz="ellStd">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · x²/a² + y²/b² = 1</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Stretch a and b independently</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="es_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>a (semi-major) <b id="es_a">6</b></label><input id="es_as" type="range" min="3" max="8" step="1" value="6"></div>
+    <div class="ctrl"><label>b (semi-minor) <b id="es_b">3</b></label><input id="es_bs" type="range" min="2" max="6" step="1" value="3"></div>
+    <div class="readout teal" id="es_eq"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 15</div>
+</section>
+
+<section class="slide" data-acc="elli">
+ <div class="pad">
+  <div class="kicker">5.3 Ellipse · Concept 16</div>
+  <h2 class="heading"><span class="num">16</span> Axes &amp; Vertices</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Key parts</span>
+     <div class="ex"><b>Major axis</b> — longest diameter, length $2a$.</div>
+     <div class="ex"><b>Minor axis</b> — shortest diameter, length $2b$.</div>
+     <div class="ex"><b>Vertices</b> — ends of the major axis $(\pm a,0)$.</div>
+     <div class="ex"><b>Co-vertices</b> — ends of the minor axis $(0,\pm b)$.</div></div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Centre</span>
+     The centre is where the axes cross — the midpoint of both the foci and the vertices.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 16</div>
+</section>
+
+<section class="slide" data-acc="elli" data-viz="ellAxes">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Axes &amp; Vertices</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Every vertex labelled</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ea_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>a <b id="ea_a">6</b></label><input id="ea_as" type="range" min="4" max="8" step="1" value="6"></div>
+    <div class="ctrl"><label>b <b id="ea_b">3</b></label><input id="ea_bs" type="range" min="2" max="5" step="1" value="3"></div>
+    <div class="readout teal" id="ea_out"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 16</div>
+</section>
+
+<section class="slide" data-acc="elli">
+ <div class="pad">
+  <div class="kicker">5.3 Ellipse · Concept 17</div>
+  <h2 class="heading"><span class="num">17</span> Foci &amp; the Relation $c^2=a^2-b^2$</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The two <b>foci</b> sit on the major axis, each a distance $c$ from the centre.</div>
+    <div class="box formula"><span class="lab">Focal distance</span>
+     <div style="text-align:center">$$ c^2=a^2-b^2 $$</div>
+     foci at $(\pm c,0)$.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $a=5,b=3$: $c=\sqrt{25-9}=4$, foci $(\pm4,0)$.</div>
+     <div class="ex"><span class="tag">2.</span> $a=b$ → $c=0$: the ellipse becomes a circle.</div>
+     <div class="ex"><span class="tag">3.</span> The closer $b$ is to $a$, the closer the foci.</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 17</div>
+</section>
+
+<section class="slide" data-acc="elli" data-viz="ellFoci">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Foci &amp; c</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">See c = √(a² − b²)</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ef_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>a <b id="ef_a">6</b></label><input id="ef_as" type="range" min="4" max="8" step="1" value="6"></div>
+    <div class="ctrl"><label>b <b id="ef_b">3</b></label><input id="ef_bs" type="range" min="2" max="7" step="1" value="3"></div>
+    <div class="readout teal" id="ef_out"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 17</div>
+</section>
+
+<section class="slide" data-acc="elli">
+ <div class="pad">
+  <div class="kicker">5.3 Ellipse · Concept 18</div>
+  <h2 class="heading"><span class="num">18</span> Eccentricity of an Ellipse</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <b>eccentricity</b> $e$ measures how stretched the ellipse is. For an ellipse $0\le e<1$.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ e=\dfrac{c}{a},\qquad b=a\sqrt{1-e^2} $$</div></div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $e=0$: a perfect circle.</div>
+     <div class="ex"><span class="tag">2.</span> $e=0.6$: noticeably oval.</div>
+     <div class="ex"><span class="tag">3.</span> $e\to1$: long and thin (cigar-shaped).</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 18</div>
+</section>
+
+<section class="slide" data-acc="elli" data-viz="ellEcc">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Eccentricity</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Slide e and watch it stretch</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ec_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>eccentricity e <b id="ec_e">0.50</b></label><input id="ec_es" type="range" min="0" max="0.9" step="0.05" value="0.5"></div>
+    <div class="readout teal" id="ec_out"></div>
+    <div class="body muted" style="font-size:14px">Semi-major axis a is fixed; b and the foci follow e.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 18</div>
+</section>
+
+<section class="slide" data-acc="elli">
+ <div class="pad">
+  <div class="kicker">5.3 Ellipse · Concept 19</div>
+  <h2 class="heading"><span class="num">19</span> Directrix &amp; Latus Rectum</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Like every conic, the ellipse has <b>directrices</b> and a <b>latus rectum</b> tied to its eccentricity.</div>
+    <div class="box formula"><span class="lab">Formulas</span>
+     <div class="ex">directrices: $x=\pm\dfrac{a}{e}$</div>
+     <div class="ex">latus rectum: $\dfrac{2b^2}{a}$</div></div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Example</span>
+     $a=5,b=3$: $c=4$, $e=0.8$, directrices $x=\pm6.25$, latus rectum $=3.6$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 19</div>
+</section>
+
+<section class="slide" data-acc="elli" data-viz="ellExtra">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Directrix &amp; LR</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Both directrices and the focal chord</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="el_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>b (a fixed = 5) <b id="el_b">3</b></label><input id="el_bs" type="range" min="2" max="4" step="1" value="3"></div>
+    <div class="readout teal" id="el_out"></div>
+    <div class="body muted" style="font-size:14px">Amber dashed = directrices; purple = latus rectum at the focus.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 19</div>
+</section>
+
+<section class="slide" data-acc="elli">
+ <div class="pad">
+  <div class="kicker">5.3 Ellipse · Concept 20</div>
+  <h2 class="heading"><span class="num">20</span> Orientation &amp; Shifted Centre</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The major axis can be horizontal or vertical, and the centre can move to any point $(h,k)$.</div>
+    <div class="box formula"><span class="lab">Shifted form</span>
+     <div style="text-align:center">$$ \dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1 $$</div>
+     larger denominator marks the major axis direction.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Application</span>
+     Planets orbit the Sun in ellipses with the Sun at one focus (Kepler's first law).</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 20</div>
+</section>
+
+<section class="slide" data-acc="elli" data-viz="ellOrient">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Orientation &amp; Centre</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Rotate the major axis, move the centre</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="eo_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>major axis</label>
+     <select id="eo_sel"><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></div>
+    <div class="ctrl"><label>centre h <b id="eo_h">0</b></label><input id="eo_hs" type="range" min="-4" max="4" step="1" value="0"></div>
+    <div class="ctrl"><label>centre k <b id="eo_k">0</b></label><input id="eo_ks" type="range" min="-4" max="4" step="1" value="0"></div>
+    <div class="readout teal" id="eo_eq"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 20</div>
+</section>
+<section class="slide divider" data-acc="hyp">
+ <div class="pad"><div class="kicker">Part 5.4</div>
+  <div class="big" style="color:#ea580c">Hyperbola</div>
+  <div class="sub">Two open branches where the difference of distances to two foci is constant. We study its equation, axes, foci, and asymptotes.</div>
+ </div><div class="foot">5.4</div>
+</section>
+
+<section class="slide" data-acc="hyp">
+ <div class="pad">
+  <div class="kicker">5.4 Hyperbola · Concept 21</div>
+  <h2 class="heading"><span class="num">21</span> Definition of a Hyperbola</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A <b>hyperbola</b> is the set of points the <b>difference</b> of whose distances to two fixed foci is constant.</div>
+    <div class="box formula"><span class="lab">Locus condition</span>
+     <div style="text-align:center">$$ |r_1-r_2|=2a $$</div>
+     giving two separate branches.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Contrast with the ellipse</span>
+     Ellipse uses the <b>sum</b> of distances (closed curve); hyperbola uses the <b>difference</b> (two open branches).</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 21</div>
+</section>
+
+<section class="slide" data-acc="hyp" data-viz="hypDef">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · |r₁ − r₂| = 2a</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Slide P along a branch</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="hd_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>parameter t <b id="hd_t">0.0</b></label><input id="hd_ts" type="range" min="-2" max="2" step="0.1" value="0.8"></div>
+    <div class="readout amber" id="hd_out"></div>
+    <div class="body muted" style="font-size:14px">Blue = r₁, purple = r₂; their difference equals 2a.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 21</div>
+</section>
+
+<section class="slide" data-acc="hyp">
+ <div class="pad">
+  <div class="kicker">5.4 Hyperbola · Concept 22</div>
+  <h2 class="heading"><span class="num">22</span> Standard Equation</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Centred at the origin, opening left–right, the hyperbola has a minus sign separating the two terms.</div>
+    <div class="box formula"><span class="lab">Equation</span>
+     <div style="text-align:center">$$ \dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1 $$</div>
+     vertices at $(\pm a,0)$.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $\dfrac{x^2}{9}-\dfrac{y^2}{16}=1$: $a=3,b=4$.</div>
+     <div class="ex"><span class="tag">2.</span> Vertices $(\pm3,0)$; no real y-intercepts.</div>
+     <div class="ex"><span class="tag">3.</span> The minus sign is what splits it into two branches.</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 22</div>
+</section>
+
+<section class="slide" data-acc="hyp" data-viz="hypStd">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · x²/a² − y²/b² = 1</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Shape the two branches</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="hs_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>a <b id="hs_a">3</b></label><input id="hs_as" type="range" min="2" max="5" step="1" value="3"></div>
+    <div class="ctrl"><label>b <b id="hs_b">4</b></label><input id="hs_bs" type="range" min="2" max="6" step="1" value="4"></div>
+    <div class="readout amber" id="hs_eq"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 22</div>
+</section>
+
+<section class="slide" data-acc="hyp">
+ <div class="pad">
+  <div class="kicker">5.4 Hyperbola · Concept 23</div>
+  <h2 class="heading"><span class="num">23</span> Transverse &amp; Conjugate Axes</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Key parts</span>
+     <div class="ex"><b>Transverse axis</b> — joins the vertices, length $2a$.</div>
+     <div class="ex"><b>Conjugate axis</b> — perpendicular to it, length $2b$.</div>
+     <div class="ex"><b>Vertices</b> — $(\pm a,0)$, where the branches turn.</div></div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Note</span>
+     The conjugate axis does not touch the curve, but together with the transverse axis it defines the
+     guide rectangle that fixes the asymptotes.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 23</div>
+</section>
+
+<section class="slide" data-acc="hyp" data-viz="hypAxes">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Axes &amp; Vertices</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Transverse (2a) and conjugate (2b)</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ha_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>a <b id="ha_a">3</b></label><input id="ha_as" type="range" min="2" max="5" step="1" value="3"></div>
+    <div class="ctrl"><label>b <b id="ha_b">4</b></label><input id="ha_bs" type="range" min="2" max="6" step="1" value="4"></div>
+    <div class="readout amber" id="ha_out"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 23</div>
+</section>
+
+<section class="slide" data-acc="hyp">
+ <div class="pad">
+  <div class="kicker">5.4 Hyperbola · Concept 24</div>
+  <h2 class="heading"><span class="num">24</span> Foci &amp; the Relation $c^2=a^2+b^2$</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The two <b>foci</b> lie on the transverse axis, beyond the vertices, each a distance $c$ from the centre.</div>
+    <div class="box formula"><span class="lab">Focal distance</span>
+     <div style="text-align:center">$$ c^2=a^2+b^2 $$</div>
+     note the <b>plus</b> sign (unlike the ellipse).</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Example</span>
+     $a=3,b=4$: $c=\sqrt{9+16}=5$, foci $(\pm5,0)$ — always outside the vertices.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 24</div>
+</section>
+
+<section class="slide" data-acc="hyp" data-viz="hypFoci">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Foci &amp; c</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">c = √(a² + b²)</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="hf_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>a <b id="hf_a">3</b></label><input id="hf_as" type="range" min="2" max="5" step="1" value="3"></div>
+    <div class="ctrl"><label>b <b id="hf_b">4</b></label><input id="hf_bs" type="range" min="2" max="6" step="1" value="4"></div>
+    <div class="readout amber" id="hf_out"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 24</div>
+</section>
+
+<section class="slide" data-acc="hyp">
+ <div class="pad">
+  <div class="kicker">5.4 Hyperbola · Concept 25</div>
+  <h2 class="heading"><span class="num">25</span> Asymptotes</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     <b>Asymptotes</b> are straight lines the hyperbola approaches but never touches as it stretches outward.</div>
+    <div class="box formula"><span class="lab">Equations</span>
+     <div style="text-align:center">$$ y=\pm\dfrac{b}{a}\,x $$</div>
+     the diagonals of the guide rectangle.</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $\dfrac{x^2}{9}-\dfrac{y^2}{16}=1$: asymptotes $y=\pm\tfrac43x$.</div>
+     <div class="ex"><span class="tag">2.</span> They cross at the centre.</div>
+     <div class="ex"><span class="tag">3.</span> Far from centre, the curve hugs them.</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 25</div>
+</section>
+
+<section class="slide" data-acc="hyp" data-viz="hypAsym">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Asymptotes</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">The guide box and its diagonals</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="hy_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>a <b id="hy_a">3</b></label><input id="hy_as" type="range" min="2" max="5" step="1" value="3"></div>
+    <div class="ctrl"><label>b <b id="hy_b">4</b></label><input id="hy_bs" type="range" min="2" max="6" step="1" value="4"></div>
+    <div class="readout amber" id="hy_out"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 25</div>
+</section>
+
+<section class="slide" data-acc="hyp">
+ <div class="pad">
+  <div class="kicker">5.4 Hyperbola · Concept 26</div>
+  <h2 class="heading"><span class="num">26</span> Eccentricity &amp; Properties</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     For a hyperbola the <b>eccentricity</b> always exceeds 1 — the branches open ever wider as $e$ grows.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ e=\dfrac{c}{a}>1,\qquad b=a\sqrt{e^2-1} $$</div></div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $a=3,c=5$: $e=\tfrac53\approx1.67$.</div>
+     <div class="ex"><span class="tag">2.</span> $e$ near 1 → narrow, near the transverse axis.</div>
+     <div class="ex"><span class="tag">3.</span> Large $e$ → wide, near the asymptotes.</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 26</div>
+</section>
+
+<section class="slide" data-acc="hyp" data-viz="hypEcc">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Eccentricity</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">e > 1 widens the branches</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="he_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>eccentricity e <b id="he_e">1.50</b></label><input id="he_es" type="range" min="1.1" max="2.5" step="0.05" value="1.5"></div>
+    <div class="readout amber" id="he_out"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 26</div>
+</section>
+
+<section class="slide" data-acc="hyp">
+ <div class="pad">
+  <div class="kicker">5.4 Hyperbola · Concept 27</div>
+  <h2 class="heading"><span class="num">27</span> Orientation &amp; Conjugate Hyperbola</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Swapping which variable is positive opens the hyperbola up–down instead of left–right.</div>
+    <div class="box formula"><span class="lab">Two orientations</span>
+     <div class="ex">$\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ → opens left–right</div>
+     <div class="ex">$\dfrac{y^2}{a^2}-\dfrac{x^2}{b^2}=1$ → opens up–down</div></div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Application</span>
+     Hyperbolas describe the paths of comets that escape the Sun, and underpin LORAN/GPS-style navigation.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 27</div>
+</section>
+
+<section class="slide" data-acc="hyp" data-viz="hypOrient">
+ <div class="pad">
+  <span class="viz-badge">▶ Interactive · Orientation</span>
+  <h2 class="heading" style="font-size:25px;margin-top:6px">Open left–right or up–down</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ho_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>opening</label>
+     <select id="ho_sel"><option value="horizontal">Left–Right</option><option value="vertical">Up–Down</option></select></div>
+    <div class="readout amber" id="ho_eq"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 27</div>
+</section>
+
+<section class="slide" data-acc="quiz" data-viz="quiz">
+ <div class="pad">
+  <div class="kicker">Week 5 · 8.4 Practice Quiz</div>
+  <h2 class="heading"><span class="num">✓</span> Practice Quiz</h2>
+  <div id="quizbox" style="margin-top:6px;overflow:auto">
+   <div class="qrow" data-q="1"><div class="qq">1. Which conic has eccentricity exactly $e=1$?</div>
+    <div class="qopts"><button class="qopt">Ellipse</button><button class="qopt" data-c="1">Parabola</button><button class="qopt">Hyperbola</button><button class="qopt">Circle</button></div></div>
+   <div class="qrow" data-q="2"><div class="qq">2. For $y^2=4ax$, the directrix is:</div>
+    <div class="qopts"><button class="qopt" data-c="1">x = −a</button><button class="qopt">x = a</button><button class="qopt">y = −a</button><button class="qopt">y = a</button></div></div>
+   <div class="qrow" data-q="3"><div class="qq">3. In an ellipse, the foci satisfy:</div>
+    <div class="qopts"><button class="qopt">c² = a² + b²</button><button class="qopt" data-c="1">c² = a² − b²</button><button class="qopt">c = a + b</button><button class="qopt">c = ab</button></div></div>
+   <div class="qrow" data-q="4"><div class="qq">4. The asymptotes of $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ are:</div>
+    <div class="qopts"><button class="qopt">y = ±(a/b)x</button><button class="qopt" data-c="1">y = ±(b/a)x</button><button class="qopt">y = ±x</button><button class="qopt">y = 0</button></div></div>
+   <div class="qrow" data-q="5"><div class="qq">5. If the discriminant $B^2-4AC>0$, the conic is a:</div>
+    <div class="qopts"><button class="qopt">Ellipse</button><button class="qopt">Parabola</button><button class="qopt" data-c="1">Hyperbola</button><button class="qopt">Circle</button></div></div>
+  </div>
+  <div id="qz_score">Score: 0 / 5</div>
+ </div>
+ <div class="foot">assessment</div>
+</section>
+
+<section class="slide" data-acc="found">
+ <div class="pad" style="justify-content:center">
+  <div class="kicker">Course complete</div>
+  <h1 class="title" style="font-size:46px">You've covered all four conics</h1>
+  <div class="cols" style="flex:none;margin-top:14px">
+   <div class="col">
+    <div class="box formula"><span class="lab">Eccentricity map</span>
+     circle $e=0$ · ellipse $0<e<1$ · parabola $e=1$ · hyperbola $e>1$</div>
+    <div class="box def"><span class="lab">Foci relations</span>
+     ellipse $c^2=a^2-b^2$ · hyperbola $c^2=a^2+b^2$ · parabola focus $(a,0)$</div>
+   </div>
+   <div class="col">
+    <div class="box prop"><span class="lab">Standard forms</span>
+     <div class="ex">parabola $y^2=4ax$</div>
+     <div class="ex">ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$</div>
+     <div class="ex">hyperbola $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">summary</div>
+</section>
+
+</div>
+<div class="nav">
+  <button id="prev">‹</button>
+  <span class="count"><span id="cur">1</span> / <span id="tot">1</span></span>
+  <button id="next">›</button>
+</div>
+<script src="conics.js"></script>
+</body>
+</html>

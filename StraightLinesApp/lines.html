@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Straight Lines — Interactive Deck</title>
+<link rel="stylesheet" href="vendor/fonts/handwriting.css">
+<link rel="stylesheet" href="lines.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="brand">Straight Lines · Bridge Course</div>
+<div class="deck" id="deck">
+
+<section class="slide active">
+  <div class="pad" style="justify-content:center">
+    <div class="kicker">Bridge Course · Week 4 · Coordinate Geometry</div>
+    <h1 class="title">Straight Lines</h1>
+    <div class="body muted" style="max-width:660px">
+      One idea per page. Read the concept, then <span class="term hl-purple">move the sliders</span>
+      and watch the maths happen. Lines are colored by their slope:
+    </div>
+    <div style="display:flex;gap:18px;margin-top:14px;font-size:18px">
+      <span><b style="color:var(--green)">&#9473;&#9473;</b> rising (m&gt;0)</span>
+      <span><b style="color:var(--red)">&#9473;&#9473;</b> falling (m&lt;0)</span>
+      <span><b style="color:#888">&#9473;&#9473;</b> flat (m=0)</span>
+      <span><b style="color:var(--purple)">&#9473;&#9473;</b> vertical</span>
+    </div>
+    <div class="sticky" style="margin-top:22px;max-width:560px">
+      <b>Navigate:</b> use &larr; &rarr; arrow keys or the &lsaquo; &rsaquo; buttons at the bottom.
+    </div>
+  </div>
+  <div class="foot">title</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 01 · Foundations</div>
+  <h2 class="heading"><span class="num">1</span> What is a Straight Line?</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A <span class="term hl-blue">straight line</span> is a set of points extending
+     <span class="term hl-orange">infinitely</span> in two opposite directions, always keeping the
+     <span class="term hl-orange">same direction</span> — it never bends.</div>
+    <div class="box note"><span class="lab">Key fact</span>
+     <span class="term hl-green">Two distinct points</span> determine <b>exactly one</b> straight line.</div>
+    <div class="sticky">Think of pulling a string tight between two pins — only one taut path exists.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Through $(0,0)$ and $(1,1)$ &rarr; the line $y=x$.</div>
+     <div class="ex"><span class="tag">2.</span> Through $(0,2)$ and $(3,2)$ &rarr; the flat line $y=2$.</div>
+     <div class="ex"><span class="tag">3.</span> Through $(4,0)$ and $(4,5)$ &rarr; the vertical line $x=4$.</div>
+    </div>
+    <div class="box warn"><span class="lab">Watch out</span>
+     A curve (like a parabola) changes direction — it is <b>not</b> a straight line.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 1</div>
+</section>
+
+<section class="slide" data-viz="twoPtsDefine">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Two Points &rarr; One Line</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Move the points — the line follows</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="td_cv"></canvas><div class="legend">drag with the sliders</div></div>
+   <div class="controls">
+    <div class="ctrl"><label>A · x&#8321; <span id="td_x1">-3</span></label><input id="td_x1s" type="range" min="-6" max="6" step="1" value="-3"></div>
+    <div class="ctrl"><label>A · y&#8321; <span id="td_y1">-2</span></label><input id="td_y1s" type="range" min="-6" max="6" step="1" value="-2"></div>
+    <div class="ctrl"><label>B · x&#8322; <span id="td_x2">3</span></label><input id="td_x2s" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="ctrl"><label>B · y&#8322; <span id="td_y2">2</span></label><input id="td_y2s" type="range" min="-6" max="6" step="1" value="2"></div>
+    <div class="readout" id="td_eq"></div>
+    <div class="sticky">However you place A and B, there is only ever <b>one</b> line through them.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 1</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 02 · Foundations</div>
+  <h2 class="heading"><span class="num">2</span> The Coordinate Plane</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Two number lines cross at the <span class="term hl-blue">origin</span> $(0,0)$: the horizontal
+     <span class="term hl-orange">x-axis</span> and vertical <span class="term hl-orange">y-axis</span>.
+     Every point is an ordered pair <span class="term hl-green">$(x,y)$</span>.</div>
+    <div class="box note"><span class="lab">Quadrants</span>
+     I: $(+,+)$ &nbsp; II: $(-,+)$ &nbsp; III: $(-,-)$ &nbsp; IV: $(+,-)$</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $(3,2)$ &rarr; right 3, up 2 &rarr; Quadrant I.</div>
+     <div class="ex"><span class="tag">2.</span> $(-4,1)$ &rarr; left 4, up 1 &rarr; Quadrant II.</div>
+     <div class="ex"><span class="tag">3.</span> $(0,-3)$ &rarr; on the y-axis, below origin.</div>
+    </div>
+    <div class="sticky"><b>Order matters:</b> $(3,2)\neq(2,3)$. Always read x first, then y.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 2</div>
+</section>
+
+<section class="slide" data-viz="planePoint">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Plot &amp; Read a Point</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Where does $(x,y)$ land?</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="pp_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>x <span id="pp_x">3</span></label><input id="pp_xs" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="ctrl"><label>y <span id="pp_y">2</span></label><input id="pp_ys" type="range" min="-6" max="6" step="1" value="2"></div>
+    <div class="readout blue" id="pp_out"></div>
+    <div class="readout" id="pp_qd" style="border-color:var(--orange)"></div>
+    <div class="sticky">The dashed steps show: move along x first, then up/down along y.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 2</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 03 · Slope</div>
+  <h2 class="heading"><span class="num">3</span> Slope = Rise over Run</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">slope</span> $m$ measures how <span class="term hl-orange">steep</span>
+     a line is and which way it <span class="term hl-orange">tilts</span>.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ m=\dfrac{\text{rise}}{\text{run}}=\dfrac{\Delta y}{\Delta x} $$</div></div>
+    <div class="sticky">Walk left&rarr;right: how much you climb (rise) per step forward (run).</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $(0,0)\to(2,4)$: $m=\tfrac{4}{2}=2$ (steep, rising).</div>
+     <div class="ex"><span class="tag">2.</span> $(0,0)\to(4,2)$: $m=\tfrac{2}{4}=\tfrac12$ (gentle).</div>
+     <div class="ex"><span class="tag">3.</span> $(1,3)\to(4,0)$: $m=\tfrac{-3}{3}=-1$ (falling).</div>
+    </div>
+    <div class="box note"><span class="lab">Remember</span> Slope is a <b>ratio</b>, not just a number.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 3</div>
+</section>
+
+<section class="slide" data-viz="slopePlay">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Slope Playground</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Tilt the line &amp; watch the sign</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="sp_cv"></canvas>
+     <div class="legend"><i style="background:#17924a"></i>rising<br><i style="background:#d23b32"></i>falling<br><i style="background:#888"></i>flat</div></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m <span id="sp_m" style="color:var(--purple)">1.0</span></label>
+      <input id="sp_ms" type="range" min="-4" max="4" step="0.1" value="1"></div>
+    <div class="ctrl"><label>intercept b <span id="sp_b" style="color:var(--purple)">0.0</span></label>
+      <input id="sp_bs" type="range" min="-5" max="5" step="0.5" value="0"></div>
+    <div id="sp_state"></div>
+    <div class="readout" id="sp_eq"></div>
+    <div class="readout blue" id="sp_rr"></div>
+    <div class="btnrow">
+      <button class="btn" data-m="2">m=2</button><button class="btn" data-m="0.5">m=&frac12;</button>
+      <button class="btn" data-m="0">m=0</button><button class="btn" data-m="-1">m=&minus;1</button>
+      <button class="btn" data-m="-3">m=&minus;3</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 3</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 04 · Slope</div>
+  <h2 class="heading"><span class="num">4</span> Slope Between Two Points</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A rule that computes a line’s <span class="term hl-blue">slope</span> from the coordinates of any <span class="term hl-green">two points</span> on it.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ m=\dfrac{y_2-y_1}{x_2-x_1} $$</div></div>
+    <div class="box note"><span class="lab">Why it works</span>
+     $y_2-y_1$ is the <span class="term hl-blue">rise</span> and $x_2-x_1$ is the
+     <span class="term hl-orange">run</span> between the two points.</div>
+    <div class="box warn"><span class="lab">Common mistake</span>
+     Keep the order consistent — top and bottom must use the <b>same</b> point first.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $A(2,3),B(6,11):\ m=\dfrac{11-3}{6-2}=\dfrac{8}{4}=2$</div>
+     <div class="ex"><span class="tag">2.</span> $A(-1,4),B(3,-4):\ m=\dfrac{-4-4}{3-(-1)}=\dfrac{-8}{4}=-2$</div>
+     <div class="ex"><span class="tag">3.</span> $A(0,5),B(5,5):\ m=\dfrac{5-5}{5-0}=0$</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 4</div>
+</section>
+
+<section class="slide" data-viz="slopeTwoPts">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Compute the Slope</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Substitute and simplify</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="s2_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>A · x&#8321; <span id="s2_x1">-2</span></label><input id="s2_x1s" type="range" min="-6" max="6" step="1" value="-2"></div>
+    <div class="ctrl"><label>A · y&#8321; <span id="s2_y1">-1</span></label><input id="s2_y1s" type="range" min="-6" max="6" step="1" value="-1"></div>
+    <div class="ctrl"><label>B · x&#8322; <span id="s2_x2">3</span></label><input id="s2_x2s" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="ctrl"><label>B · y&#8322; <span id="s2_y2">3</span></label><input id="s2_y2s" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="readout" id="s2_calc"></div>
+    <div class="sticky">The orange/blue steps are the run and rise used in the fraction.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 4</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 05 · Slope</div>
+  <h2 class="heading"><span class="num">5</span> The Four Kinds of Slope</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">The four cases</span>
+     <div class="ex"><span class="term hl-green">m &gt; 0</span> &rarr; line rises &#8599;</div>
+     <div class="ex"><span class="term hl-red">m &lt; 0</span> &rarr; line falls &#8600;</div>
+     <div class="ex"><span class="term hl-blue">m = 0</span> &rarr; horizontal &rarr;</div>
+     <div class="ex"><span class="term hl-purple">m undefined</span> &rarr; vertical &#8593; (run = 0)</div></div>
+    <div class="box warn"><span class="lab">Careful</span>
+     A vertical line has <b>no slope</b> (division by zero), which is different from
+     <b>zero slope</b> (a flat line).</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $y=3x$ &rarr; $m=3>0$ (rises).</div>
+     <div class="ex"><span class="tag">2.</span> $y=-2x+1$ &rarr; $m=-2<0$ (falls).</div>
+     <div class="ex"><span class="tag">3.</span> $y=4$ &rarr; $m=0$; &nbsp; $x=4$ &rarr; $m$ undefined.</div>
+    </div>
+    <div class="sticky">As a line rotates toward vertical, $|m|$ grows without limit.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 5</div>
+</section>
+
+<section class="slide" data-viz="slopeDial">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Rotate the Line</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Spin it and read the slope type</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="sd_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>angle &theta; <span id="sd_a">30&deg;</span></label><input id="sd_as" type="range" min="0" max="180" step="1" value="30"></div>
+    <div id="sd_state"></div>
+    <div class="readout" id="sd_eq"></div>
+    <div class="btnrow">
+      <button class="btn" data-a="30">rising</button><button class="btn" data-a="135">falling</button>
+      <button class="btn" data-a="0">flat</button><button class="btn" data-a="90">vertical</button></div>
+    <div class="sticky">Slope $=\tan\theta$. At $\theta=90&deg;$, $\tan$ blows up &rarr; undefined.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 5</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 06 · Equation Forms</div>
+  <h2 class="heading"><span class="num">6</span> Slope&ndash;Intercept Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A way of writing a line so its <span class="term hl-blue">slope</span> and <span class="term hl-orange">y-intercept</span> can be read <b>directly</b> from the equation.</div>
+    <div class="box formula"><span class="lab">The form</span>
+     <div style="text-align:center">$$ y=\textcolor{#1f6feb}{m}x+\textcolor{#d9760a}{b} $$</div></div>
+    <div class="body">
+     <p><span class="term hl-blue">m</span> = slope (the tilt)</p>
+     <p><span class="term hl-orange">b</span> = y-intercept, where the line meets the y-axis at $(0,b)$.</p></div>
+    <div class="sticky"><b>Quick check:</b> put $x=0$ &rarr; $y=b$. Always the y-intercept.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $y=2x+3$: $m=2$, crosses at $(0,3)$.</div>
+     <div class="ex"><span class="tag">2.</span> $y=-x+1$: $m=-1$, crosses at $(0,1)$.</div>
+     <div class="ex"><span class="tag">3.</span> $y=\tfrac12 x-2$: $m=\tfrac12$, crosses at $(0,-2)$.</div>
+    </div>
+    <div class="box note"><span class="lab">Why we love it</span>
+     Read the line's behaviour straight off the equation — no working needed.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 6</div>
+</section>
+
+<section class="slide" data-viz="slopeIntercept">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · y = mx + b</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">See how m and b shape the line</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="si_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m <span id="si_m">1.0</span></label><input id="si_ms" type="range" min="-4" max="4" step="0.1" value="1"></div>
+    <div class="ctrl"><label>intercept b <span id="si_b">1.0</span></label><input id="si_bs" type="range" min="-5" max="5" step="0.5" value="1"></div>
+    <div class="readout" id="si_eq"></div>
+    <div class="readout blue" id="si_int"></div>
+    <div class="sticky">Change <b>b</b> &rarr; line slides up/down. Change <b>m</b> &rarr; line tilts about its intercept.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 6</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 07 · Equation Forms</div>
+  <h2 class="heading"><span class="num">7</span> Point&ndash;Slope Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A way of writing a line from <span class="term hl-blue">one known point</span> on it and its <span class="term hl-orange">slope</span>.</div>
+    <div class="box formula"><span class="lab">The form</span>
+     <div style="text-align:center">$$ y-y_1=m\,(x-x_1) $$</div></div>
+    <div class="box def"><span class="lab">When to use</span>
+     You know <span class="term hl-blue">one point</span> $(x_1,y_1)$ on the line and its
+     <span class="term hl-orange">slope</span> $m$.</div>
+    <div class="sticky">It says: starting from $(x_1,y_1)$, the line climbs by $m$ for each step in $x$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Point $(2,5)$, $m=3$: $\,y-5=3(x-2)$.</div>
+     <div class="ex"><span class="tag">2.</span> Tidy it: $y=3x-1$.</div>
+     <div class="ex"><span class="tag">3.</span> Point $(-1,4)$, $m=-2$: $\,y-4=-2(x+1)\Rightarrow y=-2x+2$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 7</div>
+</section>
+
+<section class="slide" data-viz="pointSlope">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Pivot Through a Point</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Fix a point, swing the slope</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ps_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>x&#8321; <span id="ps_x1">2</span></label><input id="ps_x1s" type="range" min="-6" max="6" step="1" value="2"></div>
+    <div class="ctrl"><label>y&#8321; <span id="ps_y1">1</span></label><input id="ps_y1s" type="range" min="-6" max="6" step="1" value="1"></div>
+    <div class="ctrl"><label>slope m <span id="ps_m">1.0</span></label><input id="ps_ms" type="range" min="-4" max="4" step="0.1" value="1"></div>
+    <div class="readout" id="ps_eq"></div>
+    <div class="readout blue" id="ps_eq2"></div>
+    <div class="sticky">The line always passes through the fixed red point, no matter the slope.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 7</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 08 · Equation Forms</div>
+  <h2 class="heading"><span class="num">8</span> Two-Point Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A way of writing a line <b>directly</b> from <span class="term hl-green">two known points</span> on it.</div>
+    <div class="box formula"><span class="lab">The form</span>
+     <div style="text-align:center">$$ y-y_1=\dfrac{y_2-y_1}{x_2-x_1}\,(x-x_1) $$</div></div>
+    <div class="box def"><span class="lab">When to use</span>
+     You know <span class="term hl-green">two points</span> but not the slope — it builds the
+     slope for you, then uses point&ndash;slope.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $(1,2),(3,6)$: slope $=2$, so $y-2=2(x-1)\Rightarrow y=2x$.</div>
+     <div class="ex"><span class="tag">2.</span> $(0,1),(4,3)$: slope $=\tfrac12$, $y=\tfrac12 x+1$.</div>
+     <div class="ex"><span class="tag">3.</span> $(2,5),(2,-3)$: same $x$ &rarr; vertical line $x=2$.</div>
+    </div>
+    <div class="sticky">Two-point form = "find slope, then plug into point&ndash;slope."</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 8</div>
+</section>
+
+<section class="slide" data-viz="twoPointForm">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Build From Two Points</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">From points to equation, step by step</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="tp_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>A · x&#8321; <span id="tp_x1">1</span></label><input id="tp_x1s" type="range" min="-6" max="6" step="1" value="1"></div>
+    <div class="ctrl"><label>A · y&#8321; <span id="tp_y1">2</span></label><input id="tp_y1s" type="range" min="-6" max="6" step="1" value="2"></div>
+    <div class="ctrl"><label>B · x&#8322; <span id="tp_x2">4</span></label><input id="tp_x2s" type="range" min="-6" max="6" step="1" value="4"></div>
+    <div class="ctrl"><label>B · y&#8322; <span id="tp_y2">4</span></label><input id="tp_y2s" type="range" min="-6" max="6" step="1" value="4"></div>
+    <div class="readout" id="tp_slope"></div>
+    <div class="readout blue" id="tp_eq"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 8</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 09 · Equation Forms</div>
+  <h2 class="heading"><span class="num">9</span> Intercept Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A way of writing a line using the points where it <span class="term hl-orange">crosses the two axes</span>.</div>
+    <div class="box formula"><span class="lab">The form</span>
+     <div style="text-align:center">$$ \dfrac{x}{a}+\dfrac{y}{b}=1 $$</div></div>
+    <div class="box def"><span class="lab">Meaning</span>
+     <span class="term hl-orange">a</span> = x-intercept $(a,0)$, &nbsp;
+     <span class="term hl-blue">b</span> = y-intercept $(0,b)$.</div>
+    <div class="box warn"><span class="lab">Limitation</span>
+     Cannot represent lines through the origin or lines parallel to an axis ($a$ or $b$ would be 0).</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $\dfrac{x}{4}+\dfrac{y}{3}=1$ &rarr; cuts axes at $(4,0)$ and $(0,3)$.</div>
+     <div class="ex"><span class="tag">2.</span> Line through $(2,0),(0,5)$: $\dfrac{x}{2}+\dfrac{y}{5}=1$.</div>
+     <div class="ex"><span class="tag">3.</span> Convert $\dfrac{x}{4}+\dfrac{y}{3}=1$ &rarr; $3x+4y=12$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 9</div>
+</section>
+
+<section class="slide" data-viz="interceptForm">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Drag the Intercepts</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Set where the line cuts each axis</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="if_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>x-intercept a <span id="if_a">4</span></label><input id="if_as" type="range" min="-6" max="6" step="1" value="4"></div>
+    <div class="ctrl"><label>y-intercept b <span id="if_b">3</span></label><input id="if_bs" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="readout" id="if_eq"></div>
+    <div class="readout blue" id="if_gen"></div>
+    <div class="sticky">Watch both intercept dots — the line always joins $(a,0)$ and $(0,b)$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 9</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 10 · Equation Forms</div>
+  <h2 class="heading"><span class="num">10</span> General (Standard) Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The standard linear equation that can represent <b>every</b> straight line, including vertical ones.</div>
+    <div class="box formula"><span class="lab">The form</span>
+     <div style="text-align:center">$$ Ax+By+C=0 $$</div></div>
+    <div class="box def"><span class="lab">Read-offs</span>
+     slope $=-\dfrac{A}{B}$, &nbsp; x-intercept $=-\dfrac{C}{A}$, &nbsp; y-intercept $=-\dfrac{C}{B}$.</div>
+    <div class="sticky">Every straight line can be written this way — even vertical ones ($B=0$).</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $2x+3y-6=0$: slope $=-\tfrac23$, y-int $=2$.</div>
+     <div class="ex"><span class="tag">2.</span> $x-y+1=0 \Rightarrow y=x+1$ (slope $1$).</div>
+     <div class="ex"><span class="tag">3.</span> $3x+12=0 \Rightarrow x=-4$ (vertical, $B=0$).</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 10</div>
+</section>
+
+<section class="slide" data-viz="generalForm">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · A x + B y + C = 0</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Tune the coefficients</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="gf_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>A <span id="gf_a">2</span></label><input id="gf_as" type="range" min="-5" max="5" step="1" value="2"></div>
+    <div class="ctrl"><label>B <span id="gf_b">3</span></label><input id="gf_bs" type="range" min="-5" max="5" step="1" value="3"></div>
+    <div class="ctrl"><label>C <span id="gf_c">-6</span></label><input id="gf_cs" type="range" min="-10" max="10" step="1" value="-6"></div>
+    <div class="readout" id="gf_eq"></div>
+    <div class="readout blue" id="gf_slope"></div>
+    <div class="sticky">$B=0$ &rarr; vertical line. $A=0$ &rarr; horizontal line.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 10</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 11 · Equation Forms</div>
+  <h2 class="heading"><span class="num">11</span> Converting Between Forms</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Big idea</span>
+     All forms describe the <span class="term hl-green">same line</span>. Pick whichever is most
+     convenient, then rearrange algebraically.</div>
+    <div class="box note"><span class="lab">Routes</span>
+     <div class="ex">general &rarr; slope-intercept: solve for $y$.</div>
+     <div class="ex">slope-intercept &rarr; general: move all terms to one side.</div>
+     <div class="ex">point-slope &rarr; slope-intercept: expand brackets.</div></div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $2x+3y-6=0\Rightarrow y=-\tfrac23x+2$.</div>
+     <div class="ex"><span class="tag">2.</span> $y=\tfrac12x-1\Rightarrow x-2y-2=0$.</div>
+     <div class="ex"><span class="tag">3.</span> $y-4=2(x-1)\Rightarrow y=2x+2$.</div>
+    </div>
+    <div class="sticky">Same line, four costumes. The next page shows all of them update together.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 11</div>
+</section>
+
+<section class="slide" data-viz="convertForms">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · One Line, Four Forms</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Move the line — every form updates</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="cf_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m <span id="cf_m">2.0</span></label><input id="cf_ms" type="range" min="-4" max="4" step="0.5" value="2"></div>
+    <div class="ctrl"><label>intercept b <span id="cf_b">-1.0</span></label><input id="cf_bs" type="range" min="-5" max="5" step="0.5" value="-1"></div>
+    <div class="readout" id="cf_si" style="border-color:var(--green)"></div>
+    <div class="readout" id="cf_ps" style="border-color:var(--orange)"></div>
+    <div class="readout blue" id="cf_gen"></div>
+    <div class="readout" id="cf_int" style="border-color:var(--purple)"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 11</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 12 · Angles</div>
+  <h2 class="heading"><span class="num">12</span> Angle of Inclination</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">angle of inclination</span> $\theta$ is the angle a line makes with the
+     <span class="term hl-orange">positive x-axis</span>, measured anticlockwise, with $0^\circ\le\theta<180^\circ$.</div>
+    <div class="box formula"><span class="lab">Link to slope</span>
+     <div style="text-align:center">$$ m=\tan\theta $$</div></div>
+    <div class="sticky">Slope is just the tangent of the tilt angle. Flat line: $\theta=0$. Vertical: $\theta=90^\circ$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $\theta=45^\circ \Rightarrow m=\tan45^\circ=1$.</div>
+     <div class="ex"><span class="tag">2.</span> $\theta=60^\circ \Rightarrow m=\tan60^\circ=\sqrt3\approx1.73$.</div>
+     <div class="ex"><span class="tag">3.</span> $\theta=135^\circ \Rightarrow m=\tan135^\circ=-1$.</div>
+    </div>
+    <div class="box warn"><span class="lab">Careful</span>
+     Angles between $90^\circ$ and $180^\circ$ give <b>negative</b> slopes.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 12</div>
+</section>
+
+<section class="slide" data-viz="inclination">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Inclination Angle</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Increase the angle, read the slope</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="in_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>angle &theta; <span id="in_a">45&deg;</span></label><input id="in_as" type="range" min="0" max="179" step="1" value="45"></div>
+    <div class="readout" id="in_eq"></div>
+    <div id="in_state"></div>
+    <div class="sticky">Watch $\tan\theta$ shoot up as $\theta$ nears $90^\circ$ — that is why vertical slope is undefined.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 12</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 13 · Angles</div>
+  <h2 class="heading"><span class="num">13</span> Angle Between Two Lines</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">angle between two lines</span> is the acute angle $\theta$ formed where
+     they cross, found from their slopes $m_1,m_2$.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ \tan\theta=\left|\dfrac{m_1-m_2}{1+m_1 m_2}\right| $$</div></div>
+    <div class="sticky">Numerator = difference of slopes; denominator $=0$ means the lines are perpendicular.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $m_1=1,m_2=0:\ \tan\theta=|1|\Rightarrow\theta=45^\circ$.</div>
+     <div class="ex"><span class="tag">2.</span> $m_1=2,m_2=-1:\ \tan\theta=\left|\tfrac{3}{-1}\right|=3\Rightarrow\theta\approx71.6^\circ$.</div>
+     <div class="ex"><span class="tag">3.</span> $m_1 m_2=-1\Rightarrow$ denominator $0\Rightarrow\theta=90^\circ$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 13</div>
+</section>
+
+<section class="slide" data-viz="angleBetween">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Angle Between Lines</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Two slopes, one angle</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ab_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m&#8321; <span id="ab_m1">1.0</span></label><input id="ab_m1s" type="range" min="-4" max="4" step="0.1" value="1"></div>
+    <div class="ctrl"><label>slope m&#8322; <span id="ab_m2">-1.0</span></label><input id="ab_m2s" type="range" min="-4" max="4" step="0.1" value="-1"></div>
+    <div class="readout" id="ab_calc"></div>
+    <div id="ab_state"></div>
+    <div class="sticky">Try to make the two lines perpendicular — the angle readout hits $90^\circ$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 13</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 14 · Relationships</div>
+  <h2 class="heading"><span class="num">14</span> Parallel Lines</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     <span class="term hl-blue">Parallel lines</span> never meet — they have the
+     <span class="term hl-green">same slope</span> but different intercepts.</div>
+    <div class="box formula"><span class="lab">Condition</span>
+     <div style="text-align:center">$$ m_1=m_2 $$</div></div>
+    <div class="sticky">Same steepness, same direction, just shifted apart.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $y=2x+1$ and $y=2x-4$: both $m=2$ &rarr; parallel.</div>
+     <div class="ex"><span class="tag">2.</span> $3x+y=5$ and $3x+y=-2$: both $m=-3$ &rarr; parallel.</div>
+     <div class="ex"><span class="tag">3.</span> $y=2x$ and $y=3x$: different slopes &rarr; not parallel.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 14</div>
+</section>
+
+<section class="slide" data-viz="parallelLines">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Parallel Detector</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">When do the slopes match?</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="pl_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m&#8321; <span id="pl_m1">2.0</span></label><input id="pl_m1s" type="range" min="-4" max="4" step="0.5" value="2"></div>
+    <div class="ctrl"><label>slope m&#8322; <span id="pl_m2">1.0</span></label><input id="pl_m2s" type="range" min="-4" max="4" step="0.5" value="1"></div>
+    <div id="pl_state"></div>
+    <div class="readout" id="pl_calc"></div>
+    <div class="btnrow"><button class="btn" id="pl_make">make them parallel</button></div>
+    <div class="sticky">Parallel exactly when $m_1=m_2$. The status turns green when they match.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 14</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 15 · Relationships</div>
+  <h2 class="heading"><span class="num">15</span> Perpendicular Lines</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     <span class="term hl-blue">Perpendicular lines</span> cross at a <span class="term hl-orange">right angle</span> ($90^\circ$);
+     the product of their slopes is $-1$.</div>
+    <div class="box formula"><span class="lab">Condition</span>
+     <div style="text-align:center">$$ m_1\cdot m_2=-1 \quad\Leftrightarrow\quad m_2=-\dfrac{1}{m_1} $$</div></div>
+    <div class="box warn"><span class="lab">Special case</span>
+     A horizontal line ($m=0$) and a vertical line are perpendicular, even though $0\times\infty$ is undefined.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $m_1=2 \Rightarrow m_2=-\tfrac12$ (since $2\cdot-\tfrac12=-1$).</div>
+     <div class="ex"><span class="tag">2.</span> $y=3x+1 \perp y=-\tfrac13x+4$.</div>
+     <div class="ex"><span class="tag">3.</span> $m_1=-\tfrac34 \Rightarrow m_2=\tfrac43$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 15</div>
+</section>
+
+<section class="slide" data-viz="perpLines">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Perpendicular Pair</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">The second slope follows the first</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="pr_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m&#8321; <span id="pr_m1">2.0</span></label><input id="pr_m1s" type="range" min="-4" max="4" step="0.1" value="2"></div>
+    <div class="readout" id="pr_calc"></div>
+    <div id="pr_state"></div>
+    <div class="sticky">The orange line is always $-1/m_1$. Their product stays at $-1$, so they meet at $90^\circ$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 15</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 16 · Distances</div>
+  <h2 class="heading"><span class="num">16</span> Distance of a Point from a Line</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">distance</span> from a point to a line is the <b>shortest</b> length —
+     measured along the <span class="term hl-orange">perpendicular</span> from the point to the line.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ d=\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}} $$</div></div>
+    <div class="sticky">Line must be in general form $Ax+By+C=0$. Plug the point $(x_0,y_0)$ in.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Point $(0,0)$, line $3x+4y-10=0$: $d=\tfrac{|-10|}{5}=2$.</div>
+     <div class="ex"><span class="tag">2.</span> Point $(1,2)$, line $x+y-1=0$: $d=\tfrac{|2|}{\sqrt2}=\sqrt2$.</div>
+     <div class="ex"><span class="tag">3.</span> Point on the line &rarr; $d=0$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 16</div>
+</section>
+
+<section class="slide" data-viz="pointLineDist">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Point-to-Line Distance</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Drag the point, watch the gap</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="dp_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>point x&#8320; <span id="dp_x">2</span></label><input id="dp_xs" type="range" min="-6" max="6" step="1" value="2"></div>
+    <div class="ctrl"><label>point y&#8320; <span id="dp_y">4</span></label><input id="dp_ys" type="range" min="-6" max="6" step="1" value="4"></div>
+    <div class="readout blue" id="dp_line"></div>
+    <div class="readout" id="dp_d"></div>
+    <div class="sticky">The dashed segment is the perpendicular — the shortest route to the line.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 16</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 17 · Distances</div>
+  <h2 class="heading"><span class="num">17</span> Distance Between Two Parallel Lines</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">distance between parallel lines</span> is the constant perpendicular
+     gap between them — the same everywhere.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ d=\dfrac{|c_1-c_2|}{\sqrt{1+m^2}} $$</div></div>
+    <div class="sticky">For $y=mx+c_1$ and $y=mx+c_2$. Same $m$ is required (they must be parallel).</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $y=x+1,\ y=x-3$: $d=\tfrac{|4|}{\sqrt2}=2\sqrt2$.</div>
+     <div class="ex"><span class="tag">2.</span> $y=2x,\ y=2x+5$: $d=\tfrac{5}{\sqrt5}=\sqrt5$.</div>
+     <div class="ex"><span class="tag">3.</span> Closer intercepts &rarr; smaller gap.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 17</div>
+</section>
+
+<section class="slide" data-viz="parallelDist">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Gap Between Parallels</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Slide one line, measure the gap</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="dl_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>shared slope m <span id="dl_m">1.0</span></label><input id="dl_ms" type="range" min="-3" max="3" step="0.5" value="1"></div>
+    <div class="ctrl"><label>intercept c&#8321; <span id="dl_c1">1</span></label><input id="dl_c1s" type="range" min="-6" max="6" step="1" value="1"></div>
+    <div class="ctrl"><label>intercept c&#8322; <span id="dl_c2">-3</span></label><input id="dl_c2s" type="range" min="-6" max="6" step="1" value="-3"></div>
+    <div class="readout" id="dl_d"></div>
+    <div class="sticky">Both lines share the slope, so they stay parallel as you slide them.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 17</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 18 · Distances</div>
+  <h2 class="heading"><span class="num">18</span> Foot of the Perpendicular</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">foot of the perpendicular</span> from a point to a line is the
+     point on the line <span class="term hl-orange">closest</span> to it — where the perpendicular lands.</div>
+    <div class="box note"><span class="lab">How to find it</span>
+     Drop a line through the point with slope $-1/m$ (perpendicular), then find where it
+     <span class="term hl-green">meets</span> the original line.</div>
+    <div class="sticky">The foot, the point, and the perpendicular segment form the shortest distance.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> From $(0,0)$ to $y=x$: foot is the origin's projection $(0,0)$ lies on it &rarr; itself.</div>
+     <div class="ex"><span class="tag">2.</span> From $(4,0)$ to $y=x$: foot $=(2,2)$.</div>
+     <div class="ex"><span class="tag">3.</span> The segment point&ndash;foot is perpendicular to the line.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 18</div>
+</section>
+
+<section class="slide" data-viz="footPerp">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Project a Point</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Find the closest point on the line</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="fp_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>point x&#8320; <span id="fp_x">-3</span></label><input id="fp_xs" type="range" min="-6" max="6" step="1" value="-3"></div>
+    <div class="ctrl"><label>point y&#8320; <span id="fp_y">4</span></label><input id="fp_ys" type="range" min="-6" max="6" step="1" value="4"></div>
+    <div class="ctrl"><label>line slope m <span id="fp_m">1.0</span></label><input id="fp_ms" type="range" min="-3" max="3" step="0.5" value="1"></div>
+    <div class="readout blue" id="fp_foot"></div>
+    <div class="sticky">The green foot is always where the perpendicular from your point meets the blue line.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 18</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 19 · Division of a Segment</div>
+  <h2 class="heading"><span class="num">19</span> Section Formula — Internal Division</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A point $P$ <span class="term hl-blue">divides internally</span> the segment $AB$ in ratio $m:n$ if it lies
+     <span class="term hl-orange">between</span> $A$ and $B$ with $AP:PB=m:n$.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ P=\left(\dfrac{m x_2+n x_1}{m+n},\ \dfrac{m y_2+n y_1}{m+n}\right) $$</div></div>
+    <div class="sticky">The point sits nearer whichever side has the smaller ratio number.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $A(0,0),B(6,0),\ 1:2 \Rightarrow P=(2,0)$.</div>
+     <div class="ex"><span class="tag">2.</span> $A(1,2),B(4,8),\ 2:1 \Rightarrow P=(3,6)$.</div>
+     <div class="ex"><span class="tag">3.</span> Ratio $1:1$ gives the midpoint.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 19</div>
+</section>
+
+<section class="slide" data-viz="sectionInternal">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Internal Division</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Slide the ratio along the segment</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="se_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>ratio part m <span id="se_m">1</span></label><input id="se_ms" type="range" min="1" max="5" step="1" value="1"></div>
+    <div class="ctrl"><label>ratio part n <span id="se_n">1</span></label><input id="se_ns" type="range" min="1" max="5" step="1" value="1"></div>
+    <div class="readout blue" id="se_ratio"></div>
+    <div class="readout" id="se_p"></div>
+    <div class="sticky">$A(-4,-2)$ and $B(4,3)$ are fixed. The purple point $P$ splits $AB$ as $m:n$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 19</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 20 · Division of a Segment</div>
+  <h2 class="heading"><span class="num">20</span> Midpoint</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">midpoint</span> is the point exactly <span class="term hl-orange">halfway</span>
+     between two points — internal division in ratio $1:1$.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ M=\left(\dfrac{x_1+x_2}{2},\ \dfrac{y_1+y_2}{2}\right) $$</div></div>
+    <div class="sticky">Just average the x's and average the y's.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $(0,0),(4,6)\Rightarrow M=(2,3)$.</div>
+     <div class="ex"><span class="tag">2.</span> $(-2,5),(2,1)\Rightarrow M=(0,3)$.</div>
+     <div class="ex"><span class="tag">3.</span> $(1,1),(7,1)\Rightarrow M=(4,1)$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 20</div>
+</section>
+
+<section class="slide" data-viz="midpoint">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Midpoint</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Average the coordinates</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="mp_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>A · x&#8321; <span id="mp_x1">-3</span></label><input id="mp_x1s" type="range" min="-6" max="6" step="1" value="-3"></div>
+    <div class="ctrl"><label>A · y&#8321; <span id="mp_y1">-1</span></label><input id="mp_y1s" type="range" min="-6" max="6" step="1" value="-1"></div>
+    <div class="ctrl"><label>B · x&#8322; <span id="mp_x2">3</span></label><input id="mp_x2s" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="ctrl"><label>B · y&#8322; <span id="mp_y2">5</span></label><input id="mp_y2s" type="range" min="-6" max="6" step="1" value="5"></div>
+    <div class="readout blue" id="mp_out"></div>
+    <div class="sticky">The green midpoint stays exactly between A and B as you move them.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 20</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 21 · Division of a Segment</div>
+  <h2 class="heading"><span class="num">21</span> Section Formula — External Division</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A point $P$ <span class="term hl-blue">divides externally</span> in ratio $m:n$ if it lies on the line
+     $AB$ but <span class="term hl-orange">outside</span> the segment.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ P=\left(\dfrac{m x_2-n x_1}{m-n},\ \dfrac{m y_2-n y_1}{m-n}\right) $$</div></div>
+    <div class="box warn"><span class="lab">Note</span>
+     Same as internal but with <b>minus</b> signs. Requires $m\neq n$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $A(0,0),B(4,0),\ 3:1 \Rightarrow P=(6,0)$ (past B).</div>
+     <div class="ex"><span class="tag">2.</span> $A(1,1),B(3,3),\ 2:1 \Rightarrow P=(5,5)$.</div>
+     <div class="ex"><span class="tag">3.</span> External point lies beyond an endpoint.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 21</div>
+</section>
+
+<section class="slide" data-viz="sectionExternal">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · External Division</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Push the point beyond the segment</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ex_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>ratio part m <span id="ex_m">3</span></label><input id="ex_ms" type="range" min="1" max="5" step="1" value="3"></div>
+    <div class="ctrl"><label>ratio part n <span id="ex_n">1</span></label><input id="ex_ns" type="range" min="1" max="5" step="1" value="1"></div>
+    <div class="readout blue" id="ex_ratio"></div>
+    <div class="readout" id="ex_p"></div>
+    <div class="sticky">$A(-3,-1),B(2,2)$ fixed. When $m=n$ the formula breaks (parallel at infinity).</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 21</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 22 · Application</div>
+  <h2 class="heading"><span class="num">22</span> Collinearity of Three Points</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Three points are <span class="term hl-blue">collinear</span> if they all lie on a
+     <span class="term hl-orange">single straight line</span>.</div>
+    <div class="box formula"><span class="lab">Tests</span>
+     <div style="text-align:center">$$ \text{slope}_{AB}=\text{slope}_{BC} $$</div>
+     <div style="text-align:center">or area of $\triangle ABC=0$.</div></div>
+    <div class="sticky">If three points make a triangle of zero area, they are really just on one line.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $(0,0),(1,1),(2,2)$: equal slopes &rarr; collinear.</div>
+     <div class="ex"><span class="tag">2.</span> $(0,0),(1,2),(2,4)$: slope $2$ throughout &rarr; collinear.</div>
+     <div class="ex"><span class="tag">3.</span> $(0,0),(1,1),(2,5)$: slopes differ &rarr; not collinear.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 22</div>
+</section>
+
+<section class="slide" data-viz="collinear">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Collinearity Check</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Move C until the area hits zero</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="co_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>C · x&#8323; <span id="co_x">2</span></label><input id="co_xs" type="range" min="-6" max="6" step="1" value="2"></div>
+    <div class="ctrl"><label>C · y&#8323; <span id="co_y">5</span></label><input id="co_ys" type="range" min="-6" max="6" step="1" value="5"></div>
+    <div class="readout" id="co_area"></div>
+    <div id="co_state"></div>
+    <div class="sticky">$A(-4,-2),B(0,1)$ fixed. Area $=0$ means all three lie on one line.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 22</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 23 · Summary</div>
+  <h2 class="heading"><span class="num">23</span> Straight Lines — Formula Sheet</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box formula"><span class="lab">Slope</span>
+     $m=\dfrac{y_2-y_1}{x_2-x_1}=\tan\theta$</div>
+    <div class="box formula"><span class="lab">Equation forms</span>
+     <div class="ex">slope-intercept: $y=mx+b$</div>
+     <div class="ex">point-slope: $y-y_1=m(x-x_1)$</div>
+     <div class="ex">two-point &amp; intercept: $\tfrac{x}{a}+\tfrac{y}{b}=1$</div>
+     <div class="ex">general: $Ax+By+C=0$</div></div>
+    <div class="box def"><span class="lab">Relationships</span>
+     parallel: $m_1=m_2$ &nbsp;·&nbsp; perpendicular: $m_1 m_2=-1$</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Angles &amp; distances</span>
+     <div class="ex">angle: $\tan\theta=\left|\tfrac{m_1-m_2}{1+m_1m_2}\right|$</div>
+     <div class="ex">point&ndash;line: $d=\tfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$</div>
+     <div class="ex">parallels: $d=\tfrac{|c_1-c_2|}{\sqrt{1+m^2}}$</div></div>
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Division</span>
+     <div class="ex">internal: $\left(\tfrac{mx_2+nx_1}{m+n},\tfrac{my_2+ny_1}{m+n}\right)$</div>
+     <div class="ex">midpoint: $\left(\tfrac{x_1+x_2}{2},\tfrac{y_1+y_2}{2}\right)$</div></div>
+    <div class="sticky">You now have every tool to analyse any straight line. Next stop: circles.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">summary · 23</div>
+</section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">&lsaquo;</button>
+  <span class="count"><span id="cur">1</span> / <span id="tot">1</span></span>
+  <button id="next">&rsaquo;</button>
+</div>
+
+<script src="lines.js"></script>
+</body>
+</html>

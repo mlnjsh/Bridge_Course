@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Points to a Surface — Plotting z = f(x, y)</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1:      #fcfcfb;
+    --page:           #f9f9f7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --muted:          #898781;
+    --grid:           #e1e0d9;
+    --axis:           #c3c2b7;
+    --border:         rgba(11,11,11,0.10);
+    --series-1:       #2a78d6;
+    --accent:         #eb6834;
+    --row-highlight:  rgba(235,104,52,0.10);
+    --wire:           rgba(11,11,11,0.22);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1:      #1a1a19;
+      --page:           #0d0d0d;
+      --text-primary:   #ffffff;
+      --text-secondary: #c3c2b7;
+      --muted:          #898781;
+      --grid:           #2c2c2a;
+      --axis:           #4a4a46;
+      --border:         rgba(255,255,255,0.10);
+      --series-1:       #3987e5;
+      --accent:         #d95926;
+      --row-highlight:  rgba(217,89,38,0.16);
+      --wire:           rgba(255,255,255,0.16);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page); color: var(--text-primary);
+    padding: 20px; min-height: 100vh;
+  }
+  .app { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 650; margin-bottom: 2px; }
+  .subtitle { color: var(--text-secondary); font-size: 13.5px; margin-bottom: 14px; }
+
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
+  }
+  .controls label { font-size: 12.5px; color: var(--text-secondary); }
+  select, button {
+    font: inherit; font-size: 13.5px; color: var(--text-primary);
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer;
+  }
+  select:hover, button:hover { border-color: var(--muted); }
+  button.primary { background: var(--series-1); color: #fff; border-color: transparent; font-weight: 600; min-width: 84px; }
+  .slider-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 220px; }
+  input[type=range] { flex: 1; accent-color: var(--series-1); cursor: pointer; }
+  .step-label { font-size: 12.5px; color: var(--text-secondary); min-width: 120px; text-align: right; font-variant-numeric: tabular-nums; }
+  .chk { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--text-secondary); cursor: pointer; user-select: none; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(255px, 1fr); gap: 12px; }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+
+  .panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .plot-panel { padding: 6px; position: relative; }
+  canvas { display: block; width: 100%; height: auto; border-radius: 6px; cursor: grab; touch-action: none; }
+  canvas.dragging { cursor: grabbing; }
+  .rotate-hint {
+    position: absolute; right: 16px; bottom: 12px;
+    font-size: 11.5px; color: var(--muted); pointer-events: none;
+    background: var(--surface-1); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border);
+  }
+
+  .side { display: flex; flex-direction: column; gap: 12px; }
+  .working { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .working .wk-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+  .working .wk-line { font-size: 16.5px; font-weight: 600; min-height: 24px; }
+  .working .wk-line .hl { color: var(--accent); }
+  .working .wk-note { font-size: 12.5px; color: var(--text-secondary); margin-top: 6px; min-height: 48px; line-height: 1.45; }
+
+  .table-panel { padding: 10px 12px 4px; }
+  .table-panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .table-scroll { max-height: 322px; overflow-y: auto; margin: 0 -12px; padding: 0 12px 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-size: 11.5px; color: var(--muted); font-weight: 600; padding: 3px 7px; border-bottom: 1px solid var(--grid); position: sticky; top: 0; background: var(--surface-1); }
+  td { padding: 3.5px 7px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+  tr.pending td { color: transparent; }
+  tr.pending td:first-child { color: var(--grid); }
+  tr.pending td:nth-child(2), tr.pending td:nth-child(3) { color: var(--muted); }
+  tr.done td { color: var(--text-primary); }
+  tr.current td { background: var(--row-highlight); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  td .zv { color: var(--series-1); font-weight: 600; }
+  tr.current td .zv { color: var(--accent); }
+  tr.pending td .zv { color: transparent; }
+
+  .tooltip {
+    position: absolute; pointer-events: none; z-index: 5;
+    background: var(--text-primary); color: var(--page);
+    font-size: 12px; font-weight: 600; padding: 4px 8px;
+    border-radius: 6px; transform: translate(-50%, -140%);
+    white-space: nowrap; opacity: 0; transition: opacity 0.12s;
+  }
+  .foot { margin-top: 10px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body class="viz-root">
+<div class="app">
+  <h1>From Points to a Surface</h1>
+  <p class="subtitle">In 3D, a function takes <em>two</em> inputs: z = f(x, y). Each pair (x, y) on the floor gets a height — plot the points one at a time, then let the smooth surface grow through them.</p>
+
+  <div class="controls">
+    <label for="fnSelect">Function</label>
+    <select id="fnSelect" aria-label="Choose function"></select>
+    <button class="primary" id="playBtn">▶ Play</button>
+    <button id="resetBtn">Reset</button>
+    <div class="slider-wrap">
+      <input type="range" id="stepSlider" min="0" max="26" value="0" step="1" aria-label="Step through points">
+      <span class="step-label" id="stepLabel">Start — axes only</span>
+    </div>
+    <label class="chk"><input type="checkbox" id="keepGuides"> keep dotted guides</label>
+  </div>
+
+  <div class="layout">
+    <div class="panel plot-panel">
+      <canvas id="plot" aria-label="3D coordinate system where points of the chosen surface are plotted one by one and then connected by a smooth surface. Drag to rotate."></canvas>
+      <div class="rotate-hint">drag to rotate</div>
+      <div class="tooltip" id="tooltip"></div>
+    </div>
+
+    <div class="side">
+      <div class="working">
+        <div class="wk-title">Current step</div>
+        <div class="wk-line" id="workLine">Press ▶ Play or drag the slider</div>
+        <div class="wk-note" id="workNote">Locating a point in 3D takes three moves: walk to x along the x-axis, slide to y, then rise to the height z = f(x, y). The dotted lines trace exactly those moves.</div>
+      </div>
+
+      <div class="panel table-panel">
+        <h2>Table of values — 5 × 5 grid</h2>
+        <div class="table-scroll">
+          <table id="valTable">
+            <thead><tr><th>#</th><th>x</th><th>y</th><th>f(x, y)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">The 25 sample points sit on a 5 × 5 grid of (x, y) pairs, plotted in rings outward from the origin. The surface is <em>all</em> points (x, y, f(x, y)) — the samples are just where we checked. Color encodes height: light = low, dark = high.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- helpers ----------
+  const fmt = v => {
+    if (!isFinite(v)) return '–';
+    const r = Math.round(v * 1000) / 1000;
+    return (Object.is(r, -0) ? 0 : r).toString();
+  };
+  const fx = x => (x < 0 ? `(${fmt(x)})` : fmt(x));
+
+  // ---------- functions ----------
+  const FUNCS = {
+    bowl: {
+      label: 'z = x² + y²',
+      f: (x, y) => x * x + y * y,
+      work: (x, y) => `f(${fmt(x)}, ${fmt(y)}) = ${fx(x)}² + ${fx(y)}² = ${fmt(x * x + y * y)}`,
+      note: (x, y) => {
+        if (x === 0 && y === 0) return 'Start at the origin: 0² + 0² = 0 — the lowest point of the bowl.';
+        const r2 = x * x + y * y;
+        if (x !== 0 && y !== 0) return `Both inputs contribute: ${fmt(x*x)} from x and ${fmt(y*y)} from y. Any (x, y) at the same distance from the origin gets the same height ${fmt(r2)} — the bowl is circularly symmetric.`;
+        return `Only one input is non-zero here, so this is just the 2D parabola along one axis, lifted into 3D.`;
+      },
+      summary: 'A paraboloid — a bowl. Height depends only on the distance from the origin (x² + y² = r²), so every horizontal slice is a circle.'
+    },
+    saddle: {
+      label: 'z = x² − y²',
+      f: (x, y) => x * x - y * y,
+      work: (x, y) => `f(${fmt(x)}, ${fmt(y)}) = ${fx(x)}² − ${fx(y)}² = ${fmt(x * x - y * y)}`,
+      note: (x, y) => {
+        if (x === 0 && y === 0) return 'The origin: 0 − 0 = 0. But is it a top or a bottom? Watch what happens in each direction…';
+        if (y === 0) return 'Along the x-axis, z = x² — the surface curves UP, like a valley floor rising.';
+        if (x === 0) return 'Along the y-axis, z = −y² — the surface curves DOWN. Up one way, down the other: a saddle.';
+        return `x pushes the height up by ${fmt(x*x)}, y pulls it down by ${fmt(y*y)} — the two inputs fight each other.`;
+      },
+      summary: 'A saddle. Along x the surface rises (z = x²); along y it falls (z = −y²). The origin is a saddle point — a minimum in one direction and a maximum in the other.'
+    },
+    twist: {
+      label: 'z = x · y',
+      f: (x, y) => x * y,
+      work: (x, y) => `f(${fmt(x)}, ${fmt(y)}) = ${fx(x)} · ${fx(y)} = ${fmt(x * y)}`,
+      note: (x, y) => {
+        if (x === 0 || y === 0) return 'If either input is 0 the product is 0 — the surface is flat along both axes.';
+        if (x * y > 0) return `Same signs (both + or both −) multiply to a positive: this quadrant lifts UP.`;
+        return `Opposite signs multiply to a negative: this quadrant dips DOWN.`;
+      },
+      summary: 'Also a saddle, but rotated 45°: quadrants where x and y share a sign rise, quadrants with opposite signs sink, and the surface is perfectly flat along both axes.'
+    },
+    ripple: {
+      label: 'z = cos(x² + y²)',
+      f: (x, y) => Math.cos(x * x + y * y),
+      work: (x, y) => `f(${fmt(x)}, ${fmt(y)}) = cos(${fx(x)}² + ${fx(y)}² ) = cos ${fmt(x*x + y*y)} = ${fmt(Math.cos(x * x + y * y))}`,
+      note: (x, y) => {
+        if (x === 0 && y === 0) return 'cos 0 = 1 — the crest of the central ripple. Angles are in radians.';
+        return `A composition: first compute the squared distance ${fmt(x*x+y*y)}, then take its cosine. Height depends only on distance from the origin, so the waves form rings.`;
+      },
+      summary: 'A ripple — like a stone dropped in water. Because the input to cos is x² + y² (squared distance from the origin), equal heights form concentric circles.'
+    }
+  };
+
+  // ---------- sample points: 5×5 integer grid, rings outward ----------
+  const SAMPLES = (() => {
+    const pts = [];
+    for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) pts.push({ x, y });
+    pts.sort((a, b) => {
+      const ra = Math.max(Math.abs(a.x), Math.abs(a.y)), rb = Math.max(Math.abs(b.x), Math.abs(b.y));
+      if (ra !== rb) return ra - rb;
+      const aa = Math.atan2(a.y, a.x), ab = Math.atan2(b.y, b.x);
+      return aa - ab;
+    });
+    return pts;                       // 25 points, origin first
+  })();
+  const NPTS = SAMPLES.length;        // 25
+  const CURVE_STEP = NPTS + 1;        // 26 = surface
+
+  // ---------- state ----------
+  let fnKey = 'bowl';
+  let step = 0;
+  let playing = false, playTimer = null;
+  let sweepAnim = null, sweepP = 1;   // fraction of surface revealed
+  let yaw = -0.65, elev = 0.46;       // radians
+  let zScale = 1, zMin = 0, zMax = 1; // per function
+  let dragging = false, lastPX = 0, lastPY = 0;
+  let projected = [];                 // screen positions of plotted samples (for hover)
+
+  // ---------- DOM ----------
+  const canvas = document.getElementById('plot');
+  const ctx = canvas.getContext('2d');
+  const fnSelect = document.getElementById('fnSelect');
+  const playBtn = document.getElementById('playBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const slider = document.getElementById('stepSlider');
+  const stepLabel = document.getElementById('stepLabel');
+  const keepGuides = document.getElementById('keepGuides');
+  const workLine = document.getElementById('workLine');
+  const workNote = document.getElementById('workNote');
+  const tbody = document.querySelector('#valTable tbody');
+  const tooltip = document.getElementById('tooltip');
+
+  for (const [k, def] of Object.entries(FUNCS)) {
+    const o = document.createElement('option');
+    o.value = k; o.textContent = def.label;
+    fnSelect.appendChild(o);
+  }
+
+  // ---------- canvas sizing ----------
+  const CW = 660, CH = 520;
+  function sizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = CW * dpr; canvas.height = CH * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  sizeCanvas();
+
+  // ---------- projection ----------
+  const S = 92;                 // px per world unit
+  const CX = CW / 2, CY = CH / 2 + 14;
+  function proj(x, y, zw) {
+    const ca = Math.cos(yaw), sa = Math.sin(yaw);
+    const xr = x * ca - y * sa;
+    const yr = x * sa + y * ca;
+    const cb = Math.cos(elev), sb = Math.sin(elev);
+    return {
+      X: CX + S * xr,
+      Y: CY - S * (zw * cb + yr * sb),
+      d: yr * cb - zw * sb          // larger = farther from viewer
+    };
+  }
+  const zw = z => (z - 0) * zScale;   // world height (z=0 plane stays fixed)
+
+  function computeZRange() {
+    const def = FUNCS[fnKey];
+    zMin = Infinity; zMax = -Infinity;
+    for (let i = 0; i <= 40; i++) for (let j = 0; j <= 40; j++) {
+      const z = def.f(-2.2 + 4.4 * i / 40, -2.2 + 4.4 * j / 40);
+      zMin = Math.min(zMin, z); zMax = Math.max(zMax, z);
+    }
+    zScale = 2.4 / Math.max(zMax - zMin, 1e-9);   // total on-screen height ≈ 2.4 world units
+  }
+
+  // ---------- colors ----------
+  let C = {};
+  function readColors() {
+    const cs = getComputedStyle(document.body);
+    for (const k of ['surface-1','text-primary','text-secondary','muted','grid','axis','series-1','accent','wire'])
+      C[k] = cs.getPropertyValue('--' + k).trim();
+  }
+  // sequential blue ramp (light→dark = low→high)
+  const RAMP = ['#cde2fb', '#86b6ef', '#3987e5', '#1c5cab', '#0d366b'].map(h =>
+    [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+  function heightColor(t, alpha) {
+    t = Math.max(0, Math.min(1, t)) * (RAMP.length - 1);
+    const i = Math.min(RAMP.length - 2, Math.floor(t)), u = t - i;
+    const c = RAMP[i].map((v, k) => Math.round(v + (RAMP[i + 1][k] - v) * u));
+    return `rgba(${c[0]},${c[1]},${c[2]},${alpha})`;
+  }
+
+  // ---------- drawing ----------
+  function line3(a, b, color, width, dash) {
+    const A = proj(a[0], a[1], a[2]), B = proj(b[0], b[1], b[2]);
+    ctx.strokeStyle = color; ctx.lineWidth = width;
+    ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(A.X, A.Y); ctx.lineTo(B.X, B.Y); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function text3(p, str, color, dx, dy, font, align) {
+    const P = proj(p[0], p[1], p[2]);
+    ctx.fillStyle = color; ctx.font = font || '11px system-ui, sans-serif';
+    ctx.textAlign = align || 'center';
+    ctx.fillText(str, P.X + (dx || 0), P.Y + (dy || 0));
+  }
+
+  function niceStep(range, target) {
+    const raw = range / target;
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    for (const m of [1, 2, 2.5, 5, 10]) if (raw <= m * mag) return m * mag;
+    return 10 * mag;
+  }
+
+  function draw() {
+    readColors();
+    const def = FUNCS[fnKey];
+    ctx.clearRect(0, 0, CW, CH);
+    ctx.fillStyle = C['surface-1'];
+    ctx.fillRect(0, 0, CW, CH);
+
+    const E = 2.4; // base-plane extent
+
+    // ----- base grid on z = 0 plane -----
+    for (let v = -2; v <= 2; v++) {
+      line3([v, -E, 0], [v, E, 0], C.grid, 1);
+      line3([-E, v, 0], [E, v, 0], C.grid, 1);
+    }
+
+    // ----- axes through origin -----
+    line3([-E, 0, 0], [E + 0.25, 0, 0], C.axis, 1.6);
+    line3([0, -E, 0], [0, E + 0.25, 0], C.axis, 1.6);
+    const zTop = Math.max(zw(zMax), 0.4) + 0.35, zBot = Math.min(zw(zMin), 0) - 0.15;
+    line3([0, 0, zBot], [0, 0, zTop], C.axis, 1.6);
+    text3([E + 0.45, 0, 0], 'x', C['text-secondary'], 0, 4, 'italic 600 13px system-ui');
+    text3([0, E + 0.45, 0], 'y', C['text-secondary'], 0, 4, 'italic 600 13px system-ui');
+    text3([0, 0, zTop + 0.18], 'z', C['text-secondary'], 0, 0, 'italic 600 13px system-ui');
+
+    // axis tick labels (x, y at integers; z at nice steps)
+    for (let v = -2; v <= 2; v++) {
+      if (v !== 0) {
+        text3([v, -0.02, 0], fmt(v), C.muted, 0, 14);
+        text3([0.02, v, 0], fmt(v), C.muted, -8, 4, null, 'right');
+      }
+    }
+    const zs = niceStep(Math.max(zMax, 0) - Math.min(zMin, 0), 5);
+    for (let z = Math.ceil(Math.min(zMin, 0) / zs) * zs; z <= zMax + 1e-9; z += zs) {
+      if (Math.abs(z) < 1e-9) continue;
+      text3([0, 0, zw(z)], fmt(z), C.muted, -8, 4, null, 'right');
+    }
+
+    // ----- surface (step 26) -----
+    if (step >= CURVE_STEP) {
+      const N = 44; // quads per side (fine enough for the ripple's outer rings)
+      const rowsShown = Math.floor(sweepP * N + 1e-9);
+      const quads = [];
+      const zAbs = Math.max(Math.abs(zMin), Math.abs(zMax));
+      for (let j = 0; j < rowsShown; j++) {
+        const y0 = -2 + 4 * j / N, y1 = -2 + 4 * (j + 1) / N;
+        for (let i = 0; i < N; i++) {
+          const x0 = -2 + 4 * i / N, x1 = -2 + 4 * (i + 1) / N;
+          const zc = def.f((x0 + x1) / 2, (y0 + y1) / 2);
+          const corners = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+            .map(([x, y]) => proj(x, y, zw(def.f(x, y))));
+          quads.push({ corners, d: (corners[0].d + corners[2].d) / 2, t: (zc - zMin) / (zMax - zMin || 1) });
+        }
+      }
+      quads.sort((a, b) => b.d - a.d); // farthest first
+      ctx.lineWidth = 0.7;
+      for (const q of quads) {
+        ctx.beginPath();
+        ctx.moveTo(q.corners[0].X, q.corners[0].Y);
+        for (let k = 1; k < 4; k++) ctx.lineTo(q.corners[k].X, q.corners[k].Y);
+        ctx.closePath();
+        ctx.fillStyle = heightColor(q.t, 0.92);
+        ctx.strokeStyle = C.wire;
+        ctx.fill(); ctx.stroke();
+      }
+    }
+
+    // ----- sample points + guides -----
+    const n = Math.min(step, NPTS);
+    projected = [];
+    for (let i = 0; i < n; i++) {
+      const { x, y } = SAMPLES[i];
+      const z = def.f(x, y), h = zw(z);
+      const isLatest = (i === n - 1) && step <= NPTS;
+
+      if (isLatest || keepGuides.checked) {
+        const gc = isLatest ? C.accent : C.muted;
+        const dash = [4, 5];
+        if (Math.abs(x) > 1e-9) line3([0, 0, 0], [x, 0, 0], gc, 1.4, dash);      // walk to x
+        if (Math.abs(y) > 1e-9) line3([x, 0, 0], [x, y, 0], gc, 1.4, dash);      // slide to y
+        if (Math.abs(z) > 1e-9) line3([x, y, 0], [x, y, h], gc, 1.4, dash);      // rise to z
+        if (isLatest) {
+          // hollow marker at (x, y, 0) — the floor position
+          const F = proj(x, y, 0);
+          ctx.beginPath(); ctx.arc(F.X, F.Y, 3.5, 0, 7);
+          ctx.strokeStyle = C.accent; ctx.lineWidth = 1.6;
+          ctx.fillStyle = C['surface-1']; ctx.fill(); ctx.stroke();
+          if (Math.abs(x) > 1e-9) text3([x / 2, 0, 0], 'x = ' + fmt(x), C.accent, 0, 16, '700 11.5px system-ui');
+          if (Math.abs(y) > 1e-9) text3([x, y / 2, 0], 'y = ' + fmt(y), C.accent, x >= 0 ? 30 : -30, 4, '700 11.5px system-ui');
+          if (Math.abs(z) > 1e-9) text3([x, y, h / 2], 'z = ' + fmt(z), C.accent, 34, 4, '700 11.5px system-ui');
+        }
+      }
+
+      const P = proj(x, y, h);
+      projected.push({ X: P.X, Y: P.Y, x, y, z });
+      if (isLatest) {
+        ctx.beginPath(); ctx.arc(P.X, P.Y, 9.5, 0, 7);
+        ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.globalAlpha = 0.55; ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      ctx.beginPath(); ctx.arc(P.X, P.Y, isLatest ? 5.5 : 4.2, 0, 7);
+      ctx.fillStyle = isLatest ? C.accent : C['series-1'];
+      ctx.fill();
+      // white ring so points read against the surface
+      ctx.strokeStyle = C['surface-1']; ctx.lineWidth = 1.4; ctx.stroke();
+    }
+  }
+
+  // ---------- table & panels ----------
+  function buildTable() {
+    const def = FUNCS[fnKey];
+    tbody.innerHTML = '';
+    SAMPLES.forEach((p, i) => {
+      const z = def.f(p.x, p.y);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${i + 1}</td><td>${fmt(p.x)}</td><td>${fmt(p.y)}</td><td><span class="zv">${fmt(z)}</span></td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function updatePanels() {
+    const def = FUNCS[fnKey];
+    const n = Math.min(step, NPTS);
+    [...tbody.rows].forEach((tr, i) => {
+      tr.className = i < n ? (i === n - 1 && step <= NPTS ? 'done current' : 'done') : 'pending';
+    });
+    const cur = tbody.querySelector('tr.current');
+    if (cur) cur.scrollIntoView({ block: 'nearest' });
+
+    if (step === 0) {
+      stepLabel.textContent = 'Start — axes only';
+      workLine.textContent = 'Press ▶ Play or drag the slider';
+      workNote.textContent = 'Locating a point in 3D takes three moves: walk to x along the x-axis, slide to y, then rise to the height z = f(x, y). The dotted lines trace exactly those moves.';
+    } else if (step <= NPTS) {
+      const { x, y } = SAMPLES[step - 1];
+      stepLabel.textContent = `Point ${step} of ${NPTS}`;
+      workLine.innerHTML = def.work(x, y).replace(/= ([^=]+)$/, '= <span class="hl">$1</span>');
+      workNote.textContent = def.note(x, y);
+    } else {
+      stepLabel.textContent = 'Surface drawn ✓';
+      workLine.textContent = def.label + '  — surface through all points';
+      workNote.textContent = def.summary;
+    }
+    slider.value = step;
+  }
+
+  // ---------- steps & playback ----------
+  function setStep(s, animateSweep) {
+    step = Math.max(0, Math.min(CURVE_STEP, s));
+    if (sweepAnim) { cancelAnimationFrame(sweepAnim); sweepAnim = null; }
+    tooltip.style.opacity = 0;
+    if (step >= CURVE_STEP && animateSweep) {
+      sweepP = 0;
+      const t0 = performance.now(), DUR = 1900;
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / DUR);
+        sweepP = 1 - Math.pow(1 - p, 2); // ease-out
+        draw();
+        if (p < 1) sweepAnim = requestAnimationFrame(tick);
+        else sweepAnim = null;
+      };
+      sweepAnim = requestAnimationFrame(tick);
+    } else {
+      sweepP = 1;
+      draw();
+    }
+    updatePanels();
+  }
+
+  function stopPlay() { playing = false; clearTimeout(playTimer); playBtn.textContent = '▶ Play'; }
+
+  function playTick() {
+    if (!playing) return;
+    if (step >= CURVE_STEP) { stopPlay(); return; }
+    setStep(step + 1, true);
+    if (step >= CURVE_STEP) { stopPlay(); return; }
+    const delay = step <= 5 ? 850 : step <= 12 ? 550 : 380;   // speed up as rings fill in
+    playTimer = setTimeout(playTick, step === NPTS ? 1000 : delay);
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (playing) { stopPlay(); return; }
+    if (step >= CURVE_STEP) setStep(0, false);
+    playing = true; playBtn.textContent = '❚❚ Pause';
+    playTimer = setTimeout(playTick, 350);
+  });
+  resetBtn.addEventListener('click', () => { stopPlay(); setStep(0, false); });
+  slider.addEventListener('input', () => {
+    stopPlay();
+    const t = +slider.value;
+    setStep(t, t === CURVE_STEP && step !== CURVE_STEP);
+  });
+  keepGuides.addEventListener('change', () => draw());
+  fnSelect.addEventListener('change', () => {
+    stopPlay(); fnKey = fnSelect.value;
+    computeZRange(); buildTable(); setStep(0, false);
+  });
+
+  // ---------- rotation & hover ----------
+  function canvasPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return { px: (e.clientX - r.left) * CW / r.width, py: (e.clientY - r.top) * CH / r.height, r };
+  }
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true; canvas.classList.add('dragging');
+    canvas.setPointerCapture(e.pointerId);
+    lastPX = e.clientX; lastPY = e.clientY;
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (dragging) {
+      yaw += (e.clientX - lastPX) * 0.008;
+      elev = Math.max(0.08, Math.min(1.35, elev + (e.clientY - lastPY) * 0.006));
+      lastPX = e.clientX; lastPY = e.clientY;
+      draw();
+      tooltip.style.opacity = 0;
+      return;
+    }
+    // hover: nearest plotted point
+    const { px, py, r } = canvasPos(e);
+    let best = null, bd = 14 * 14;
+    for (const p of projected) {
+      const d = (p.X - px) ** 2 + (p.Y - py) ** 2;
+      if (d < bd) { bd = d; best = p; }
+    }
+    if (best) {
+      tooltip.textContent = `(${fmt(best.x)}, ${fmt(best.y)}, ${fmt(best.z)})`;
+      tooltip.style.left = (best.X / CW * r.width + 6) + 'px';
+      tooltip.style.top = (best.Y / CH * r.height + 4) + 'px';
+      tooltip.style.opacity = 1;
+    } else tooltip.style.opacity = 0;
+  });
+  canvas.addEventListener('pointerup', e => {
+    dragging = false; canvas.classList.remove('dragging');
+    canvas.releasePointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointerleave', () => { tooltip.style.opacity = 0; });
+
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw());
+  }
+  window.addEventListener('resize', () => { sizeCanvas(); draw(); });
+
+  // ---------- init ----------
+  computeZRange();
+  buildTable();
+  setStep(0, false);
+})();
+</script>
+</body>
+</html>

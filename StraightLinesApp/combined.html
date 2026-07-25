@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coordinate Geometry — Interactive Course</title>
+<link rel="stylesheet" href="vendor/fonts/handwriting.css">
+<link rel="stylesheet" href="combined.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="brand">Coordinate Geometry · Bridge Course</div>
+<div class="deck" id="deck">
+<section class="slide active">
+  <div class="pad" style="justify-content:center">
+    <div class="kicker">Bridge Course · Week 4</div>
+    <h1 class="title">Coordinate Geometry</h1>
+    <div class="body muted" style="max-width:660px">Straight lines &amp; circles — one interactive idea per page.
+      Read the concept, then drag the sliders to see it work.</div>
+    <div class="btnrow" style="margin-top:18px">
+      <button class="btn" onclick="show(1)">Part 1 · Straight Lines</button>
+      <button class="btn" onclick="show(2)" style="border-color:#17924a;color:#17924a">Part 2 · Circles</button>
+    </div>
+    <div class="sticky" style="margin-top:20px;max-width:580px"><b>Navigate:</b> &larr; &rarr; arrow keys or the
+      &lsaquo; &rsaquo; buttons. Jump anywhere from the two Contents pages.</div>
+  </div>
+  <div class="foot">start</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Contents</div>
+  <h2 class="heading">Part 1 · Straight Lines</h2>
+  <div class="tocgrid">
+   <button class="tocitem" onclick="show(4)"><b>1</b> What is a Straight Line?</button>
+   <button class="tocitem" onclick="show(6)"><b>2</b> The Coordinate Plane</button>
+   <button class="tocitem" onclick="show(8)"><b>3</b> Slope = Rise over Run</button>
+   <button class="tocitem" onclick="show(10)"><b>4</b> Slope Between Two Points</button>
+   <button class="tocitem" onclick="show(12)"><b>5</b> The Four Kinds of Slope</button>
+   <button class="tocitem" onclick="show(14)"><b>6</b> Slope&ndash;Intercept Form</button>
+   <button class="tocitem" onclick="show(16)"><b>7</b> Point&ndash;Slope Form</button>
+   <button class="tocitem" onclick="show(18)"><b>8</b> Two-Point Form</button>
+   <button class="tocitem" onclick="show(20)"><b>9</b> Intercept Form</button>
+   <button class="tocitem" onclick="show(22)"><b>10</b> General (Standard) Form</button>
+   <button class="tocitem" onclick="show(24)"><b>11</b> Converting Between Forms</button>
+   <button class="tocitem" onclick="show(26)"><b>12</b> Angle of Inclination</button>
+   <button class="tocitem" onclick="show(28)"><b>13</b> Angle Between Two Lines</button>
+   <button class="tocitem" onclick="show(30)"><b>14</b> Parallel Lines</button>
+   <button class="tocitem" onclick="show(32)"><b>15</b> Perpendicular Lines</button>
+   <button class="tocitem" onclick="show(34)"><b>16</b> Distance of a Point from a Line</button>
+   <button class="tocitem" onclick="show(36)"><b>17</b> Distance Between Two Parallel Lines</button>
+   <button class="tocitem" onclick="show(38)"><b>18</b> Foot of the Perpendicular</button>
+   <button class="tocitem" onclick="show(40)"><b>19</b> Section Formula — Internal Division</button>
+   <button class="tocitem" onclick="show(42)"><b>20</b> Midpoint</button>
+   <button class="tocitem" onclick="show(44)"><b>21</b> Section Formula — External Division</button>
+   <button class="tocitem" onclick="show(46)"><b>22</b> Collinearity of Three Points</button>
+   <button class="tocitem" onclick="show(48)"><b>23</b> Straight Lines — Formula Sheet</button>
+  </div>
+ </div>
+ <div class="foot">contents · lines</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Contents</div>
+  <h2 class="heading">Part 2 · Circles</h2>
+  <div class="tocgrid">
+   <button class="tocitem g" onclick="show(50)"><b>1</b> A Circle is a Locus</button>
+   <button class="tocitem g" onclick="show(52)"><b>2</b> Centre&ndash;Radius Form</button>
+   <button class="tocitem g" onclick="show(54)"><b>3</b> General Form</button>
+   <button class="tocitem g" onclick="show(56)"><b>4</b> Centre &amp; Radius from General Form</button>
+   <button class="tocitem g" onclick="show(58)"><b>5</b> Condition for a Real Circle</button>
+   <button class="tocitem g" onclick="show(60)"><b>6</b> Position of a Point</button>
+   <button class="tocitem g" onclick="show(62)"><b>7</b> Diameter (Endpoints) Form</button>
+   <button class="tocitem g" onclick="show(64)"><b>8</b> Line &amp; Circle Intersection</button>
+   <button class="tocitem g" onclick="show(66)"><b>9</b> Length of a Chord</button>
+   <button class="tocitem g" onclick="show(68)"><b>10</b> Key Idea: Tangent &perp; Radius</button>
+   <button class="tocitem g" onclick="show(70)"><b>11</b> Tangent at a Point on the Circle</button>
+   <button class="tocitem g" onclick="show(72)"><b>12</b> Tangent with a Given Slope</button>
+   <button class="tocitem g" onclick="show(74)"><b>13</b> Tangent from an External Point</button>
+   <button class="tocitem g" onclick="show(76)"><b>14</b> Normal to a Circle</button>
+   <button class="tocitem g" onclick="show(78)"><b>15</b> Conditions of Tangency</button>
+   <button class="tocitem g" onclick="show(80)"><b>16</b> Circles — Formula Sheet</button>
+  </div>
+ </div>
+ <div class="foot">contents · circles</div>
+</section>
+<section class="slide divider">
+ <div class="pad"><div class="kicker" style="color:#1f6feb">Part 1</div>
+  <div class="big">Straight Lines</div>
+  <div class="sub">Slope, the five equation forms, angles, parallels &amp; perpendiculars, distances, and the section formula.</div>
+  <div class="tochint">22 concepts · each with a definition, worked examples, and an interactive.</div>
+ </div><div class="foot">part 1</div></section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 01 · Foundations</div>
+  <h2 class="heading"><span class="num">1</span> What is a Straight Line?</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A <span class="term hl-blue">straight line</span> is a set of points extending
+     <span class="term hl-orange">infinitely</span> in two opposite directions, always keeping the
+     <span class="term hl-orange">same direction</span> — it never bends.</div>
+    <div class="box note"><span class="lab">Key fact</span>
+     <span class="term hl-green">Two distinct points</span> determine <b>exactly one</b> straight line.</div>
+    <div class="sticky">Think of pulling a string tight between two pins — only one taut path exists.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Through $(0,0)$ and $(1,1)$ &rarr; the line $y=x$.</div>
+     <div class="ex"><span class="tag">2.</span> Through $(0,2)$ and $(3,2)$ &rarr; the flat line $y=2$.</div>
+     <div class="ex"><span class="tag">3.</span> Through $(4,0)$ and $(4,5)$ &rarr; the vertical line $x=4$.</div>
+    </div>
+    <div class="box warn"><span class="lab">Watch out</span>
+     A curve (like a parabola) changes direction — it is <b>not</b> a straight line.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 1</div>
+</section>
+<section class="slide" data-viz="twoPtsDefine">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Two Points &rarr; One Line</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Move the points — the line follows</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="td_cv"></canvas><div class="legend">drag with the sliders</div></div>
+   <div class="controls">
+    <div class="ctrl"><label>A · x&#8321; <span id="td_x1">-3</span></label><input id="td_x1s" type="range" min="-6" max="6" step="1" value="-3"></div>
+    <div class="ctrl"><label>A · y&#8321; <span id="td_y1">-2</span></label><input id="td_y1s" type="range" min="-6" max="6" step="1" value="-2"></div>
+    <div class="ctrl"><label>B · x&#8322; <span id="td_x2">3</span></label><input id="td_x2s" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="ctrl"><label>B · y&#8322; <span id="td_y2">2</span></label><input id="td_y2s" type="range" min="-6" max="6" step="1" value="2"></div>
+    <div class="readout" id="td_eq"></div>
+    <div class="sticky">However you place A and B, there is only ever <b>one</b> line through them.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 1</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 02 · Foundations</div>
+  <h2 class="heading"><span class="num">2</span> The Coordinate Plane</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Two number lines cross at the <span class="term hl-blue">origin</span> $(0,0)$: the horizontal
+     <span class="term hl-orange">x-axis</span> and vertical <span class="term hl-orange">y-axis</span>.
+     Every point is an ordered pair <span class="term hl-green">$(x,y)$</span>.</div>
+    <div class="box note"><span class="lab">Quadrants</span>
+     I: $(+,+)$ &nbsp; II: $(-,+)$ &nbsp; III: $(-,-)$ &nbsp; IV: $(+,-)$</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $(3,2)$ &rarr; right 3, up 2 &rarr; Quadrant I.</div>
+     <div class="ex"><span class="tag">2.</span> $(-4,1)$ &rarr; left 4, up 1 &rarr; Quadrant II.</div>
+     <div class="ex"><span class="tag">3.</span> $(0,-3)$ &rarr; on the y-axis, below origin.</div>
+    </div>
+    <div class="sticky"><b>Order matters:</b> $(3,2)\neq(2,3)$. Always read x first, then y.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 2</div>
+</section>
+<section class="slide" data-viz="planePoint">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Plot &amp; Read a Point</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Where does $(x,y)$ land?</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="pp_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>x <span id="pp_x">3</span></label><input id="pp_xs" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="ctrl"><label>y <span id="pp_y">2</span></label><input id="pp_ys" type="range" min="-6" max="6" step="1" value="2"></div>
+    <div class="readout blue" id="pp_out"></div>
+    <div class="readout" id="pp_qd" style="border-color:var(--orange)"></div>
+    <div class="sticky">The dashed steps show: move along x first, then up/down along y.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 2</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 03 · Slope</div>
+  <h2 class="heading"><span class="num">3</span> Slope = Rise over Run</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">slope</span> $m$ measures how <span class="term hl-orange">steep</span>
+     a line is and which way it <span class="term hl-orange">tilts</span>.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ m=\dfrac{\text{rise}}{\text{run}}=\dfrac{\Delta y}{\Delta x} $$</div></div>
+    <div class="sticky">Walk left&rarr;right: how much you climb (rise) per step forward (run).</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $(0,0)\to(2,4)$: $m=\tfrac{4}{2}=2$ (steep, rising).</div>
+     <div class="ex"><span class="tag">2.</span> $(0,0)\to(4,2)$: $m=\tfrac{2}{4}=\tfrac12$ (gentle).</div>
+     <div class="ex"><span class="tag">3.</span> $(1,3)\to(4,0)$: $m=\tfrac{-3}{3}=-1$ (falling).</div>
+    </div>
+    <div class="box note"><span class="lab">Remember</span> Slope is a <b>ratio</b>, not just a number.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 3</div>
+</section>
+<section class="slide" data-viz="slopePlay">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Slope Playground</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Tilt the line &amp; watch the sign</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="sp_cv"></canvas>
+     <div class="legend"><i style="background:#17924a"></i>rising<br><i style="background:#d23b32"></i>falling<br><i style="background:#888"></i>flat</div></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m <span id="sp_m" style="color:var(--purple)">1.0</span></label>
+      <input id="sp_ms" type="range" min="-4" max="4" step="0.1" value="1"></div>
+    <div class="ctrl"><label>intercept b <span id="sp_b" style="color:var(--purple)">0.0</span></label>
+      <input id="sp_bs" type="range" min="-5" max="5" step="0.5" value="0"></div>
+    <div id="sp_state"></div>
+    <div class="readout" id="sp_eq"></div>
+    <div class="readout blue" id="sp_rr"></div>
+    <div class="btnrow">
+      <button class="btn" data-m="2">m=2</button><button class="btn" data-m="0.5">m=&frac12;</button>
+      <button class="btn" data-m="0">m=0</button><button class="btn" data-m="-1">m=&minus;1</button>
+      <button class="btn" data-m="-3">m=&minus;3</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 3</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 04 · Slope</div>
+  <h2 class="heading"><span class="num">4</span> Slope Between Two Points</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A rule that computes a line’s <span class="term hl-blue">slope</span> from the coordinates of any <span class="term hl-green">two points</span> on it.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ m=\dfrac{y_2-y_1}{x_2-x_1} $$</div></div>
+    <div class="box note"><span class="lab">Why it works</span>
+     $y_2-y_1$ is the <span class="term hl-blue">rise</span> and $x_2-x_1$ is the
+     <span class="term hl-orange">run</span> between the two points.</div>
+    <div class="box warn"><span class="lab">Common mistake</span>
+     Keep the order consistent — top and bottom must use the <b>same</b> point first.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $A(2,3),B(6,11):\ m=\dfrac{11-3}{6-2}=\dfrac{8}{4}=2$</div>
+     <div class="ex"><span class="tag">2.</span> $A(-1,4),B(3,-4):\ m=\dfrac{-4-4}{3-(-1)}=\dfrac{-8}{4}=-2$</div>
+     <div class="ex"><span class="tag">3.</span> $A(0,5),B(5,5):\ m=\dfrac{5-5}{5-0}=0$</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 4</div>
+</section>
+<section class="slide" data-viz="slopeTwoPts">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Compute the Slope</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Substitute and simplify</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="s2_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>A · x&#8321; <span id="s2_x1">-2</span></label><input id="s2_x1s" type="range" min="-6" max="6" step="1" value="-2"></div>
+    <div class="ctrl"><label>A · y&#8321; <span id="s2_y1">-1</span></label><input id="s2_y1s" type="range" min="-6" max="6" step="1" value="-1"></div>
+    <div class="ctrl"><label>B · x&#8322; <span id="s2_x2">3</span></label><input id="s2_x2s" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="ctrl"><label>B · y&#8322; <span id="s2_y2">3</span></label><input id="s2_y2s" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="readout" id="s2_calc"></div>
+    <div class="sticky">The orange/blue steps are the run and rise used in the fraction.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 4</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 05 · Slope</div>
+  <h2 class="heading"><span class="num">5</span> The Four Kinds of Slope</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">The four cases</span>
+     <div class="ex"><span class="term hl-green">m &gt; 0</span> &rarr; line rises &#8599;</div>
+     <div class="ex"><span class="term hl-red">m &lt; 0</span> &rarr; line falls &#8600;</div>
+     <div class="ex"><span class="term hl-blue">m = 0</span> &rarr; horizontal &rarr;</div>
+     <div class="ex"><span class="term hl-purple">m undefined</span> &rarr; vertical &#8593; (run = 0)</div></div>
+    <div class="box warn"><span class="lab">Careful</span>
+     A vertical line has <b>no slope</b> (division by zero), which is different from
+     <b>zero slope</b> (a flat line).</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $y=3x$ &rarr; $m=3>0$ (rises).</div>
+     <div class="ex"><span class="tag">2.</span> $y=-2x+1$ &rarr; $m=-2<0$ (falls).</div>
+     <div class="ex"><span class="tag">3.</span> $y=4$ &rarr; $m=0$; &nbsp; $x=4$ &rarr; $m$ undefined.</div>
+    </div>
+    <div class="sticky">As a line rotates toward vertical, $|m|$ grows without limit.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 5</div>
+</section>
+<section class="slide" data-viz="slopeDial">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Rotate the Line</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Spin it and read the slope type</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="sd_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>angle &theta; <span id="sd_a">30&deg;</span></label><input id="sd_as" type="range" min="0" max="180" step="1" value="30"></div>
+    <div id="sd_state"></div>
+    <div class="readout" id="sd_eq"></div>
+    <div class="btnrow">
+      <button class="btn" data-a="30">rising</button><button class="btn" data-a="135">falling</button>
+      <button class="btn" data-a="0">flat</button><button class="btn" data-a="90">vertical</button></div>
+    <div class="sticky">Slope $=\tan\theta$. At $\theta=90&deg;$, $\tan$ blows up &rarr; undefined.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 5</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 06 · Equation Forms</div>
+  <h2 class="heading"><span class="num">6</span> Slope&ndash;Intercept Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A way of writing a line so its <span class="term hl-blue">slope</span> and <span class="term hl-orange">y-intercept</span> can be read <b>directly</b> from the equation.</div>
+    <div class="box formula"><span class="lab">The form</span>
+     <div style="text-align:center">$$ y=\textcolor{#1f6feb}{m}x+\textcolor{#d9760a}{b} $$</div></div>
+    <div class="body">
+     <p><span class="term hl-blue">m</span> = slope (the tilt)</p>
+     <p><span class="term hl-orange">b</span> = y-intercept, where the line meets the y-axis at $(0,b)$.</p></div>
+    <div class="sticky"><b>Quick check:</b> put $x=0$ &rarr; $y=b$. Always the y-intercept.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $y=2x+3$: $m=2$, crosses at $(0,3)$.</div>
+     <div class="ex"><span class="tag">2.</span> $y=-x+1$: $m=-1$, crosses at $(0,1)$.</div>
+     <div class="ex"><span class="tag">3.</span> $y=\tfrac12 x-2$: $m=\tfrac12$, crosses at $(0,-2)$.</div>
+    </div>
+    <div class="box note"><span class="lab">Why we love it</span>
+     Read the line's behaviour straight off the equation — no working needed.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 6</div>
+</section>
+<section class="slide" data-viz="slopeIntercept">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · y = mx + b</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">See how m and b shape the line</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="si_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m <span id="si_m">1.0</span></label><input id="si_ms" type="range" min="-4" max="4" step="0.1" value="1"></div>
+    <div class="ctrl"><label>intercept b <span id="si_b">1.0</span></label><input id="si_bs" type="range" min="-5" max="5" step="0.5" value="1"></div>
+    <div class="readout" id="si_eq"></div>
+    <div class="readout blue" id="si_int"></div>
+    <div class="sticky">Change <b>b</b> &rarr; line slides up/down. Change <b>m</b> &rarr; line tilts about its intercept.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 6</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 07 · Equation Forms</div>
+  <h2 class="heading"><span class="num">7</span> Point&ndash;Slope Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A way of writing a line from <span class="term hl-blue">one known point</span> on it and its <span class="term hl-orange">slope</span>.</div>
+    <div class="box formula"><span class="lab">The form</span>
+     <div style="text-align:center">$$ y-y_1=m\,(x-x_1) $$</div></div>
+    <div class="box def"><span class="lab">When to use</span>
+     You know <span class="term hl-blue">one point</span> $(x_1,y_1)$ on the line and its
+     <span class="term hl-orange">slope</span> $m$.</div>
+    <div class="sticky">It says: starting from $(x_1,y_1)$, the line climbs by $m$ for each step in $x$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Point $(2,5)$, $m=3$: $\,y-5=3(x-2)$.</div>
+     <div class="ex"><span class="tag">2.</span> Tidy it: $y=3x-1$.</div>
+     <div class="ex"><span class="tag">3.</span> Point $(-1,4)$, $m=-2$: $\,y-4=-2(x+1)\Rightarrow y=-2x+2$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 7</div>
+</section>
+<section class="slide" data-viz="pointSlope">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Pivot Through a Point</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Fix a point, swing the slope</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ps_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>x&#8321; <span id="ps_x1">2</span></label><input id="ps_x1s" type="range" min="-6" max="6" step="1" value="2"></div>
+    <div class="ctrl"><label>y&#8321; <span id="ps_y1">1</span></label><input id="ps_y1s" type="range" min="-6" max="6" step="1" value="1"></div>
+    <div class="ctrl"><label>slope m <span id="ps_m">1.0</span></label><input id="ps_ms" type="range" min="-4" max="4" step="0.1" value="1"></div>
+    <div class="readout" id="ps_eq"></div>
+    <div class="readout blue" id="ps_eq2"></div>
+    <div class="sticky">The line always passes through the fixed red point, no matter the slope.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 7</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 08 · Equation Forms</div>
+  <h2 class="heading"><span class="num">8</span> Two-Point Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A way of writing a line <b>directly</b> from <span class="term hl-green">two known points</span> on it.</div>
+    <div class="box formula"><span class="lab">The form</span>
+     <div style="text-align:center">$$ y-y_1=\dfrac{y_2-y_1}{x_2-x_1}\,(x-x_1) $$</div></div>
+    <div class="box def"><span class="lab">When to use</span>
+     You know <span class="term hl-green">two points</span> but not the slope — it builds the
+     slope for you, then uses point&ndash;slope.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $(1,2),(3,6)$: slope $=2$, so $y-2=2(x-1)\Rightarrow y=2x$.</div>
+     <div class="ex"><span class="tag">2.</span> $(0,1),(4,3)$: slope $=\tfrac12$, $y=\tfrac12 x+1$.</div>
+     <div class="ex"><span class="tag">3.</span> $(2,5),(2,-3)$: same $x$ &rarr; vertical line $x=2$.</div>
+    </div>
+    <div class="sticky">Two-point form = "find slope, then plug into point&ndash;slope."</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 8</div>
+</section>
+<section class="slide" data-viz="twoPointForm">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Build From Two Points</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">From points to equation, step by step</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="tp_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>A · x&#8321; <span id="tp_x1">1</span></label><input id="tp_x1s" type="range" min="-6" max="6" step="1" value="1"></div>
+    <div class="ctrl"><label>A · y&#8321; <span id="tp_y1">2</span></label><input id="tp_y1s" type="range" min="-6" max="6" step="1" value="2"></div>
+    <div class="ctrl"><label>B · x&#8322; <span id="tp_x2">4</span></label><input id="tp_x2s" type="range" min="-6" max="6" step="1" value="4"></div>
+    <div class="ctrl"><label>B · y&#8322; <span id="tp_y2">4</span></label><input id="tp_y2s" type="range" min="-6" max="6" step="1" value="4"></div>
+    <div class="readout" id="tp_slope"></div>
+    <div class="readout blue" id="tp_eq"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 8</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 09 · Equation Forms</div>
+  <h2 class="heading"><span class="num">9</span> Intercept Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A way of writing a line using the points where it <span class="term hl-orange">crosses the two axes</span>.</div>
+    <div class="box formula"><span class="lab">The form</span>
+     <div style="text-align:center">$$ \dfrac{x}{a}+\dfrac{y}{b}=1 $$</div></div>
+    <div class="box def"><span class="lab">Meaning</span>
+     <span class="term hl-orange">a</span> = x-intercept $(a,0)$, &nbsp;
+     <span class="term hl-blue">b</span> = y-intercept $(0,b)$.</div>
+    <div class="box warn"><span class="lab">Limitation</span>
+     Cannot represent lines through the origin or lines parallel to an axis ($a$ or $b$ would be 0).</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $\dfrac{x}{4}+\dfrac{y}{3}=1$ &rarr; cuts axes at $(4,0)$ and $(0,3)$.</div>
+     <div class="ex"><span class="tag">2.</span> Line through $(2,0),(0,5)$: $\dfrac{x}{2}+\dfrac{y}{5}=1$.</div>
+     <div class="ex"><span class="tag">3.</span> Convert $\dfrac{x}{4}+\dfrac{y}{3}=1$ &rarr; $3x+4y=12$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 9</div>
+</section>
+<section class="slide" data-viz="interceptForm">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Drag the Intercepts</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Set where the line cuts each axis</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="if_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>x-intercept a <span id="if_a">4</span></label><input id="if_as" type="range" min="-6" max="6" step="1" value="4"></div>
+    <div class="ctrl"><label>y-intercept b <span id="if_b">3</span></label><input id="if_bs" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="readout" id="if_eq"></div>
+    <div class="readout blue" id="if_gen"></div>
+    <div class="sticky">Watch both intercept dots — the line always joins $(a,0)$ and $(0,b)$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 9</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 10 · Equation Forms</div>
+  <h2 class="heading"><span class="num">10</span> General (Standard) Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The standard linear equation that can represent <b>every</b> straight line, including vertical ones.</div>
+    <div class="box formula"><span class="lab">The form</span>
+     <div style="text-align:center">$$ Ax+By+C=0 $$</div></div>
+    <div class="box def"><span class="lab">Read-offs</span>
+     slope $=-\dfrac{A}{B}$, &nbsp; x-intercept $=-\dfrac{C}{A}$, &nbsp; y-intercept $=-\dfrac{C}{B}$.</div>
+    <div class="sticky">Every straight line can be written this way — even vertical ones ($B=0$).</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $2x+3y-6=0$: slope $=-\tfrac23$, y-int $=2$.</div>
+     <div class="ex"><span class="tag">2.</span> $x-y+1=0 \Rightarrow y=x+1$ (slope $1$).</div>
+     <div class="ex"><span class="tag">3.</span> $3x+12=0 \Rightarrow x=-4$ (vertical, $B=0$).</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 10</div>
+</section>
+<section class="slide" data-viz="generalForm">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · A x + B y + C = 0</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Tune the coefficients</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="gf_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>A <span id="gf_a">2</span></label><input id="gf_as" type="range" min="-5" max="5" step="1" value="2"></div>
+    <div class="ctrl"><label>B <span id="gf_b">3</span></label><input id="gf_bs" type="range" min="-5" max="5" step="1" value="3"></div>
+    <div class="ctrl"><label>C <span id="gf_c">-6</span></label><input id="gf_cs" type="range" min="-10" max="10" step="1" value="-6"></div>
+    <div class="readout" id="gf_eq"></div>
+    <div class="readout blue" id="gf_slope"></div>
+    <div class="sticky">$B=0$ &rarr; vertical line. $A=0$ &rarr; horizontal line.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 10</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 11 · Equation Forms</div>
+  <h2 class="heading"><span class="num">11</span> Converting Between Forms</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Big idea</span>
+     All forms describe the <span class="term hl-green">same line</span>. Pick whichever is most
+     convenient, then rearrange algebraically.</div>
+    <div class="box note"><span class="lab">Routes</span>
+     <div class="ex">general &rarr; slope-intercept: solve for $y$.</div>
+     <div class="ex">slope-intercept &rarr; general: move all terms to one side.</div>
+     <div class="ex">point-slope &rarr; slope-intercept: expand brackets.</div></div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $2x+3y-6=0\Rightarrow y=-\tfrac23x+2$.</div>
+     <div class="ex"><span class="tag">2.</span> $y=\tfrac12x-1\Rightarrow x-2y-2=0$.</div>
+     <div class="ex"><span class="tag">3.</span> $y-4=2(x-1)\Rightarrow y=2x+2$.</div>
+    </div>
+    <div class="sticky">Same line, four costumes. The next page shows all of them update together.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 11</div>
+</section>
+<section class="slide" data-viz="convertForms">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · One Line, Four Forms</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Move the line — every form updates</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="cf_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m <span id="cf_m">2.0</span></label><input id="cf_ms" type="range" min="-4" max="4" step="0.5" value="2"></div>
+    <div class="ctrl"><label>intercept b <span id="cf_b">-1.0</span></label><input id="cf_bs" type="range" min="-5" max="5" step="0.5" value="-1"></div>
+    <div class="readout" id="cf_si" style="border-color:var(--green)"></div>
+    <div class="readout" id="cf_ps" style="border-color:var(--orange)"></div>
+    <div class="readout blue" id="cf_gen"></div>
+    <div class="readout" id="cf_int" style="border-color:var(--purple)"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 11</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 12 · Angles</div>
+  <h2 class="heading"><span class="num">12</span> Angle of Inclination</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">angle of inclination</span> $\theta$ is the angle a line makes with the
+     <span class="term hl-orange">positive x-axis</span>, measured anticlockwise, with $0^\circ\le\theta<180^\circ$.</div>
+    <div class="box formula"><span class="lab">Link to slope</span>
+     <div style="text-align:center">$$ m=\tan\theta $$</div></div>
+    <div class="sticky">Slope is just the tangent of the tilt angle. Flat line: $\theta=0$. Vertical: $\theta=90^\circ$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $\theta=45^\circ \Rightarrow m=\tan45^\circ=1$.</div>
+     <div class="ex"><span class="tag">2.</span> $\theta=60^\circ \Rightarrow m=\tan60^\circ=\sqrt3\approx1.73$.</div>
+     <div class="ex"><span class="tag">3.</span> $\theta=135^\circ \Rightarrow m=\tan135^\circ=-1$.</div>
+    </div>
+    <div class="box warn"><span class="lab">Careful</span>
+     Angles between $90^\circ$ and $180^\circ$ give <b>negative</b> slopes.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 12</div>
+</section>
+<section class="slide" data-viz="inclination">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Inclination Angle</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Increase the angle, read the slope</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="in_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>angle &theta; <span id="in_a">45&deg;</span></label><input id="in_as" type="range" min="0" max="179" step="1" value="45"></div>
+    <div class="readout" id="in_eq"></div>
+    <div id="in_state"></div>
+    <div class="sticky">Watch $\tan\theta$ shoot up as $\theta$ nears $90^\circ$ — that is why vertical slope is undefined.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 12</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 13 · Angles</div>
+  <h2 class="heading"><span class="num">13</span> Angle Between Two Lines</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">angle between two lines</span> is the acute angle $\theta$ formed where
+     they cross, found from their slopes $m_1,m_2$.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ \tan\theta=\left|\dfrac{m_1-m_2}{1+m_1 m_2}\right| $$</div></div>
+    <div class="sticky">Numerator = difference of slopes; denominator $=0$ means the lines are perpendicular.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $m_1=1,m_2=0:\ \tan\theta=|1|\Rightarrow\theta=45^\circ$.</div>
+     <div class="ex"><span class="tag">2.</span> $m_1=2,m_2=-1:\ \tan\theta=\left|\tfrac{3}{-1}\right|=3\Rightarrow\theta\approx71.6^\circ$.</div>
+     <div class="ex"><span class="tag">3.</span> $m_1 m_2=-1\Rightarrow$ denominator $0\Rightarrow\theta=90^\circ$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 13</div>
+</section>
+<section class="slide" data-viz="angleBetween">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Angle Between Lines</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Two slopes, one angle</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ab_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m&#8321; <span id="ab_m1">1.0</span></label><input id="ab_m1s" type="range" min="-4" max="4" step="0.1" value="1"></div>
+    <div class="ctrl"><label>slope m&#8322; <span id="ab_m2">-1.0</span></label><input id="ab_m2s" type="range" min="-4" max="4" step="0.1" value="-1"></div>
+    <div class="readout" id="ab_calc"></div>
+    <div id="ab_state"></div>
+    <div class="sticky">Try to make the two lines perpendicular — the angle readout hits $90^\circ$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 13</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 14 · Relationships</div>
+  <h2 class="heading"><span class="num">14</span> Parallel Lines</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     <span class="term hl-blue">Parallel lines</span> never meet — they have the
+     <span class="term hl-green">same slope</span> but different intercepts.</div>
+    <div class="box formula"><span class="lab">Condition</span>
+     <div style="text-align:center">$$ m_1=m_2 $$</div></div>
+    <div class="sticky">Same steepness, same direction, just shifted apart.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $y=2x+1$ and $y=2x-4$: both $m=2$ &rarr; parallel.</div>
+     <div class="ex"><span class="tag">2.</span> $3x+y=5$ and $3x+y=-2$: both $m=-3$ &rarr; parallel.</div>
+     <div class="ex"><span class="tag">3.</span> $y=2x$ and $y=3x$: different slopes &rarr; not parallel.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 14</div>
+</section>
+<section class="slide" data-viz="parallelLines">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Parallel Detector</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">When do the slopes match?</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="pl_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m&#8321; <span id="pl_m1">2.0</span></label><input id="pl_m1s" type="range" min="-4" max="4" step="0.5" value="2"></div>
+    <div class="ctrl"><label>slope m&#8322; <span id="pl_m2">1.0</span></label><input id="pl_m2s" type="range" min="-4" max="4" step="0.5" value="1"></div>
+    <div id="pl_state"></div>
+    <div class="readout" id="pl_calc"></div>
+    <div class="btnrow"><button class="btn" id="pl_make">make them parallel</button></div>
+    <div class="sticky">Parallel exactly when $m_1=m_2$. The status turns green when they match.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 14</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 15 · Relationships</div>
+  <h2 class="heading"><span class="num">15</span> Perpendicular Lines</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     <span class="term hl-blue">Perpendicular lines</span> cross at a <span class="term hl-orange">right angle</span> ($90^\circ$);
+     the product of their slopes is $-1$.</div>
+    <div class="box formula"><span class="lab">Condition</span>
+     <div style="text-align:center">$$ m_1\cdot m_2=-1 \quad\Leftrightarrow\quad m_2=-\dfrac{1}{m_1} $$</div></div>
+    <div class="box warn"><span class="lab">Special case</span>
+     A horizontal line ($m=0$) and a vertical line are perpendicular, even though $0\times\infty$ is undefined.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $m_1=2 \Rightarrow m_2=-\tfrac12$ (since $2\cdot-\tfrac12=-1$).</div>
+     <div class="ex"><span class="tag">2.</span> $y=3x+1 \perp y=-\tfrac13x+4$.</div>
+     <div class="ex"><span class="tag">3.</span> $m_1=-\tfrac34 \Rightarrow m_2=\tfrac43$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 15</div>
+</section>
+<section class="slide" data-viz="perpLines">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Perpendicular Pair</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">The second slope follows the first</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="pr_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m&#8321; <span id="pr_m1">2.0</span></label><input id="pr_m1s" type="range" min="-4" max="4" step="0.1" value="2"></div>
+    <div class="readout" id="pr_calc"></div>
+    <div id="pr_state"></div>
+    <div class="sticky">The orange line is always $-1/m_1$. Their product stays at $-1$, so they meet at $90^\circ$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 15</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 16 · Distances</div>
+  <h2 class="heading"><span class="num">16</span> Distance of a Point from a Line</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">distance</span> from a point to a line is the <b>shortest</b> length —
+     measured along the <span class="term hl-orange">perpendicular</span> from the point to the line.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ d=\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}} $$</div></div>
+    <div class="sticky">Line must be in general form $Ax+By+C=0$. Plug the point $(x_0,y_0)$ in.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Point $(0,0)$, line $3x+4y-10=0$: $d=\tfrac{|-10|}{5}=2$.</div>
+     <div class="ex"><span class="tag">2.</span> Point $(1,2)$, line $x+y-1=0$: $d=\tfrac{|2|}{\sqrt2}=\sqrt2$.</div>
+     <div class="ex"><span class="tag">3.</span> Point on the line &rarr; $d=0$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 16</div>
+</section>
+<section class="slide" data-viz="pointLineDist">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Point-to-Line Distance</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Drag the point, watch the gap</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="dp_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>point x&#8320; <span id="dp_x">2</span></label><input id="dp_xs" type="range" min="-6" max="6" step="1" value="2"></div>
+    <div class="ctrl"><label>point y&#8320; <span id="dp_y">4</span></label><input id="dp_ys" type="range" min="-6" max="6" step="1" value="4"></div>
+    <div class="readout blue" id="dp_line"></div>
+    <div class="readout" id="dp_d"></div>
+    <div class="sticky">The dashed segment is the perpendicular — the shortest route to the line.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 16</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 17 · Distances</div>
+  <h2 class="heading"><span class="num">17</span> Distance Between Two Parallel Lines</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">distance between parallel lines</span> is the constant perpendicular
+     gap between them — the same everywhere.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ d=\dfrac{|c_1-c_2|}{\sqrt{1+m^2}} $$</div></div>
+    <div class="sticky">For $y=mx+c_1$ and $y=mx+c_2$. Same $m$ is required (they must be parallel).</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $y=x+1,\ y=x-3$: $d=\tfrac{|4|}{\sqrt2}=2\sqrt2$.</div>
+     <div class="ex"><span class="tag">2.</span> $y=2x,\ y=2x+5$: $d=\tfrac{5}{\sqrt5}=\sqrt5$.</div>
+     <div class="ex"><span class="tag">3.</span> Closer intercepts &rarr; smaller gap.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 17</div>
+</section>
+<section class="slide" data-viz="parallelDist">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Gap Between Parallels</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Slide one line, measure the gap</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="dl_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>shared slope m <span id="dl_m">1.0</span></label><input id="dl_ms" type="range" min="-3" max="3" step="0.5" value="1"></div>
+    <div class="ctrl"><label>intercept c&#8321; <span id="dl_c1">1</span></label><input id="dl_c1s" type="range" min="-6" max="6" step="1" value="1"></div>
+    <div class="ctrl"><label>intercept c&#8322; <span id="dl_c2">-3</span></label><input id="dl_c2s" type="range" min="-6" max="6" step="1" value="-3"></div>
+    <div class="readout" id="dl_d"></div>
+    <div class="sticky">Both lines share the slope, so they stay parallel as you slide them.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 17</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 18 · Distances</div>
+  <h2 class="heading"><span class="num">18</span> Foot of the Perpendicular</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">foot of the perpendicular</span> from a point to a line is the
+     point on the line <span class="term hl-orange">closest</span> to it — where the perpendicular lands.</div>
+    <div class="box note"><span class="lab">How to find it</span>
+     Drop a line through the point with slope $-1/m$ (perpendicular), then find where it
+     <span class="term hl-green">meets</span> the original line.</div>
+    <div class="sticky">The foot, the point, and the perpendicular segment form the shortest distance.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> From $(0,0)$ to $y=x$: foot is the origin's projection $(0,0)$ lies on it &rarr; itself.</div>
+     <div class="ex"><span class="tag">2.</span> From $(4,0)$ to $y=x$: foot $=(2,2)$.</div>
+     <div class="ex"><span class="tag">3.</span> The segment point&ndash;foot is perpendicular to the line.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 18</div>
+</section>
+<section class="slide" data-viz="footPerp">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Project a Point</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Find the closest point on the line</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="fp_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>point x&#8320; <span id="fp_x">-3</span></label><input id="fp_xs" type="range" min="-6" max="6" step="1" value="-3"></div>
+    <div class="ctrl"><label>point y&#8320; <span id="fp_y">4</span></label><input id="fp_ys" type="range" min="-6" max="6" step="1" value="4"></div>
+    <div class="ctrl"><label>line slope m <span id="fp_m">1.0</span></label><input id="fp_ms" type="range" min="-3" max="3" step="0.5" value="1"></div>
+    <div class="readout blue" id="fp_foot"></div>
+    <div class="sticky">The green foot is always where the perpendicular from your point meets the blue line.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 18</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 19 · Division of a Segment</div>
+  <h2 class="heading"><span class="num">19</span> Section Formula — Internal Division</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A point $P$ <span class="term hl-blue">divides internally</span> the segment $AB$ in ratio $m:n$ if it lies
+     <span class="term hl-orange">between</span> $A$ and $B$ with $AP:PB=m:n$.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ P=\left(\dfrac{m x_2+n x_1}{m+n},\ \dfrac{m y_2+n y_1}{m+n}\right) $$</div></div>
+    <div class="sticky">The point sits nearer whichever side has the smaller ratio number.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $A(0,0),B(6,0),\ 1:2 \Rightarrow P=(2,0)$.</div>
+     <div class="ex"><span class="tag">2.</span> $A(1,2),B(4,8),\ 2:1 \Rightarrow P=(3,6)$.</div>
+     <div class="ex"><span class="tag">3.</span> Ratio $1:1$ gives the midpoint.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 19</div>
+</section>
+<section class="slide" data-viz="sectionInternal">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Internal Division</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Slide the ratio along the segment</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="se_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>ratio part m <span id="se_m">1</span></label><input id="se_ms" type="range" min="1" max="5" step="1" value="1"></div>
+    <div class="ctrl"><label>ratio part n <span id="se_n">1</span></label><input id="se_ns" type="range" min="1" max="5" step="1" value="1"></div>
+    <div class="readout blue" id="se_ratio"></div>
+    <div class="readout" id="se_p"></div>
+    <div class="sticky">$A(-4,-2)$ and $B(4,3)$ are fixed. The purple point $P$ splits $AB$ as $m:n$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 19</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 20 · Division of a Segment</div>
+  <h2 class="heading"><span class="num">20</span> Midpoint</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">midpoint</span> is the point exactly <span class="term hl-orange">halfway</span>
+     between two points — internal division in ratio $1:1$.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ M=\left(\dfrac{x_1+x_2}{2},\ \dfrac{y_1+y_2}{2}\right) $$</div></div>
+    <div class="sticky">Just average the x's and average the y's.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $(0,0),(4,6)\Rightarrow M=(2,3)$.</div>
+     <div class="ex"><span class="tag">2.</span> $(-2,5),(2,1)\Rightarrow M=(0,3)$.</div>
+     <div class="ex"><span class="tag">3.</span> $(1,1),(7,1)\Rightarrow M=(4,1)$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 20</div>
+</section>
+<section class="slide" data-viz="midpoint">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Midpoint</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Average the coordinates</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="mp_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>A · x&#8321; <span id="mp_x1">-3</span></label><input id="mp_x1s" type="range" min="-6" max="6" step="1" value="-3"></div>
+    <div class="ctrl"><label>A · y&#8321; <span id="mp_y1">-1</span></label><input id="mp_y1s" type="range" min="-6" max="6" step="1" value="-1"></div>
+    <div class="ctrl"><label>B · x&#8322; <span id="mp_x2">3</span></label><input id="mp_x2s" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="ctrl"><label>B · y&#8322; <span id="mp_y2">5</span></label><input id="mp_y2s" type="range" min="-6" max="6" step="1" value="5"></div>
+    <div class="readout blue" id="mp_out"></div>
+    <div class="sticky">The green midpoint stays exactly between A and B as you move them.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 20</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 21 · Division of a Segment</div>
+  <h2 class="heading"><span class="num">21</span> Section Formula — External Division</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A point $P$ <span class="term hl-blue">divides externally</span> in ratio $m:n$ if it lies on the line
+     $AB$ but <span class="term hl-orange">outside</span> the segment.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ P=\left(\dfrac{m x_2-n x_1}{m-n},\ \dfrac{m y_2-n y_1}{m-n}\right) $$</div></div>
+    <div class="box warn"><span class="lab">Note</span>
+     Same as internal but with <b>minus</b> signs. Requires $m\neq n$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $A(0,0),B(4,0),\ 3:1 \Rightarrow P=(6,0)$ (past B).</div>
+     <div class="ex"><span class="tag">2.</span> $A(1,1),B(3,3),\ 2:1 \Rightarrow P=(5,5)$.</div>
+     <div class="ex"><span class="tag">3.</span> External point lies beyond an endpoint.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 21</div>
+</section>
+<section class="slide" data-viz="sectionExternal">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · External Division</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Push the point beyond the segment</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ex_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>ratio part m <span id="ex_m">3</span></label><input id="ex_ms" type="range" min="1" max="5" step="1" value="3"></div>
+    <div class="ctrl"><label>ratio part n <span id="ex_n">1</span></label><input id="ex_ns" type="range" min="1" max="5" step="1" value="1"></div>
+    <div class="readout blue" id="ex_ratio"></div>
+    <div class="readout" id="ex_p"></div>
+    <div class="sticky">$A(-3,-1),B(2,2)$ fixed. When $m=n$ the formula breaks (parallel at infinity).</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 21</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 22 · Application</div>
+  <h2 class="heading"><span class="num">22</span> Collinearity of Three Points</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Three points are <span class="term hl-blue">collinear</span> if they all lie on a
+     <span class="term hl-orange">single straight line</span>.</div>
+    <div class="box formula"><span class="lab">Tests</span>
+     <div style="text-align:center">$$ \text{slope}_{AB}=\text{slope}_{BC} $$</div>
+     <div style="text-align:center">or area of $\triangle ABC=0$.</div></div>
+    <div class="sticky">If three points make a triangle of zero area, they are really just on one line.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $(0,0),(1,1),(2,2)$: equal slopes &rarr; collinear.</div>
+     <div class="ex"><span class="tag">2.</span> $(0,0),(1,2),(2,4)$: slope $2$ throughout &rarr; collinear.</div>
+     <div class="ex"><span class="tag">3.</span> $(0,0),(1,1),(2,5)$: slopes differ &rarr; not collinear.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 22</div>
+</section>
+<section class="slide" data-viz="collinear">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Collinearity Check</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Move C until the area hits zero</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="co_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>C · x&#8323; <span id="co_x">2</span></label><input id="co_xs" type="range" min="-6" max="6" step="1" value="2"></div>
+    <div class="ctrl"><label>C · y&#8323; <span id="co_y">5</span></label><input id="co_ys" type="range" min="-6" max="6" step="1" value="5"></div>
+    <div class="readout" id="co_area"></div>
+    <div id="co_state"></div>
+    <div class="sticky">$A(-4,-2),B(0,1)$ fixed. Area $=0$ means all three lie on one line.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 22</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 23 · Summary</div>
+  <h2 class="heading"><span class="num">23</span> Straight Lines — Formula Sheet</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box formula"><span class="lab">Slope</span>
+     $m=\dfrac{y_2-y_1}{x_2-x_1}=\tan\theta$</div>
+    <div class="box formula"><span class="lab">Equation forms</span>
+     <div class="ex">slope-intercept: $y=mx+b$</div>
+     <div class="ex">point-slope: $y-y_1=m(x-x_1)$</div>
+     <div class="ex">two-point &amp; intercept: $\tfrac{x}{a}+\tfrac{y}{b}=1$</div>
+     <div class="ex">general: $Ax+By+C=0$</div></div>
+    <div class="box def"><span class="lab">Relationships</span>
+     parallel: $m_1=m_2$ &nbsp;·&nbsp; perpendicular: $m_1 m_2=-1$</div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Angles &amp; distances</span>
+     <div class="ex">angle: $\tan\theta=\left|\tfrac{m_1-m_2}{1+m_1m_2}\right|$</div>
+     <div class="ex">point&ndash;line: $d=\tfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$</div>
+     <div class="ex">parallels: $d=\tfrac{|c_1-c_2|}{\sqrt{1+m^2}}$</div></div>
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Division</span>
+     <div class="ex">internal: $\left(\tfrac{mx_2+nx_1}{m+n},\tfrac{my_2+ny_1}{m+n}\right)$</div>
+     <div class="ex">midpoint: $\left(\tfrac{x_1+x_2}{2},\tfrac{y_1+y_2}{2}\right)$</div></div>
+    <div class="sticky">You now have every tool to analyse any straight line. Next stop: circles.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">summary · 23</div>
+</section>
+<section class="slide divider">
+ <div class="pad"><div class="kicker" style="color:#17924a">Part 2</div>
+  <div class="big" style="color:#17924a">Circles</div>
+  <div class="sub">Equations of a circle, point position, chords, tangents, normals, and two-circle tangency.</div>
+  <div class="tochint">16 concepts · each with a definition, worked examples, and an interactive.</div>
+ </div><div class="foot">part 2</div></section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 01 · Foundations</div>
+  <h2 class="heading"><span class="num">1</span> A Circle is a Locus</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A <span class="term hl-blue">circle</span> is the set of all points that are a
+     <span class="term hl-orange">fixed distance</span> (the radius $r$) from a
+     <span class="term hl-green">fixed point</span> (the centre $C$).</div>
+    <div class="box note"><span class="lab">Key idea</span>
+     Every point $P$ on the circle satisfies $|PC|=r$ — no more, no less.</div>
+    <div class="sticky">Tie a pencil to a pin with string of length $r$ and sweep around — that path is a circle.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Centre $(0,0)$, $r=3$: all points 3 units from origin.</div>
+     <div class="ex"><span class="tag">2.</span> A clock face: every minute mark is the same distance from the centre.</div>
+     <div class="ex"><span class="tag">3.</span> GPS: points a fixed distance from a tower lie on a circle.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 1</div>
+</section>
+<section class="slide" data-viz="locus">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Circle as a Locus</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Every point stays distance r from C</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="lo_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>radius r <span id="lo_r">4</span></label><input id="lo_rs" type="range" min="1" max="6" step="1" value="4"></div>
+    <div class="ctrl"><label>point angle <span id="lo_a">40&deg;</span></label><input id="lo_as" type="range" min="0" max="360" step="1" value="40"></div>
+    <div class="readout" id="lo_out"></div>
+    <div class="sticky">Spin P around — the orange radius length never changes.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 1</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 02 · Equation of a Circle</div>
+  <h2 class="heading"><span class="num">2</span> Centre&ndash;Radius Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The form that shows the <span class="term hl-blue">centre</span> $(h,k)$ and
+     <span class="term hl-orange">radius</span> $r$ directly.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ (x-h)^2+(y-k)^2=r^2 $$</div></div>
+    <div class="sticky">It is just the distance formula from $(x,y)$ to $(h,k)$ set equal to $r$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Centre $(0,0),r=5$: $x^2+y^2=25$.</div>
+     <div class="ex"><span class="tag">2.</span> Centre $(2,-3),r=4$: $(x-2)^2+(y+3)^2=16$.</div>
+     <div class="ex"><span class="tag">3.</span> $(x-1)^2+(y-1)^2=9$: centre $(1,1),r=3$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 2</div>
+</section>
+<section class="slide" data-viz="centreRadius">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · (x&minus;h)&sup2; + (y&minus;k)&sup2; = r&sup2;</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Move the centre, change the radius</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="cr_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>centre h <span id="cr_h">0</span></label><input id="cr_hs" type="range" min="-5" max="5" step="1" value="0"></div>
+    <div class="ctrl"><label>centre k <span id="cr_k">0</span></label><input id="cr_ks" type="range" min="-5" max="5" step="1" value="0"></div>
+    <div class="ctrl"><label>radius r <span id="cr_r">4</span></label><input id="cr_rs" type="range" min="1" max="6" step="1" value="4"></div>
+    <div class="readout" id="cr_eq"></div>
+    <div class="sticky">$h,k$ slide the circle around; $r$ grows or shrinks it.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 2</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 03 · Equation of a Circle</div>
+  <h2 class="heading"><span class="num">3</span> General Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">expanded</span> equation of a circle, written as a single
+     polynomial with no fractions.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ x^2+y^2+2gx+2fy+c=0 $$</div></div>
+    <div class="box note"><span class="lab">Read-offs</span>
+     centre $=(-g,-f)$, &nbsp; radius $=\sqrt{g^2+f^2-c}$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $x^2+y^2-4x-6y+9=0$: $g=-2,f=-3$ &rarr; centre $(2,3)$.</div>
+     <div class="ex"><span class="tag">2.</span> radius $=\sqrt{4+9-9}=2$.</div>
+     <div class="ex"><span class="tag">3.</span> $x^2+y^2=16$: $g=f=0,c=-16$ &rarr; centre $(0,0),r=4$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 3</div>
+</section>
+<section class="slide" data-viz="circleGeneral">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · x&sup2;+y&sup2;+2gx+2fy+c=0</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Coefficients build the circle</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="gn_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>g <span id="gn_g">0</span></label><input id="gn_gs" type="range" min="-5" max="5" step="1" value="0"></div>
+    <div class="ctrl"><label>f <span id="gn_f">0</span></label><input id="gn_fs" type="range" min="-5" max="5" step="1" value="0"></div>
+    <div class="ctrl"><label>c <span id="gn_c">-16</span></label><input id="gn_cs" type="range" min="-25" max="25" step="1" value="-16"></div>
+    <div class="readout" id="gn_eq"></div>
+    <div class="readout blue" id="gn_cr"></div>
+    <div id="gn_state"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 3</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 04 · Equation of a Circle</div>
+  <h2 class="heading"><span class="num">4</span> Centre &amp; Radius from General Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Extracting the <span class="term hl-blue">centre</span> and <span class="term hl-orange">radius</span>
+     by comparing with $x^2+y^2+2gx+2fy+c=0$.</div>
+    <div class="box formula"><span class="lab">Steps</span>
+     <div class="ex">half the $x$-coefficient $\Rightarrow g$, &nbsp; half the $y$-coefficient $\Rightarrow f$</div>
+     <div class="ex">centre $=(-g,-f)$, &nbsp; $r=\sqrt{g^2+f^2-c}$</div></div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $x^2+y^2-6x+4y-12=0$: centre $(3,-2)$, $r=\sqrt{9+4+12}=5$.</div>
+     <div class="ex"><span class="tag">2.</span> $x^2+y^2+2x=0$: centre $(-1,0)$, $r=1$.</div>
+     <div class="ex"><span class="tag">3.</span> Always halve the linear coefficients first.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 4</div>
+</section>
+<section class="slide" data-viz="centreFromGeneral">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Extract Centre &amp; Radius</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Watch the substitution</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="cg_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>g <span id="cg_g">-3</span></label><input id="cg_gs" type="range" min="-5" max="5" step="1" value="-3"></div>
+    <div class="ctrl"><label>f <span id="cg_f">2</span></label><input id="cg_fs" type="range" min="-5" max="5" step="1" value="2"></div>
+    <div class="ctrl"><label>c <span id="cg_c">-12</span></label><input id="cg_cs" type="range" min="-25" max="25" step="1" value="-12"></div>
+    <div class="readout blue" id="cg_centre"></div>
+    <div class="readout" id="cg_rad"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 4</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 05 · Equation of a Circle</div>
+  <h2 class="heading"><span class="num">5</span> Condition for a Real Circle</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     $x^2+y^2+2gx+2fy+c=0$ is a real circle only when the quantity under the root is
+     <span class="term hl-green">positive</span>.</div>
+    <div class="box formula"><span class="lab">Condition</span>
+     <div style="text-align:center">$$ g^2+f^2-c>0 $$</div></div>
+    <div class="box warn"><span class="lab">Edge cases</span>
+     $=0$ gives a single <b>point circle</b>; $<0$ gives <b>no real circle</b> (imaginary).</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $g=f=-1,c=0$: $2-0=2>0$ &rarr; real, $r=\sqrt2$.</div>
+     <div class="ex"><span class="tag">2.</span> $c=2$: $2-2=0$ &rarr; point circle.</div>
+     <div class="ex"><span class="tag">3.</span> $c=5$: $2-5=-3<0$ &rarr; no real circle.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 5</div>
+</section>
+<section class="slide" data-viz="realCircle">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Real, Point, or Imaginary</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Push c up and watch it vanish</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="rc_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>c (with g=f=&minus;1) <span id="rc_c">0</span></label><input id="rc_cs" type="range" min="-6" max="8" step="1" value="0"></div>
+    <div class="readout" id="rc_val"></div>
+    <div id="rc_state"></div>
+    <div class="sticky">As $c$ rises, $g^2+f^2-c$ shrinks: the circle contracts to a point, then disappears.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 5</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 06 · Points &amp; Lines</div>
+  <h2 class="heading"><span class="num">6</span> Position of a Point</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A point can be <span class="term hl-green">inside</span>, <span class="term hl-orange">on</span>, or
+     <span class="term hl-red">outside</span> a circle, decided by substituting it into the equation.</div>
+    <div class="box formula"><span class="lab">Test</span>
+     <div style="text-align:center">$$ S_1=x_0^2+y_0^2-r^2 $$</div>
+     <div class="ex">$S_1<0$ inside · $S_1=0$ on · $S_1>0$ outside</div></div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples ($r=4$)</span>
+     <div class="ex"><span class="tag">1.</span> $(1,1):\ 1+1-16=-14<0$ &rarr; inside.</div>
+     <div class="ex"><span class="tag">2.</span> $(4,0):\ 16+0-16=0$ &rarr; on the circle.</div>
+     <div class="ex"><span class="tag">3.</span> $(5,3):\ 25+9-16=18>0$ &rarr; outside.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 6</div>
+</section>
+<section class="slide" data-viz="pointPosition">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Inside / On / Outside</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Drag the point across the boundary</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="pq_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>point x&#8320; <span id="pq_x">1</span></label><input id="pq_xs" type="range" min="-7" max="7" step="1" value="1"></div>
+    <div class="ctrl"><label>point y&#8320; <span id="pq_y">1</span></label><input id="pq_ys" type="range" min="-7" max="7" step="1" value="1"></div>
+    <div class="readout" id="pq_val"></div>
+    <div id="pq_state"></div>
+    <div class="sticky">Circle is centred at the origin with $r=4$. The colour of P tells its position.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 6</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 07 · Equation of a Circle</div>
+  <h2 class="heading"><span class="num">7</span> Diameter (Endpoints) Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     If $A(x_1,y_1)$ and $B(x_2,y_2)$ are the <span class="term hl-blue">ends of a diameter</span>,
+     any point $P$ on the circle sees $AB$ at a right angle.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ (x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0 $$</div></div>
+    <div class="sticky">Centre = midpoint of $AB$; radius = half of $|AB|$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $A(0,0),B(4,0)$: $x(x-4)+y^2=0$ &rarr; centre $(2,0),r=2$.</div>
+     <div class="ex"><span class="tag">2.</span> $A(-3,0),B(3,0)$: $x^2+y^2=9$.</div>
+     <div class="ex"><span class="tag">3.</span> Diameter endpoints are always opposite each other.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 7</div>
+</section>
+<section class="slide" data-viz="diameterForm">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Diameter Endpoints</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Drag A and B — the circle fits between</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="df_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>A · x&#8321; <span id="df_x1">-3</span></label><input id="df_x1s" type="range" min="-6" max="6" step="1" value="-3"></div>
+    <div class="ctrl"><label>A · y&#8321; <span id="df_y1">-1</span></label><input id="df_y1s" type="range" min="-6" max="6" step="1" value="-1"></div>
+    <div class="ctrl"><label>B · x&#8322; <span id="df_x2">3</span></label><input id="df_x2s" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="ctrl"><label>B · y&#8322; <span id="df_y2">3</span></label><input id="df_y2s" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="readout" id="df_eq"></div>
+    <div class="sticky">$AB$ is a diameter; the purple centre sits at its midpoint.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 7</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 08 · Points &amp; Lines</div>
+  <h2 class="heading"><span class="num">8</span> Line &amp; Circle Intersection</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A line can cut a circle in <span class="term hl-green">two</span> points (secant),
+     <span class="term hl-orange">one</span> point (tangent), or <span class="term hl-red">none</span>.</div>
+    <div class="box formula"><span class="lab">Decide by distance</span>
+     compare the centre-to-line distance $d$ with $r$:
+     <div class="ex">$d<r$ &rarr; 2 pts · $d=r$ &rarr; tangent · $d>r$ &rarr; 0 pts</div></div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples ($x^2+y^2=16$)</span>
+     <div class="ex"><span class="tag">1.</span> $y=0$: cuts at $(\pm4,0)$ &rarr; secant.</div>
+     <div class="ex"><span class="tag">2.</span> $y=4$: touches at $(0,4)$ &rarr; tangent.</div>
+     <div class="ex"><span class="tag">3.</span> $y=6$: $d=6>4$ &rarr; misses.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 8</div>
+</section>
+<section class="slide" data-viz="lineCircle">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Slide the Line</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Count the intersection points</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="lc_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m <span id="lc_m">0.0</span></label><input id="lc_ms" type="range" min="-3" max="3" step="0.1" value="0"></div>
+    <div class="ctrl"><label>intercept c <span id="lc_c">5</span></label><input id="lc_cs" type="range" min="-8" max="8" step="1" value="5"></div>
+    <div class="readout" id="lc_calc"></div>
+    <div id="lc_state"></div>
+    <div class="sticky">Circle $x^2+y^2=16$. Slide $c$ until the line just kisses the circle (tangent).</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 8</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 09 · Points &amp; Lines</div>
+  <h2 class="heading"><span class="num">9</span> Length of a Chord</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A <span class="term hl-blue">chord</span> is a segment joining two points on the circle. Its length
+     depends on its <span class="term hl-orange">distance</span> $d$ from the centre.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ L=2\sqrt{r^2-d^2} $$</div></div>
+    <div class="sticky">The closer the chord is to the centre, the longer it is. Through the centre = diameter.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples ($r=5$)</span>
+     <div class="ex"><span class="tag">1.</span> $d=3:\ L=2\sqrt{25-9}=8$.</div>
+     <div class="ex"><span class="tag">2.</span> $d=0:\ L=2\sqrt{25}=10$ (diameter).</div>
+     <div class="ex"><span class="tag">3.</span> $d=5:\ L=0$ (the chord becomes a tangent point).</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 9</div>
+</section>
+<section class="slide" data-viz="chordLength">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Chord Length</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Move the chord toward the centre</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ch_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>radius r <span id="ch_r">5</span></label><input id="ch_rs" type="range" min="2" max="6" step="1" value="5"></div>
+    <div class="ctrl"><label>distance d <span id="ch_d">3</span></label><input id="ch_ds" type="range" min="0" max="6" step="1" value="3"></div>
+    <div class="readout" id="ch_len"></div>
+    <div class="sticky">The orange dashed segment is $d$; the red segment is the chord of length $L$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 9</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 10 · Tangents</div>
+  <h2 class="heading"><span class="num">10</span> Key Idea: Tangent &perp; Radius</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A <span class="term hl-blue">tangent</span> is a line that touches the circle at exactly
+     <span class="term hl-orange">one point</span> (the point of contact).</div>
+    <div class="box note"><span class="lab">The golden rule</span>
+     At the point of contact, the tangent is <b>perpendicular</b> to the radius drawn there.</div>
+    <div class="sticky">This one fact powers almost every tangent problem you will meet.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Radius slope $m$ &rarr; tangent slope $-1/m$.</div>
+     <div class="ex"><span class="tag">2.</span> At $(r,0)$ the tangent is the vertical line $x=r$.</div>
+     <div class="ex"><span class="tag">3.</span> At $(0,r)$ the tangent is horizontal $y=r$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 10</div>
+</section>
+<section class="slide" data-viz="tangentRadius">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Tangent &perp; Radius</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Walk the contact point around</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="tr_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>contact angle <span id="tr_a">40&deg;</span></label><input id="tr_as" type="range" min="0" max="360" step="1" value="40"></div>
+    <div class="readout" id="tr_out"></div>
+    <div class="sticky">The orange radius and green tangent always meet at $90^\circ$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 10</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 11 · Tangents</div>
+  <h2 class="heading"><span class="num">11</span> Tangent at a Point on the Circle</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The tangent to $x^2+y^2=r^2$ at a known contact point $(x_1,y_1)$ on the circle.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ x x_1 + y y_1 = r^2 $$</div></div>
+    <div class="sticky">Just replace $x^2$ with $x x_1$ and $y^2$ with $y y_1$ in the circle equation.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples ($r=5$)</span>
+     <div class="ex"><span class="tag">1.</span> At $(3,4)$: $3x+4y=25$.</div>
+     <div class="ex"><span class="tag">2.</span> At $(5,0)$: $5x=25\Rightarrow x=5$ (vertical).</div>
+     <div class="ex"><span class="tag">3.</span> At $(0,5)$: $5y=25\Rightarrow y=5$ (horizontal).</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 11</div>
+</section>
+<section class="slide" data-viz="tangentAtPoint">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Tangent at a Point</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Pick the contact point, read the tangent</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="tpc_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>contact angle <span id="tpc_a">37&deg;</span></label><input id="tpc_as" type="range" min="0" max="360" step="1" value="37"></div>
+    <div class="readout" id="tpc_eq"></div>
+    <div class="sticky">Circle $x^2+y^2=16$. The green line is the tangent at the red point T.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 11</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 12 · Tangents</div>
+  <h2 class="heading"><span class="num">12</span> Tangent with a Given Slope</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     For a chosen slope $m$, there are <span class="term hl-green">two</span> parallel tangents to
+     $x^2+y^2=r^2$ — one on each side.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ y=mx\pm r\sqrt{1+m^2} $$</div></div>
+    <div class="sticky">The $\pm$ gives the two tangents; the distance from the centre to each equals $r$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples ($r=5$)</span>
+     <div class="ex"><span class="tag">1.</span> $m=0$: $y=\pm5$ (top and bottom).</div>
+     <div class="ex"><span class="tag">2.</span> $m=1$: $y=x\pm5\sqrt2$.</div>
+     <div class="ex"><span class="tag">3.</span> Steeper $m$ pushes the intercepts further out.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 12</div>
+</section>
+<section class="slide" data-viz="tangentSlope">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Two Parallel Tangents</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Set a slope, get both tangents</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ts_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m <span id="ts_m">1.0</span></label><input id="ts_ms" type="range" min="-3" max="3" step="0.1" value="1"></div>
+    <div class="ctrl"><label>radius r <span id="ts_r">4</span></label><input id="ts_rs" type="range" min="2" max="6" step="1" value="4"></div>
+    <div class="readout" id="ts_eq"></div>
+    <div class="sticky">Both lines have the same slope and touch the circle on opposite sides.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 12</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 13 · Tangents</div>
+  <h2 class="heading"><span class="num">13</span> Tangent from an External Point</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     From a point <span class="term hl-red">outside</span> the circle, exactly
+     <span class="term hl-green">two</span> tangents can be drawn; their lengths are equal.</div>
+    <div class="box formula"><span class="lab">Tangent length</span>
+     <div style="text-align:center">$$ \ell=\sqrt{d^2-r^2} $$</div>
+     where $d$ is the distance from the point to the centre.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples ($r=3$)</span>
+     <div class="ex"><span class="tag">1.</span> $d=5:\ \ell=\sqrt{25-9}=4$.</div>
+     <div class="ex"><span class="tag">2.</span> $d=3:\ \ell=0$ (point on the circle).</div>
+     <div class="ex"><span class="tag">3.</span> $d<3$: point inside &rarr; no tangents.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 13</div>
+</section>
+<section class="slide" data-viz="tangentExternal">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Tangents from Outside</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Move P away, draw both tangents</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="te_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>distance d (P on x-axis) <span id="te_d">5</span></label><input id="te_ds" type="range" min="1" max="9" step="1" value="5"></div>
+    <div class="readout" id="te_len"></div>
+    <div id="te_state"></div>
+    <div class="sticky">Circle $r=3$ at the origin. Two tangents appear only when P is outside ($d>3$).</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 13</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 14 · Tangents</div>
+  <h2 class="heading"><span class="num">14</span> Normal to a Circle</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">normal</span> at a point is the line perpendicular to the tangent there —
+     and it always passes through the <span class="term hl-orange">centre</span>.</div>
+    <div class="box note"><span class="lab">Why</span>
+     Since the tangent $\perp$ radius, the normal lies <b>along</b> the radius, so it goes straight
+     through the centre.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Circle at origin, point $(3,4)$: normal is $y=\tfrac43x$.</div>
+     <div class="ex"><span class="tag">2.</span> The normal always contains the centre $(0,0)$.</div>
+     <div class="ex"><span class="tag">3.</span> Normal slope $=$ radius slope $= y_1/x_1$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 14</div>
+</section>
+<section class="slide" data-viz="normalCircle">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Normal Through the Centre</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">The normal always hits C</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="nc_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>contact angle <span id="nc_a">40&deg;</span></label><input id="nc_as" type="range" min="0" max="360" step="1" value="40"></div>
+    <div class="readout" id="nc_out"></div>
+    <div class="sticky">Purple = normal (through C and T); faint grey = tangent (perpendicular to it).</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 14</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 15 · Two Circles</div>
+  <h2 class="heading"><span class="num">15</span> Conditions of Tangency</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Two circles relate by comparing the <span class="term hl-blue">distance between centres</span> $d$
+     with the sum and difference of radii.</div>
+    <div class="box formula"><span class="lab">Cases</span>
+     <div class="ex">$d=r_1+r_2$ &rarr; externally tangent</div>
+     <div class="ex">$d=|r_1-r_2|$ &rarr; internally tangent</div>
+     <div class="ex">$|r_1-r_2|<d<r_1+r_2$ &rarr; intersect</div></div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $r_1=3,r_2=2,d=5$: $d=r_1+r_2$ &rarr; touch outside.</div>
+     <div class="ex"><span class="tag">2.</span> $r_1=5,r_2=2,d=3$: $d=|r_1-r_2|$ &rarr; touch inside.</div>
+     <div class="ex"><span class="tag">3.</span> $d=10>5$ &rarr; separate.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 15</div>
+</section>
+<section class="slide" data-viz="tangencyTwo">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Two-Circle Tangency</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Slide the circles together</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="tc_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>distance d <span id="tc_d">5</span></label><input id="tc_ds" type="range" min="0" max="12" step="1" value="5"></div>
+    <div class="ctrl"><label>radius r&#8321; <span id="tc_r1">3</span></label><input id="tc_r1s" type="range" min="1" max="5" step="1" value="3"></div>
+    <div class="ctrl"><label>radius r&#8322; <span id="tc_r2">2</span></label><input id="tc_r2s" type="range" min="1" max="5" step="1" value="2"></div>
+    <div class="readout" id="tc_calc"></div>
+    <div id="tc_state"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 15</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 16 · Summary</div>
+  <h2 class="heading"><span class="num">16</span> Circles — Formula Sheet</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box formula"><span class="lab">Equations</span>
+     <div class="ex">centre-radius: $(x-h)^2+(y-k)^2=r^2$</div>
+     <div class="ex">general: $x^2+y^2+2gx+2fy+c=0$</div>
+     <div class="ex">centre $(-g,-f)$, $r=\sqrt{g^2+f^2-c}$</div>
+     <div class="ex">diameter: $(x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0$</div></div>
+    <div class="box def"><span class="lab">Point &amp; chord</span>
+     <div class="ex">position: $S_1=x_0^2+y_0^2-r^2$</div>
+     <div class="ex">chord: $L=2\sqrt{r^2-d^2}$</div></div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Tangents &amp; normal</span>
+     <div class="ex">tangent $\perp$ radius at contact</div>
+     <div class="ex">at $(x_1,y_1)$: $x x_1+y y_1=r^2$</div>
+     <div class="ex">slope form: $y=mx\pm r\sqrt{1+m^2}$</div>
+     <div class="ex">external length: $\ell=\sqrt{d^2-r^2}$</div>
+     <div class="ex">normal passes through the centre</div></div>
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Two circles</span>
+     <div class="ex">$d=r_1+r_2$ external · $d=|r_1-r_2|$ internal</div></div>
+    <div class="sticky">That completes straight lines and circles — the foundation of coordinate geometry.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">summary · 16</div>
+</section>
+</div>
+<div class="nav">
+  <button id="prev">&lsaquo;</button>
+  <span class="count"><span id="cur">1</span> / <span id="tot">1</span></span>
+  <button id="next">&rsaquo;</button>
+</div>
+<script src="combined.js"></script>
+</body>
+</html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circles — Interactive Deck</title>
+<link rel="stylesheet" href="vendor/fonts/handwriting.css">
+<link rel="stylesheet" href="circles.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="brand" style="background:#17924a">Circles · Bridge Course</div>
+<div class="deck" id="deck">
+
+<section class="slide active">
+  <div class="pad" style="justify-content:center">
+    <div class="kicker">Bridge Course · Week 4 · Coordinate Geometry</div>
+    <h1 class="title">Circles</h1>
+    <div class="body muted" style="max-width:660px">
+      One idea per page. Read the concept, then <span class="term hl-purple">move the sliders</span>
+      to see the circle, its centre, radius, tangents and more come alive.
+    </div>
+    <div class="sticky" style="margin-top:22px;max-width:560px">
+      <b>Navigate:</b> use &larr; &rarr; arrow keys or the &lsaquo; &rsaquo; buttons at the bottom.
+    </div>
+  </div>
+  <div class="foot">title</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 01 · Foundations</div>
+  <h2 class="heading"><span class="num">1</span> A Circle is a Locus</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A <span class="term hl-blue">circle</span> is the set of all points that are a
+     <span class="term hl-orange">fixed distance</span> (the radius $r$) from a
+     <span class="term hl-green">fixed point</span> (the centre $C$).</div>
+    <div class="box note"><span class="lab">Key idea</span>
+     Every point $P$ on the circle satisfies $|PC|=r$ — no more, no less.</div>
+    <div class="sticky">Tie a pencil to a pin with string of length $r$ and sweep around — that path is a circle.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Centre $(0,0)$, $r=3$: all points 3 units from origin.</div>
+     <div class="ex"><span class="tag">2.</span> A clock face: every minute mark is the same distance from the centre.</div>
+     <div class="ex"><span class="tag">3.</span> GPS: points a fixed distance from a tower lie on a circle.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 1</div>
+</section>
+
+<section class="slide" data-viz="locus">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Circle as a Locus</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Every point stays distance r from C</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="lo_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>radius r <span id="lo_r">4</span></label><input id="lo_rs" type="range" min="1" max="6" step="1" value="4"></div>
+    <div class="ctrl"><label>point angle <span id="lo_a">40&deg;</span></label><input id="lo_as" type="range" min="0" max="360" step="1" value="40"></div>
+    <div class="readout" id="lo_out"></div>
+    <div class="sticky">Spin P around — the orange radius length never changes.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 1</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 02 · Equation of a Circle</div>
+  <h2 class="heading"><span class="num">2</span> Centre&ndash;Radius Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The form that shows the <span class="term hl-blue">centre</span> $(h,k)$ and
+     <span class="term hl-orange">radius</span> $r$ directly.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ (x-h)^2+(y-k)^2=r^2 $$</div></div>
+    <div class="sticky">It is just the distance formula from $(x,y)$ to $(h,k)$ set equal to $r$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Centre $(0,0),r=5$: $x^2+y^2=25$.</div>
+     <div class="ex"><span class="tag">2.</span> Centre $(2,-3),r=4$: $(x-2)^2+(y+3)^2=16$.</div>
+     <div class="ex"><span class="tag">3.</span> $(x-1)^2+(y-1)^2=9$: centre $(1,1),r=3$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 2</div>
+</section>
+
+<section class="slide" data-viz="centreRadius">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · (x&minus;h)&sup2; + (y&minus;k)&sup2; = r&sup2;</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Move the centre, change the radius</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="cr_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>centre h <span id="cr_h">0</span></label><input id="cr_hs" type="range" min="-5" max="5" step="1" value="0"></div>
+    <div class="ctrl"><label>centre k <span id="cr_k">0</span></label><input id="cr_ks" type="range" min="-5" max="5" step="1" value="0"></div>
+    <div class="ctrl"><label>radius r <span id="cr_r">4</span></label><input id="cr_rs" type="range" min="1" max="6" step="1" value="4"></div>
+    <div class="readout" id="cr_eq"></div>
+    <div class="sticky">$h,k$ slide the circle around; $r$ grows or shrinks it.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 2</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 03 · Equation of a Circle</div>
+  <h2 class="heading"><span class="num">3</span> General Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">expanded</span> equation of a circle, written as a single
+     polynomial with no fractions.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ x^2+y^2+2gx+2fy+c=0 $$</div></div>
+    <div class="box note"><span class="lab">Read-offs</span>
+     centre $=(-g,-f)$, &nbsp; radius $=\sqrt{g^2+f^2-c}$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $x^2+y^2-4x-6y+9=0$: $g=-2,f=-3$ &rarr; centre $(2,3)$.</div>
+     <div class="ex"><span class="tag">2.</span> radius $=\sqrt{4+9-9}=2$.</div>
+     <div class="ex"><span class="tag">3.</span> $x^2+y^2=16$: $g=f=0,c=-16$ &rarr; centre $(0,0),r=4$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 3</div>
+</section>
+
+<section class="slide" data-viz="generalForm">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · x&sup2;+y&sup2;+2gx+2fy+c=0</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Coefficients build the circle</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="gn_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>g <span id="gn_g">0</span></label><input id="gn_gs" type="range" min="-5" max="5" step="1" value="0"></div>
+    <div class="ctrl"><label>f <span id="gn_f">0</span></label><input id="gn_fs" type="range" min="-5" max="5" step="1" value="0"></div>
+    <div class="ctrl"><label>c <span id="gn_c">-16</span></label><input id="gn_cs" type="range" min="-25" max="25" step="1" value="-16"></div>
+    <div class="readout" id="gn_eq"></div>
+    <div class="readout blue" id="gn_cr"></div>
+    <div id="gn_state"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 3</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 04 · Equation of a Circle</div>
+  <h2 class="heading"><span class="num">4</span> Centre &amp; Radius from General Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Extracting the <span class="term hl-blue">centre</span> and <span class="term hl-orange">radius</span>
+     by comparing with $x^2+y^2+2gx+2fy+c=0$.</div>
+    <div class="box formula"><span class="lab">Steps</span>
+     <div class="ex">half the $x$-coefficient $\Rightarrow g$, &nbsp; half the $y$-coefficient $\Rightarrow f$</div>
+     <div class="ex">centre $=(-g,-f)$, &nbsp; $r=\sqrt{g^2+f^2-c}$</div></div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $x^2+y^2-6x+4y-12=0$: centre $(3,-2)$, $r=\sqrt{9+4+12}=5$.</div>
+     <div class="ex"><span class="tag">2.</span> $x^2+y^2+2x=0$: centre $(-1,0)$, $r=1$.</div>
+     <div class="ex"><span class="tag">3.</span> Always halve the linear coefficients first.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 4</div>
+</section>
+
+<section class="slide" data-viz="centreFromGeneral">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Extract Centre &amp; Radius</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Watch the substitution</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="cg_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>g <span id="cg_g">-3</span></label><input id="cg_gs" type="range" min="-5" max="5" step="1" value="-3"></div>
+    <div class="ctrl"><label>f <span id="cg_f">2</span></label><input id="cg_fs" type="range" min="-5" max="5" step="1" value="2"></div>
+    <div class="ctrl"><label>c <span id="cg_c">-12</span></label><input id="cg_cs" type="range" min="-25" max="25" step="1" value="-12"></div>
+    <div class="readout blue" id="cg_centre"></div>
+    <div class="readout" id="cg_rad"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 4</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 05 · Equation of a Circle</div>
+  <h2 class="heading"><span class="num">5</span> Condition for a Real Circle</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     $x^2+y^2+2gx+2fy+c=0$ is a real circle only when the quantity under the root is
+     <span class="term hl-green">positive</span>.</div>
+    <div class="box formula"><span class="lab">Condition</span>
+     <div style="text-align:center">$$ g^2+f^2-c>0 $$</div></div>
+    <div class="box warn"><span class="lab">Edge cases</span>
+     $=0$ gives a single <b>point circle</b>; $<0$ gives <b>no real circle</b> (imaginary).</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $g=f=-1,c=0$: $2-0=2>0$ &rarr; real, $r=\sqrt2$.</div>
+     <div class="ex"><span class="tag">2.</span> $c=2$: $2-2=0$ &rarr; point circle.</div>
+     <div class="ex"><span class="tag">3.</span> $c=5$: $2-5=-3<0$ &rarr; no real circle.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 5</div>
+</section>
+
+<section class="slide" data-viz="realCircle">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Real, Point, or Imaginary</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Push c up and watch it vanish</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="rc_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>c (with g=f=&minus;1) <span id="rc_c">0</span></label><input id="rc_cs" type="range" min="-6" max="8" step="1" value="0"></div>
+    <div class="readout" id="rc_val"></div>
+    <div id="rc_state"></div>
+    <div class="sticky">As $c$ rises, $g^2+f^2-c$ shrinks: the circle contracts to a point, then disappears.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 5</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 06 · Points &amp; Lines</div>
+  <h2 class="heading"><span class="num">6</span> Position of a Point</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A point can be <span class="term hl-green">inside</span>, <span class="term hl-orange">on</span>, or
+     <span class="term hl-red">outside</span> a circle, decided by substituting it into the equation.</div>
+    <div class="box formula"><span class="lab">Test</span>
+     <div style="text-align:center">$$ S_1=x_0^2+y_0^2-r^2 $$</div>
+     <div class="ex">$S_1<0$ inside · $S_1=0$ on · $S_1>0$ outside</div></div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples ($r=4$)</span>
+     <div class="ex"><span class="tag">1.</span> $(1,1):\ 1+1-16=-14<0$ &rarr; inside.</div>
+     <div class="ex"><span class="tag">2.</span> $(4,0):\ 16+0-16=0$ &rarr; on the circle.</div>
+     <div class="ex"><span class="tag">3.</span> $(5,3):\ 25+9-16=18>0$ &rarr; outside.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 6</div>
+</section>
+
+<section class="slide" data-viz="pointPosition">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Inside / On / Outside</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Drag the point across the boundary</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="pq_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>point x&#8320; <span id="pq_x">1</span></label><input id="pq_xs" type="range" min="-7" max="7" step="1" value="1"></div>
+    <div class="ctrl"><label>point y&#8320; <span id="pq_y">1</span></label><input id="pq_ys" type="range" min="-7" max="7" step="1" value="1"></div>
+    <div class="readout" id="pq_val"></div>
+    <div id="pq_state"></div>
+    <div class="sticky">Circle is centred at the origin with $r=4$. The colour of P tells its position.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 6</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 07 · Equation of a Circle</div>
+  <h2 class="heading"><span class="num">7</span> Diameter (Endpoints) Form</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     If $A(x_1,y_1)$ and $B(x_2,y_2)$ are the <span class="term hl-blue">ends of a diameter</span>,
+     any point $P$ on the circle sees $AB$ at a right angle.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ (x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0 $$</div></div>
+    <div class="sticky">Centre = midpoint of $AB$; radius = half of $|AB|$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $A(0,0),B(4,0)$: $x(x-4)+y^2=0$ &rarr; centre $(2,0),r=2$.</div>
+     <div class="ex"><span class="tag">2.</span> $A(-3,0),B(3,0)$: $x^2+y^2=9$.</div>
+     <div class="ex"><span class="tag">3.</span> Diameter endpoints are always opposite each other.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 7</div>
+</section>
+
+<section class="slide" data-viz="diameterForm">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Diameter Endpoints</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Drag A and B — the circle fits between</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="df_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>A · x&#8321; <span id="df_x1">-3</span></label><input id="df_x1s" type="range" min="-6" max="6" step="1" value="-3"></div>
+    <div class="ctrl"><label>A · y&#8321; <span id="df_y1">-1</span></label><input id="df_y1s" type="range" min="-6" max="6" step="1" value="-1"></div>
+    <div class="ctrl"><label>B · x&#8322; <span id="df_x2">3</span></label><input id="df_x2s" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="ctrl"><label>B · y&#8322; <span id="df_y2">3</span></label><input id="df_y2s" type="range" min="-6" max="6" step="1" value="3"></div>
+    <div class="readout" id="df_eq"></div>
+    <div class="sticky">$AB$ is a diameter; the purple centre sits at its midpoint.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 7</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 08 · Points &amp; Lines</div>
+  <h2 class="heading"><span class="num">8</span> Line &amp; Circle Intersection</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A line can cut a circle in <span class="term hl-green">two</span> points (secant),
+     <span class="term hl-orange">one</span> point (tangent), or <span class="term hl-red">none</span>.</div>
+    <div class="box formula"><span class="lab">Decide by distance</span>
+     compare the centre-to-line distance $d$ with $r$:
+     <div class="ex">$d<r$ &rarr; 2 pts · $d=r$ &rarr; tangent · $d>r$ &rarr; 0 pts</div></div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples ($x^2+y^2=16$)</span>
+     <div class="ex"><span class="tag">1.</span> $y=0$: cuts at $(\pm4,0)$ &rarr; secant.</div>
+     <div class="ex"><span class="tag">2.</span> $y=4$: touches at $(0,4)$ &rarr; tangent.</div>
+     <div class="ex"><span class="tag">3.</span> $y=6$: $d=6>4$ &rarr; misses.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 8</div>
+</section>
+
+<section class="slide" data-viz="lineCircle">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Slide the Line</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Count the intersection points</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="lc_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m <span id="lc_m">0.0</span></label><input id="lc_ms" type="range" min="-3" max="3" step="0.1" value="0"></div>
+    <div class="ctrl"><label>intercept c <span id="lc_c">5</span></label><input id="lc_cs" type="range" min="-8" max="8" step="1" value="5"></div>
+    <div class="readout" id="lc_calc"></div>
+    <div id="lc_state"></div>
+    <div class="sticky">Circle $x^2+y^2=16$. Slide $c$ until the line just kisses the circle (tangent).</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 8</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 09 · Points &amp; Lines</div>
+  <h2 class="heading"><span class="num">9</span> Length of a Chord</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A <span class="term hl-blue">chord</span> is a segment joining two points on the circle. Its length
+     depends on its <span class="term hl-orange">distance</span> $d$ from the centre.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ L=2\sqrt{r^2-d^2} $$</div></div>
+    <div class="sticky">The closer the chord is to the centre, the longer it is. Through the centre = diameter.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples ($r=5$)</span>
+     <div class="ex"><span class="tag">1.</span> $d=3:\ L=2\sqrt{25-9}=8$.</div>
+     <div class="ex"><span class="tag">2.</span> $d=0:\ L=2\sqrt{25}=10$ (diameter).</div>
+     <div class="ex"><span class="tag">3.</span> $d=5:\ L=0$ (the chord becomes a tangent point).</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 9</div>
+</section>
+
+<section class="slide" data-viz="chordLength">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Chord Length</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Move the chord toward the centre</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ch_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>radius r <span id="ch_r">5</span></label><input id="ch_rs" type="range" min="2" max="6" step="1" value="5"></div>
+    <div class="ctrl"><label>distance d <span id="ch_d">3</span></label><input id="ch_ds" type="range" min="0" max="6" step="1" value="3"></div>
+    <div class="readout" id="ch_len"></div>
+    <div class="sticky">The orange dashed segment is $d$; the red segment is the chord of length $L$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 9</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 10 · Tangents</div>
+  <h2 class="heading"><span class="num">10</span> Key Idea: Tangent &perp; Radius</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     A <span class="term hl-blue">tangent</span> is a line that touches the circle at exactly
+     <span class="term hl-orange">one point</span> (the point of contact).</div>
+    <div class="box note"><span class="lab">The golden rule</span>
+     At the point of contact, the tangent is <b>perpendicular</b> to the radius drawn there.</div>
+    <div class="sticky">This one fact powers almost every tangent problem you will meet.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Radius slope $m$ &rarr; tangent slope $-1/m$.</div>
+     <div class="ex"><span class="tag">2.</span> At $(r,0)$ the tangent is the vertical line $x=r$.</div>
+     <div class="ex"><span class="tag">3.</span> At $(0,r)$ the tangent is horizontal $y=r$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 10</div>
+</section>
+
+<section class="slide" data-viz="tangentRadius">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Tangent &perp; Radius</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Walk the contact point around</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="tr_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>contact angle <span id="tr_a">40&deg;</span></label><input id="tr_as" type="range" min="0" max="360" step="1" value="40"></div>
+    <div class="readout" id="tr_out"></div>
+    <div class="sticky">The orange radius and green tangent always meet at $90^\circ$.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 10</div>
+</section>
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 11 · Tangents</div>
+  <h2 class="heading"><span class="num">11</span> Tangent at a Point on the Circle</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The tangent to $x^2+y^2=r^2$ at a known contact point $(x_1,y_1)$ on the circle.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ x x_1 + y y_1 = r^2 $$</div></div>
+    <div class="sticky">Just replace $x^2$ with $x x_1$ and $y^2$ with $y y_1$ in the circle equation.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples ($r=5$)</span>
+     <div class="ex"><span class="tag">1.</span> At $(3,4)$: $3x+4y=25$.</div>
+     <div class="ex"><span class="tag">2.</span> At $(5,0)$: $5x=25\Rightarrow x=5$ (vertical).</div>
+     <div class="ex"><span class="tag">3.</span> At $(0,5)$: $5y=25\Rightarrow y=5$ (horizontal).</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 11</div>
+</section>
+
+<section class="slide" data-viz="tangentAtPoint">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Tangent at a Point</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Pick the contact point, read the tangent</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="tp_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>contact angle <span id="tp_a">37&deg;</span></label><input id="tp_as" type="range" min="0" max="360" step="1" value="37"></div>
+    <div class="readout" id="tp_eq"></div>
+    <div class="sticky">Circle $x^2+y^2=16$. The green line is the tangent at the red point T.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 11</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 12 · Tangents</div>
+  <h2 class="heading"><span class="num">12</span> Tangent with a Given Slope</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     For a chosen slope $m$, there are <span class="term hl-green">two</span> parallel tangents to
+     $x^2+y^2=r^2$ — one on each side.</div>
+    <div class="box formula"><span class="lab">Formula</span>
+     <div style="text-align:center">$$ y=mx\pm r\sqrt{1+m^2} $$</div></div>
+    <div class="sticky">The $\pm$ gives the two tangents; the distance from the centre to each equals $r$.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples ($r=5$)</span>
+     <div class="ex"><span class="tag">1.</span> $m=0$: $y=\pm5$ (top and bottom).</div>
+     <div class="ex"><span class="tag">2.</span> $m=1$: $y=x\pm5\sqrt2$.</div>
+     <div class="ex"><span class="tag">3.</span> Steeper $m$ pushes the intercepts further out.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 12</div>
+</section>
+
+<section class="slide" data-viz="tangentSlope">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Two Parallel Tangents</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Set a slope, get both tangents</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="ts_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>slope m <span id="ts_m">1.0</span></label><input id="ts_ms" type="range" min="-3" max="3" step="0.1" value="1"></div>
+    <div class="ctrl"><label>radius r <span id="ts_r">4</span></label><input id="ts_rs" type="range" min="2" max="6" step="1" value="4"></div>
+    <div class="readout" id="ts_eq"></div>
+    <div class="sticky">Both lines have the same slope and touch the circle on opposite sides.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 12</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 13 · Tangents</div>
+  <h2 class="heading"><span class="num">13</span> Tangent from an External Point</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     From a point <span class="term hl-red">outside</span> the circle, exactly
+     <span class="term hl-green">two</span> tangents can be drawn; their lengths are equal.</div>
+    <div class="box formula"><span class="lab">Tangent length</span>
+     <div style="text-align:center">$$ \ell=\sqrt{d^2-r^2} $$</div>
+     where $d$ is the distance from the point to the centre.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples ($r=3$)</span>
+     <div class="ex"><span class="tag">1.</span> $d=5:\ \ell=\sqrt{25-9}=4$.</div>
+     <div class="ex"><span class="tag">2.</span> $d=3:\ \ell=0$ (point on the circle).</div>
+     <div class="ex"><span class="tag">3.</span> $d<3$: point inside &rarr; no tangents.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 13</div>
+</section>
+
+<section class="slide" data-viz="tangentExternal">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Tangents from Outside</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Move P away, draw both tangents</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="te_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>distance d (P on x-axis) <span id="te_d">5</span></label><input id="te_ds" type="range" min="1" max="9" step="1" value="5"></div>
+    <div class="readout" id="te_len"></div>
+    <div id="te_state"></div>
+    <div class="sticky">Circle $r=3$ at the origin. Two tangents appear only when P is outside ($d>3$).</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 13</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 14 · Tangents</div>
+  <h2 class="heading"><span class="num">14</span> Normal to a Circle</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     The <span class="term hl-blue">normal</span> at a point is the line perpendicular to the tangent there —
+     and it always passes through the <span class="term hl-orange">centre</span>.</div>
+    <div class="box note"><span class="lab">Why</span>
+     Since the tangent $\perp$ radius, the normal lies <b>along</b> the radius, so it goes straight
+     through the centre.</div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> Circle at origin, point $(3,4)$: normal is $y=\tfrac43x$.</div>
+     <div class="ex"><span class="tag">2.</span> The normal always contains the centre $(0,0)$.</div>
+     <div class="ex"><span class="tag">3.</span> Normal slope $=$ radius slope $= y_1/x_1$.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 14</div>
+</section>
+
+<section class="slide" data-viz="normalCircle">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Normal Through the Centre</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">The normal always hits C</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="nc_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>contact angle <span id="nc_a">40&deg;</span></label><input id="nc_as" type="range" min="0" max="360" step="1" value="40"></div>
+    <div class="readout" id="nc_out"></div>
+    <div class="sticky">Purple = normal (through C and T); faint grey = tangent (perpendicular to it).</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 14</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 15 · Two Circles</div>
+  <h2 class="heading"><span class="num">15</span> Conditions of Tangency</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box def"><span class="lab">Definition</span>
+     Two circles relate by comparing the <span class="term hl-blue">distance between centres</span> $d$
+     with the sum and difference of radii.</div>
+    <div class="box formula"><span class="lab">Cases</span>
+     <div class="ex">$d=r_1+r_2$ &rarr; externally tangent</div>
+     <div class="ex">$d=|r_1-r_2|$ &rarr; internally tangent</div>
+     <div class="ex">$|r_1-r_2|<d<r_1+r_2$ &rarr; intersect</div></div>
+   </div>
+   <div class="col">
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Examples</span>
+     <div class="ex"><span class="tag">1.</span> $r_1=3,r_2=2,d=5$: $d=r_1+r_2$ &rarr; touch outside.</div>
+     <div class="ex"><span class="tag">2.</span> $r_1=5,r_2=2,d=3$: $d=|r_1-r_2|$ &rarr; touch inside.</div>
+     <div class="ex"><span class="tag">3.</span> $d=10>5$ &rarr; separate.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">concept · 15</div>
+</section>
+
+<section class="slide" data-viz="tangencyTwo">
+ <div class="pad">
+  <span class="viz-badge">&#9654; Interactive · Two-Circle Tangency</span>
+  <h2 class="heading" style="font-size:31px;margin-top:4px">Slide the circles together</h2>
+  <div class="viz-wrap">
+   <div class="viz-stage"><canvas id="tc_cv"></canvas></div>
+   <div class="controls">
+    <div class="ctrl"><label>distance d <span id="tc_d">5</span></label><input id="tc_ds" type="range" min="0" max="12" step="1" value="5"></div>
+    <div class="ctrl"><label>radius r&#8321; <span id="tc_r1">3</span></label><input id="tc_r1s" type="range" min="1" max="5" step="1" value="3"></div>
+    <div class="ctrl"><label>radius r&#8322; <span id="tc_r2">2</span></label><input id="tc_r2s" type="range" min="1" max="5" step="1" value="2"></div>
+    <div class="readout" id="tc_calc"></div>
+    <div id="tc_state"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">interactive · 15</div>
+</section>
+
+<section class="slide">
+ <div class="pad">
+  <div class="kicker">Concept 16 · Summary</div>
+  <h2 class="heading"><span class="num">16</span> Circles — Formula Sheet</h2>
+  <div class="cols">
+   <div class="col">
+    <div class="box formula"><span class="lab">Equations</span>
+     <div class="ex">centre-radius: $(x-h)^2+(y-k)^2=r^2$</div>
+     <div class="ex">general: $x^2+y^2+2gx+2fy+c=0$</div>
+     <div class="ex">centre $(-g,-f)$, $r=\sqrt{g^2+f^2-c}$</div>
+     <div class="ex">diameter: $(x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0$</div></div>
+    <div class="box def"><span class="lab">Point &amp; chord</span>
+     <div class="ex">position: $S_1=x_0^2+y_0^2-r^2$</div>
+     <div class="ex">chord: $L=2\sqrt{r^2-d^2}$</div></div>
+   </div>
+   <div class="col">
+    <div class="box note"><span class="lab">Tangents &amp; normal</span>
+     <div class="ex">tangent $\perp$ radius at contact</div>
+     <div class="ex">at $(x_1,y_1)$: $x x_1+y y_1=r^2$</div>
+     <div class="ex">slope form: $y=mx\pm r\sqrt{1+m^2}$</div>
+     <div class="ex">external length: $\ell=\sqrt{d^2-r^2}$</div>
+     <div class="ex">normal passes through the centre</div></div>
+    <div class="box def" style="border-color:var(--purple);background:var(--purple-bg)">
+     <span class="lab" style="color:var(--purple)">Two circles</span>
+     <div class="ex">$d=r_1+r_2$ external · $d=|r_1-r_2|$ internal</div></div>
+    <div class="sticky">That completes straight lines and circles — the foundation of coordinate geometry.</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">summary · 16</div>
+</section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">&lsaquo;</button>
+  <span class="count"><span id="cur">1</span> / <span id="tot">1</span></span>
+  <button id="next">&rsaquo;</button>
+</div>
+
+<script src="circles.js"></script>
+</body>
+</html>

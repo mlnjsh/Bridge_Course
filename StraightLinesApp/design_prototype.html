@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Straight Lines &amp; Circles — Design Prototype</title>
+
+<!-- Handwriting fonts (local, offline) -->
+<link rel="stylesheet" href="vendor/fonts/handwriting.css">
+
+<!-- KaTeX for crisp math (local, offline) -->
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+
+<style>
+:root{
+  --paper:#fcfbf4;
+  --ink:#2b2b2b;
+  --rule:#cfe3f0;          /* faint blue ruled lines */
+  --margin:#e7a6a0;        /* red margin line */
+  --blue:#1f6feb;
+  --blue-bg:#e8f1ff;
+  --green:#17924a;
+  --green-bg:#e4f7ec;
+  --orange:#d9760a;
+  --orange-bg:#fff1dd;
+  --purple:#7b3fe4;
+  --purple-bg:#f0e9ff;
+  --red:#d23b32;
+  --red-bg:#ffe9e7;
+  --yellow:#ffe9a8;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:#3a3f4b;
+  font-family:'Kalam',cursive;
+  color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;overflow:hidden;
+}
+
+/* ---------- Slide frame ---------- */
+.deck{width:min(96vw,1180px);}
+.slide{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  background:var(--paper);
+  border-radius:14px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45);
+  overflow:hidden;
+  display:none;
+  /* notebook ruled lines + grid */
+  background-image:
+     repeating-linear-gradient(transparent, transparent 37px, var(--rule) 37px, var(--rule) 38px);
+  background-position:0 60px;
+}
+.slide.active{display:block}
+.slide::before{ /* red margin line */
+  content:"";position:absolute;top:0;bottom:0;left:60px;width:2px;
+  background:var(--margin);opacity:.55;
+}
+.slide::after{ /* corner punch holes feel */
+  content:"";position:absolute;left:24px;top:0;bottom:0;width:14px;
+  background:radial-gradient(circle at 7px 70px,#d9d4c2 5px,transparent 6px),
+             radial-gradient(circle at 7px 50%,#d9d4c2 5px,transparent 6px),
+             radial-gradient(circle at 7px calc(100% - 70px),#d9d4c2 5px,transparent 6px);
+}
+.pad{position:absolute;inset:0;padding:34px 56px 44px 92px;display:flex;flex-direction:column}
+
+/* ---------- Typography ---------- */
+.kicker{font-family:'Caveat',cursive;font-size:24px;color:var(--blue);font-weight:600}
+h1.title{font-family:'Caveat',cursive;font-size:64px;line-height:1.05;color:var(--ink);margin:4px 0 8px}
+h2.heading{font-family:'Caveat',cursive;font-size:42px;color:var(--ink);display:flex;align-items:center;gap:12px}
+h2.heading .num{
+  font-family:'Caveat',cursive;font-size:26px;color:#fff;background:var(--blue);
+  width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
+  box-shadow:2px 2px 0 rgba(0,0,0,.15);
+}
+.body{font-size:21px;line-height:1.7;margin-top:6px}
+.muted{color:#6a6a6a}
+
+/* term highlights */
+.term{font-weight:700;position:relative;padding:0 3px}
+.hl-blue{color:var(--blue);background:linear-gradient(transparent 60%,var(--blue-bg) 60%)}
+.hl-green{color:var(--green);background:linear-gradient(transparent 60%,var(--green-bg) 60%)}
+.hl-orange{color:var(--orange);background:linear-gradient(transparent 60%,var(--orange-bg) 60%)}
+.hl-purple{color:var(--purple);background:linear-gradient(transparent 60%,var(--purple-bg) 60%)}
+
+/* boxes */
+.box{border:2.5px solid;border-radius:12px;padding:12px 18px;margin:10px 0;position:relative;font-size:20px}
+.box .lab{position:absolute;top:-14px;left:16px;background:var(--paper);padding:0 8px;font-family:'Caveat',cursive;font-size:20px;font-weight:700}
+.box.def{border-color:var(--blue);background:var(--blue-bg)}
+.box.def .lab{color:var(--blue)}
+.box.formula{border-color:var(--green);background:var(--green-bg)}
+.box.formula .lab{color:var(--green)}
+.box.note{border-color:var(--orange);background:var(--orange-bg)}
+.box.note .lab{color:var(--orange)}
+.box.warn{border-color:var(--red);background:var(--red-bg)}
+.box.warn .lab{color:var(--red)}
+.box.formula .katex{font-size:1.35em}
+
+.cols{display:flex;gap:22px;flex:1;min-height:0}
+.col{flex:1;display:flex;flex-direction:column}
+
+/* sticky-note tip */
+.sticky{background:var(--yellow);padding:14px 18px;border-radius:4px;
+  box-shadow:2px 3px 8px rgba(0,0,0,.18);transform:rotate(-1.2deg);font-size:19px}
+.sticky b{font-family:'Caveat',cursive;font-size:24px}
+
+/* ---------- Interactive panel ---------- */
+.viz-badge{font-family:'Caveat',cursive;font-size:22px;color:#fff;background:var(--purple);
+  display:inline-flex;align-items:center;gap:8px;padding:3px 14px;border-radius:20px;align-self:flex-start;
+  box-shadow:2px 2px 0 rgba(0,0,0,.15)}
+.viz-wrap{display:flex;gap:24px;flex:1;min-height:0;margin-top:10px}
+.viz-stage{flex:1.3;background:#fff;border:2px dashed #b9c6d4;border-radius:12px;position:relative;display:flex;align-items:center;justify-content:center}
+.viz-stage canvas{width:100%;height:100%}
+.controls{flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.ctrl label{font-family:'Caveat',cursive;font-size:24px;display:flex;justify-content:space-between}
+.ctrl input[type=range]{width:100%;accent-color:var(--purple);height:6px}
+.readout{font-size:20px;background:#fff;border:2px solid var(--green);border-radius:10px;padding:8px 12px}
+.readout .katex{font-size:1.15em}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-family:'Caveat',cursive;font-size:20px;border:2px solid var(--blue);background:#fff;color:var(--blue);
+  border-radius:20px;padding:4px 16px;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--blue);color:#fff}
+.btn.active{background:var(--blue);color:#fff}
+select{font-family:'Kalam',cursive;font-size:18px;padding:6px 10px;border-radius:8px;border:2px solid var(--purple)}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:16px;background:rgba(0,0,0,.55);
+  padding:8px 18px;border-radius:30px;color:#fff;font-family:'Caveat',cursive;font-size:22px}
+.nav button{background:none;border:none;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.nav .count{min-width:70px;text-align:center}
+.proto-tag{position:fixed;top:14px;right:18px;background:var(--orange);color:#fff;
+  font-family:'Caveat',cursive;font-size:20px;padding:4px 14px;border-radius:8px;transform:rotate(2deg)}
+.foot{position:absolute;bottom:10px;right:24px;font-family:'Caveat',cursive;color:#9a9a9a;font-size:18px}
+</style>
+</head>
+<body>
+
+<div class="proto-tag">DESIGN PROTOTYPE · 5 sample slides</div>
+
+<div class="deck" id="deck">
+
+  <!-- ===== SLIDE 1 : TITLE ===== -->
+  <section class="slide active">
+    <div class="pad" style="justify-content:center">
+      <div class="kicker">Bridge Course · Week 4</div>
+      <h1 class="title">Straight&nbsp;Lines<br><span style="color:var(--blue)">&amp; Circles</span></h1>
+      <div class="body muted" style="max-width:640px">
+        A visual, interactive journey through coordinate geometry —
+        one idea per page, every concept you can <span class="term hl-purple">touch and move</span>.
+      </div>
+      <div style="margin-top:26px" class="sticky">
+        <b>How to use:</b> read the concept → then play with the slider on the next page to see it come alive.
+      </div>
+    </div>
+    <div class="foot">prototype</div>
+  </section>
+
+  <!-- ===== SLIDE 2 : CONCEPT — SLOPE ===== -->
+  <section class="slide">
+    <div class="pad">
+      <div class="kicker">Straight Lines · Concept 02</div>
+      <h2 class="heading"><span class="num">2</span> What is Slope?</h2>
+      <div class="cols">
+        <div class="col">
+          <div class="box def"><span class="lab">Definition</span>
+            The <span class="term hl-blue">slope</span> (or gradient) of a line measures
+            how <span class="term hl-orange">steep</span> it is and in which
+            <span class="term hl-orange">direction</span> it slants. We call it <b>m</b>.
+          </div>
+          <div class="box formula"><span class="lab">Formula</span>
+            <div style="text-align:center">$$ m=\dfrac{\text{rise}}{\text{run}}=\dfrac{\Delta y}{\Delta x} $$</div>
+          </div>
+          <div class="sticky" style="margin-top:6px">
+            <b>Intuition:</b> walk left → right. How much do you climb (rise) for each step forward (run)?
+          </div>
+        </div>
+        <div class="col">
+          <div class="body">
+            <p><span class="term hl-green">Positive m</span> → line rises &nbsp;↗</p>
+            <p><span class="term hl-red">Negative m</span> → line falls &nbsp;↘</p>
+            <p><span class="term hl-blue">Zero m</span> → flat, horizontal &nbsp;→</p>
+            <p><span class="term hl-purple">Undefined m</span> → vertical &nbsp;↑</p>
+          </div>
+          <div class="box note" style="margin-top:auto"><span class="lab">Remember</span>
+            Slope is a <b>ratio</b>, not just a number — it compares vertical change to horizontal change.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">concept</div>
+  </section>
+
+  <!-- ===== SLIDE 3 : INTERACTIVE — SLOPE PLAYGROUND ===== -->
+  <section class="slide">
+    <div class="pad">
+      <span class="viz-badge">▶ Interactive · Slope Playground</span>
+      <h2 class="heading" style="font-size:34px;margin-top:6px">Drag the slope and watch the line tilt</h2>
+      <div class="viz-wrap">
+        <div class="viz-stage"><canvas id="slopeCanvas"></canvas></div>
+        <div class="controls">
+          <div class="ctrl">
+            <label>slope m <span id="mVal" style="color:var(--purple)">1.0</span></label>
+            <input id="mSlider" type="range" min="-4" max="4" step="0.1" value="1">
+          </div>
+          <div class="ctrl">
+            <label>intercept b <span id="bVal" style="color:var(--purple)">0.0</span></label>
+            <input id="bSlider" type="range" min="-5" max="5" step="0.5" value="0">
+          </div>
+          <div class="readout" id="eqOut"></div>
+          <div class="readout" id="riseRunOut"></div>
+          <div class="btnrow">
+            <button class="btn" data-preset="1">m = 1</button>
+            <button class="btn" data-preset="-2">m = −2</button>
+            <button class="btn" data-preset="0">m = 0</button>
+            <button class="btn" data-preset="0.5">m = ½</button>
+          </div>
+          <div class="sticky">Notice: steeper line ⇒ bigger |m|. Sign flips ⇒ direction flips.</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">interactive</div>
+  </section>
+
+  <!-- ===== SLIDE 4 : CONCEPT — SLOPE-INTERCEPT FORM ===== -->
+  <section class="slide">
+    <div class="pad">
+      <div class="kicker">Straight Lines · Concept 04</div>
+      <h2 class="heading"><span class="num">4</span> Slope–Intercept Form</h2>
+      <div class="cols">
+        <div class="col">
+          <div class="box formula"><span class="lab">The form</span>
+            <div style="text-align:center">$$ y = \textcolor{#1f6feb}{m}\,x + \textcolor{#d9760a}{b} $$</div>
+          </div>
+          <div class="body">
+            <p><span class="term hl-blue">m</span> = slope (the tilt)</p>
+            <p><span class="term hl-orange">b</span> = y-intercept (where the line crosses the y-axis)</p>
+          </div>
+          <div class="box def"><span class="lab">Why we love it</span>
+            You can read the line's behaviour straight off the equation — no calculation needed.
+          </div>
+        </div>
+        <div class="col">
+          <div class="box note"><span class="lab">Worked example</span>
+            $$ y = 2x + 3 $$
+            slope <span class="term hl-blue">m = 2</span>,&nbsp;
+            crosses y-axis at <span class="term hl-orange">(0, 3)</span>.
+          </div>
+          <div class="sticky" style="margin-top:auto">
+            <b>Quick check:</b> plug in x = 0 → y = b. That's always the y-intercept.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">concept</div>
+  </section>
+
+  <!-- ===== SLIDE 5 : INTERACTIVE — LINE FORM EXPLORER ===== -->
+  <section class="slide">
+    <div class="pad">
+      <span class="viz-badge">▶ Interactive · Two Points → A Line</span>
+      <h2 class="heading" style="font-size:34px;margin-top:6px">Move the points, build the equation</h2>
+      <div class="viz-wrap">
+        <div class="viz-stage"><canvas id="twoPtCanvas"></canvas></div>
+        <div class="controls">
+          <div class="ctrl">
+            <label>Point A · x₁ <span id="x1v" style="color:var(--purple)">-3</span></label>
+            <input id="x1" type="range" min="-6" max="6" step="1" value="-3">
+            <label style="margin-top:6px">Point A · y₁ <span id="y1v" style="color:var(--purple)">-1</span></label>
+            <input id="y1" type="range" min="-6" max="6" step="1" value="-1">
+          </div>
+          <div class="ctrl">
+            <label>Point B · x₂ <span id="x2v" style="color:var(--purple)">3</span></label>
+            <input id="x2" type="range" min="-6" max="6" step="1" value="3">
+            <label style="margin-top:6px">Point B · y₂ <span id="y2v" style="color:var(--purple)">3</span></label>
+            <input id="y2" type="range" min="-6" max="6" step="1" value="3">
+          </div>
+          <div class="readout" id="slopeOut"></div>
+          <div class="readout" id="formOut"></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">interactive</div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">‹</button>
+  <span class="count"><span id="cur">1</span> / <span id="tot">5</span></span>
+  <button id="next">›</button>
+</div>
+
+<script>
+/* ---------- Slide navigation ---------- */
+const slides=[...document.querySelectorAll('.slide')];
+let idx=0;
+document.getElementById('tot').textContent=slides.length;
+function show(i){
+  idx=(i+slides.length)%slides.length;
+  slides.forEach((s,k)=>s.classList.toggle('active',k===idx));
+  document.getElementById('cur').textContent=idx+1;
+  drawAll();
+}
+document.getElementById('next').onclick=()=>show(idx+1);
+document.getElementById('prev').onclick=()=>show(idx-1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')show(idx+1);
+  if(e.key==='ArrowLeft')show(idx-1);
+});
+
+/* ---------- Math typesetting ---------- */
+// Render static $$...$$ found in the slide markup.
+function typeset(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:'$$',right:'$$',display:true},
+      {left:'$',right:'$',display:false}
+    ],throwOnError:false});
+  }
+}
+// Render a single dynamic readout reliably (no delimiter scanning).
+function km(el,latex){
+  if(!el)return;
+  if(window.katex){katex.render(latex,el,{displayMode:true,throwOnError:false});}
+  else{el.textContent=latex;}
+}
+
+/* ---------- Shared grid helper ---------- */
+function setupCanvas(cv){
+  const r=cv.parentElement.getBoundingClientRect();
+  const dpr=window.devicePixelRatio||1;
+  cv.width=r.width*dpr; cv.height=r.height*dpr;
+  const ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,w:r.width,h:r.height};
+}
+function grid(ctx,w,h,scale,ox,oy){
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle='#e3eef7';ctx.lineWidth=1;
+  for(let x=ox%scale;x<w;x+=scale){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+  for(let y=oy%scale;y<h;y+=scale){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  ctx.strokeStyle='#9bb3c7';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(w,oy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(ox,0);ctx.lineTo(ox,h);ctx.stroke();
+}
+
+/* ---------- VIZ 1 : slope playground ---------- */
+function drawSlope(){
+  const cv=document.getElementById('slopeCanvas');if(!cv)return;
+  const {ctx,w,h}=setupCanvas(cv);
+  const scale=Math.min(w,h)/11, ox=w/2, oy=h/2;
+  grid(ctx,w,h,scale,ox,oy);
+  const m=parseFloat(mSlider.value), b=parseFloat(bSlider.value);
+  const X=x=>ox+x*scale, Y=y=>oy-y*scale;
+  // line
+  ctx.strokeStyle='#1f6feb';ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(X(-7),Y(m*-7+b));ctx.lineTo(X(7),Y(m*7+b));ctx.stroke();
+  // rise/run triangle from x=0..1 (or 2)
+  const run=2, x0=0, x1=run;
+  const y0=m*x0+b, y1=m*x1+b;
+  ctx.strokeStyle='#d9760a';ctx.lineWidth=3;ctx.setLineDash([6,4]);
+  ctx.beginPath();ctx.moveTo(X(x0),Y(y0));ctx.lineTo(X(x1),Y(y0));ctx.stroke(); // run
+  ctx.beginPath();ctx.moveTo(X(x1),Y(y0));ctx.lineTo(X(x1),Y(y1));ctx.stroke(); // rise
+  ctx.setLineDash([]);
+  ctx.fillStyle='#d9760a';ctx.font='16px Kalam';
+  ctx.fillText('run',X(x0)+18,Y(y0)+20);
+  ctx.fillText('rise',X(x1)+8,Y((y0+y1)/2));
+  // intercept dot
+  ctx.fillStyle='#17924a';ctx.beginPath();ctx.arc(X(0),Y(b),6,0,7);ctx.fill();
+  // readouts
+  mVal.textContent=m.toFixed(1); bVal.textContent=b.toFixed(1);
+  km(eqOut,'y='+m.toFixed(1)+'x'+(b>=0?'+':'')+b.toFixed(1));
+  km(riseRunOut,'m=\\dfrac{\\text{rise}}{\\text{run}}=\\dfrac{'+(m*run).toFixed(1)+'}{'+run+'}');
+}
+const mSlider=document.getElementById('mSlider'),bSlider=document.getElementById('bSlider');
+const mVal=document.getElementById('mVal'),bVal=document.getElementById('bVal');
+const eqOut=document.getElementById('eqOut'),riseRunOut=document.getElementById('riseRunOut');
+[mSlider,bSlider].forEach(s=>s&&s.addEventListener('input',drawSlope));
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
+  mSlider.value=b.dataset.preset;drawSlope();
+});
+
+/* ---------- VIZ 2 : two points ---------- */
+function drawTwoPt(){
+  const cv=document.getElementById('twoPtCanvas');if(!cv)return;
+  const {ctx,w,h}=setupCanvas(cv);
+  const scale=Math.min(w,h)/13, ox=w/2, oy=h/2;
+  grid(ctx,w,h,scale,ox,oy);
+  const X=x=>ox+x*scale, Y=y=>oy-y*scale;
+  const ax=+x1.value,ay=+y1.value,bx=+x2.value,by=+y2.value;
+  x1v.textContent=ax;y1v.textContent=ay;x2v.textContent=bx;y2v.textContent=by;
+  // line through points (extended)
+  if(bx!==ax){
+    const m=(by-ay)/(bx-ax),c=ay-m*ax;
+    ctx.strokeStyle='#1f6feb';ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(X(-8),Y(m*-8+c));ctx.lineTo(X(8),Y(m*8+c));ctx.stroke();
+    km(slopeOut,'m=\\dfrac{'+by+'-('+ay+')}{'+bx+'-('+ax+')}='+m.toFixed(2));
+    km(formOut,'y='+m.toFixed(2)+'x'+(c>=0?'+':'')+c.toFixed(2));
+  }else{
+    ctx.strokeStyle='#7b3fe4';ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(X(ax),0);ctx.lineTo(X(ax),h);ctx.stroke();
+    km(slopeOut,'m=\\text{undefined (vertical)}');
+    km(formOut,'x='+ax);
+  }
+  // points
+  [[ax,ay,'#d23b32','A'],[bx,by,'#17924a','B']].forEach(([px,py,col,lab])=>{
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(px),Y(py),7,0,7);ctx.fill();
+    ctx.fillStyle=col;ctx.font='bold 18px Caveat';ctx.fillText(lab,X(px)+10,Y(py)-10);
+  });
+  typeset();
+}
+['x1','y1','x2','y2'].forEach(id=>{const e=document.getElementById(id);e&&e.addEventListener('input',drawTwoPt);});
+
+/* ---------- redraw current slide's viz ---------- */
+function drawAll(){
+  setTimeout(()=>{drawSlope();drawTwoPt();typeset();},30);
+}
+window.addEventListener('resize',drawAll);
+window.addEventListener('load',()=>{typeset();drawAll();});
+</script>
+</body>
+</html>

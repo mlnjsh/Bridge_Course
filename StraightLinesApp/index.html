@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coordinate Geometry — Interactive Course</title>
+<link rel="stylesheet" href="vendor/fonts/handwriting.css">
+<style>
+:root{
+  --paper:#fcfbf4;--ink:#2b2b2b;--rule:#cfe3f0;--margin:#e7a6a0;
+  --blue:#1f6feb;--blue-bg:#e8f1ff;--green:#17924a;--green-bg:#e4f7ec;
+  --orange:#d9760a;--purple:#7b3fe4;--yellow:#ffe9a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#3a3f4b;font-family:'Kalam',cursive;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+.sheet{width:min(96vw,1000px);background:var(--paper);border-radius:16px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden;position:relative;
+  background-image:repeating-linear-gradient(transparent,transparent 37px,var(--rule) 37px,var(--rule) 38px);
+  background-position:0 90px}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:54px;width:2px;background:var(--margin);opacity:.5}
+.pad{padding:40px 54px 46px 84px}
+.kicker{font-family:'Caveat',cursive;font-size:26px;color:var(--blue);font-weight:600}
+h1{font-family:'Caveat',cursive;font-size:64px;line-height:1.04;margin:2px 0 6px}
+.intro{font-size:20px;color:#555;max-width:680px;margin-bottom:10px}
+.cards{display:flex;gap:24px;margin-top:26px;flex-wrap:wrap}
+.card{flex:1;min-width:280px;background:#fff;border:2.5px solid;border-radius:16px;padding:22px 24px;
+  text-decoration:none;color:var(--ink);transition:.18s;display:block}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.16)}
+.card.lines{border-color:var(--blue)}
+.card.circles{border-color:var(--green)}
+.card .ic{font-family:'Caveat',cursive;font-size:30px;font-weight:700;display:flex;align-items:center;gap:12px}
+.card.lines .ic{color:var(--blue)}
+.card.circles .ic{color:var(--green)}
+.badge{font-family:'Caveat',cursive;font-size:17px;color:#fff;border-radius:14px;padding:2px 12px}
+.card.lines .badge{background:var(--blue)}
+.card.circles .badge{background:var(--green)}
+.card ul{margin:14px 0 4px 0;padding-left:20px;font-size:16px;line-height:1.6;color:#444}
+.card .go{font-family:'Caveat',cursive;font-size:22px;margin-top:14px;display:inline-block}
+.card.lines .go{color:var(--blue)}
+.card.circles .go{color:var(--green)}
+.legend{margin-top:28px;background:var(--yellow);border-radius:4px;padding:14px 18px;font-size:17px;
+  box-shadow:2px 3px 8px rgba(0,0,0,.16);transform:rotate(-.6deg);max-width:640px}
+.legend b{font-family:'Caveat',cursive;font-size:22px}
+.foot{font-family:'Caveat',cursive;color:#9a9a9a;font-size:17px;margin-top:22px}
+svg{display:block}
+</style>
+</head>
+<body>
+<div class="sheet">
+ <div class="pad">
+  <div class="kicker">Bridge Course · Week 4</div>
+  <h1>Coordinate Geometry</h1>
+  <div class="intro">An interactive, handwritten-style course. Each concept gets its own clean page —
+   a definition, worked examples, and a hands-on visual you can drag and explore.</div>
+
+  <a class="card" href="combined.html" style="border-color:var(--purple);flex-basis:100%;margin-top:22px">
+    <div class="ic" style="color:var(--purple)">
+     <svg width="40" height="40" viewBox="0 0 40 40"><line x1="6" y1="32" x2="22" y2="12" stroke="#1f6feb" stroke-width="3.5" stroke-linecap="round"/><circle cx="28" cy="24" r="9" fill="none" stroke="#17924a" stroke-width="3.5"/></svg>
+     Full Course — Combined <span class="badge" style="background:var(--purple)">81 slides · with contents</span>
+    </div>
+    <div style="font-size:16px;color:#444;margin-top:8px">Both parts in one deck with two clickable Table-of-Contents pages — jump straight to any concept.</div>
+    <span class="go" style="color:var(--purple)">Open full course &rsaquo;</span>
+  </a>
+
+  <div class="cards">
+   <a class="card lines" href="lines.html">
+    <div class="ic">
+     <svg width="40" height="40" viewBox="0 0 40 40"><line x1="5" y1="33" x2="35" y2="9" stroke="#1f6feb" stroke-width="4" stroke-linecap="round"/><circle cx="5" cy="33" r="4" fill="#d23b32"/><circle cx="35" cy="9" r="4" fill="#17924a"/></svg>
+     Straight Lines <span class="badge">46 slides</span>
+    </div>
+    <ul>
+     <li>Slope, rise/run, the four slope types</li>
+     <li>All five equation forms + converting</li>
+     <li>Angles, parallel &amp; perpendicular lines</li>
+     <li>Distances, section formula, collinearity</li>
+    </ul>
+    <span class="go">Open deck &rsaquo;</span>
+   </a>
+
+   <a class="card circles" href="circles.html">
+    <div class="ic">
+     <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#17924a" stroke-width="4"/><circle cx="20" cy="20" r="3" fill="#d23b32"/><line x1="20" y1="20" x2="34" y2="20" stroke="#d9760a" stroke-width="3"/></svg>
+     Circles <span class="badge">32 slides</span>
+    </div>
+    <ul>
+     <li>Locus, centre-radius &amp; general form</li>
+     <li>Point position, chords, intersections</li>
+     <li>Tangents (point, slope, external)</li>
+     <li>Normals &amp; two-circle tangency</li>
+    </ul>
+    <span class="go">Open deck &rsaquo;</span>
+   </a>
+  </div>
+
+  <div class="legend"><b>How to use:</b> open a deck, read each concept, then play with the sliders and
+   buttons on the interactive page that follows. Navigate with &larr; &rarr; arrow keys.</div>
+
+  <div class="foot">78 slides · 37 interactive visualizations · works fully offline</div>
+ </div>
+</div>
+</body>
+</html>

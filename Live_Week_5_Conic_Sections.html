@@ -226,8 +226,9 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
       <option value="parabola">Parallel to slant → Parabola</option>
       <option value="hyperbola">Steep → Hyperbola</option>
      </select></div>
+    <div class="ctrl"><label>plane tilt <span id="cs_tilt">0.00</span></label><input id="cs_tilts" type="range" min="0" max="3" step="0.01" value="0"></div>
     <div class="readout" id="cs_out"></div>
-    <div class="body muted" style="font-size:14px">The grey "X" is the double cone seen side-on; the colored line is the cutting plane.</div>
+    <div class="body muted" style="font-size:14px">Drag inside the box to rotate the 3D cone. The plane slices it; the bold curve is the actual conic where they meet.</div>
    </div>
   </div>
  </div>
@@ -252,9 +253,9 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
    <div class="col">
     <div class="box prop"><span class="lab">Eccentricity tells them apart</span>
      <div class="ex"><span class="tag">•</span> circle: $e=0$</div>
-     <div class="ex"><span class="tag">•</span> ellipse: $0<e<1$</div>
+     <div class="ex"><span class="tag">•</span> ellipse: $0&lt;e&lt;1$</div>
      <div class="ex"><span class="tag">•</span> parabola: $e=1$</div>
-     <div class="ex"><span class="tag">•</span> hyperbola: $e>1$</div></div>
+     <div class="ex"><span class="tag">•</span> hyperbola: $e&gt;1$</div></div>
    </div>
   </div>
  </div>
@@ -296,9 +297,9 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
    </div>
    <div class="col">
     <div class="box note"><span class="lab">Reading the ratio</span>
-     <div class="ex"><span class="tag">1.</span> $e<1$: $P$ stays closer to $F$ → ellipse.</div>
+     <div class="ex"><span class="tag">1.</span> $e&lt;1$: $P$ stays closer to $F$ → ellipse.</div>
      <div class="ex"><span class="tag">2.</span> $e=1$: equal distances → parabola.</div>
-     <div class="ex"><span class="tag">3.</span> $e>1$: $P$ stays closer to the directrix → hyperbola.</div></div>
+     <div class="ex"><span class="tag">3.</span> $e&gt;1$: $P$ stays closer to the directrix → hyperbola.</div></div>
    </div>
   </div>
  </div>
@@ -340,7 +341,7 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
      <div class="ex"><span class="tag">•</span> $e=0$ → perfect circle</div>
      <div class="ex"><span class="tag">•</span> growing $e$ → ellipse stretches</div>
      <div class="ex"><span class="tag">•</span> $e=1$ → opens into a parabola</div>
-     <div class="ex"><span class="tag">•</span> $e>1$ → splits into a hyperbola</div></div>
+     <div class="ex"><span class="tag">•</span> $e&gt;1$ → splits into a hyperbola</div></div>
    </div>
   </div>
  </div>
@@ -376,14 +377,14 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
      $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$. The <b>discriminant</b> classifies it.</div>
     <div class="box formula"><span class="lab">Discriminant test</span>
      <div style="text-align:center">$$ \Delta=B^2-4AC $$</div>
-     <div class="ex">$\Delta<0$ → ellipse (circle if $A=C,B=0$)</div>
-     <div class="ex">$\Delta=0$ → parabola · $\Delta>0$ → hyperbola</div></div>
+     <div class="ex">$\Delta&lt;0$ → ellipse (circle if $A=C,B=0$)</div>
+     <div class="ex">$\Delta=0$ → parabola · $\Delta&gt;0$ → hyperbola</div></div>
    </div>
    <div class="col">
     <div class="box note"><span class="lab">Examples</span>
-     <div class="ex"><span class="tag">1.</span> $x^2+y^2-4=0$: $\Delta=-4<0$ → circle.</div>
+     <div class="ex"><span class="tag">1.</span> $x^2+y^2-4=0$: $\Delta=-4&lt;0$ → circle.</div>
      <div class="ex"><span class="tag">2.</span> $y^2-4x=0$: $\Delta=0$ → parabola.</div>
-     <div class="ex"><span class="tag">3.</span> $x^2-y^2-1=0$: $\Delta=4>0$ → hyperbola.</div></div>
+     <div class="ex"><span class="tag">3.</span> $x^2-y^2-1=0$: $\Delta=4&gt;0$ → hyperbola.</div></div>
    </div>
   </div>
  </div>
@@ -419,9 +420,9 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
      ellipse, then a parabola, then a hyperbola.</div>
     <div class="box prop"><span class="lab">Quick comparison</span>
      <div class="ex">circle — closed, $e=0$</div>
-     <div class="ex">ellipse — closed, $0<e<1$</div>
+     <div class="ex">ellipse — closed, $0&lt;e&lt;1$</div>
      <div class="ex">parabola — open, one branch, $e=1$</div>
-     <div class="ex">hyperbola — open, two branches, $e>1$</div></div>
+     <div class="ex">hyperbola — open, two branches, $e&gt;1$</div></div>
    </div>
    <div class="col">
     <div class="box note"><span class="lab">Why it matters</span>
@@ -509,7 +510,7 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
      The simplest parabola opens right, with vertex at the origin and axis along the x-axis.</div>
     <div class="box formula"><span class="lab">Equation</span>
      <div style="text-align:center">$$ y^2=4ax $$</div>
-     $a>0$ is the focal distance (vertex to focus).</div>
+     $a&gt;0$ is the focal distance (vertex to focus).</div>
    </div>
    <div class="col">
     <div class="box prop"><span class="lab">Read straight off it</span>
@@ -790,7 +791,7 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
    <div class="col">
     <div class="box def"><span class="lab">Definition</span>
      Centred at the origin with axes along the coordinate axes, the ellipse has a clean equation.</div>
-    <div class="box formula"><span class="lab">Equation ($a>b$)</span>
+    <div class="box formula"><span class="lab">Equation ($a&gt;b$)</span>
      <div style="text-align:center">$$ \dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1 $$</div>
      $a$ = semi-major, $b$ = semi-minor.</div>
    </div>
@@ -798,7 +799,7 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
     <div class="box note"><span class="lab">Examples</span>
      <div class="ex"><span class="tag">1.</span> $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$: $a=5,b=3$.</div>
      <div class="ex"><span class="tag">2.</span> Vertices $(\pm5,0)$, co-vertices $(0,\pm3)$.</div>
-     <div class="ex"><span class="tag">3.</span> If $b>a$ the major axis is vertical.</div></div>
+     <div class="ex"><span class="tag">3.</span> If $b&gt;a$ the major axis is vertical.</div></div>
    </div>
   </div>
  </div>
@@ -904,7 +905,7 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
   <div class="cols">
    <div class="col">
     <div class="box def"><span class="lab">Definition</span>
-     The <b>eccentricity</b> $e$ measures how stretched the ellipse is. For an ellipse $0\le e<1$.</div>
+     The <b>eccentricity</b> $e$ measures how stretched the ellipse is. For an ellipse $0\le e&lt;1$.</div>
     <div class="box formula"><span class="lab">Formula</span>
      <div style="text-align:center">$$ e=\dfrac{c}{a},\qquad b=a\sqrt{1-e^2} $$</div></div>
    </div>
@@ -1215,7 +1216,7 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
     <div class="box def"><span class="lab">Definition</span>
      For a hyperbola the <b>eccentricity</b> always exceeds 1 — the branches open ever wider as $e$ grows.</div>
     <div class="box formula"><span class="lab">Formula</span>
-     <div style="text-align:center">$$ e=\dfrac{c}{a}>1,\qquad b=a\sqrt{e^2-1} $$</div></div>
+     <div style="text-align:center">$$ e=\dfrac{c}{a}&gt;1,\qquad b=a\sqrt{e^2-1} $$</div></div>
    </div>
    <div class="col">
     <div class="box note"><span class="lab">Examples</span>
@@ -1293,7 +1294,7 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
     <div class="qopts"><button class="qopt">c² = a² + b²</button><button class="qopt" data-c="1">c² = a² − b²</button><button class="qopt">c = a + b</button><button class="qopt">c = ab</button></div></div>
    <div class="qrow" data-q="4"><div class="qq">4. The asymptotes of $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ are:</div>
     <div class="qopts"><button class="qopt">y = ±(a/b)x</button><button class="qopt" data-c="1">y = ±(b/a)x</button><button class="qopt">y = ±x</button><button class="qopt">y = 0</button></div></div>
-   <div class="qrow" data-q="5"><div class="qq">5. If the discriminant $B^2-4AC>0$, the conic is a:</div>
+   <div class="qrow" data-q="5"><div class="qq">5. If the discriminant $B^2-4AC&gt;0$, the conic is a:</div>
     <div class="qopts"><button class="qopt">Ellipse</button><button class="qopt">Parabola</button><button class="qopt" data-c="1">Hyperbola</button><button class="qopt">Circle</button></div></div>
   </div>
   <div id="qz_score">Score: 0 / 5</div>
@@ -1308,7 +1309,7 @@ h2.heading .num{font-size:18px;font-weight:700;color:#fff;background:var(--blue)
   <div class="cols" style="flex:none;margin-top:14px">
    <div class="col">
     <div class="box formula"><span class="lab">Eccentricity map</span>
-     circle $e=0$ · ellipse $0<e<1$ · parabola $e=1$ · hyperbola $e>1$</div>
+     circle $e=0$ · ellipse $0&lt;e&lt;1$ · parabola $e=1$ · hyperbola $e&gt;1$</div>
     <div class="box def"><span class="lab">Foci relations</span>
      ellipse $c^2=a^2-b^2$ · hyperbola $c^2=a^2+b^2$ · parabola focus $(a,0)$</div>
    </div>
@@ -1412,25 +1413,95 @@ window.addEventListener('load',()=>{typeset();initNav();});
 
 /* ===== 5.1 FOUNDATIONS ===== */
 VIZ.coneSlice=function(){
-  const p=new Plot($('cs_cv'),{xmin:-8,xmax:8,ymin:-6.5,ymax:6.5});
-  const slantC='#9aa9b8';
-  function draw(){
-    const k=$('cs_sel').value;p.clear();p.grid();
-    // double cone (slope 1.25)
-    const s=1.25;
-    p.seg(0,0,4,5,slantC,2);p.seg(0,0,-4,5,slantC,2);
-    p.seg(0,0,4,-5,slantC,2);p.seg(0,0,-4,-5,slantC,2);
-    p.ellipse(0,5,4,0.9,slantC,1.5);p.ellipse(0,-5,4,0.9,slantC,1.5);
-    let slope,yint,name,col,desc;
-    if(k==='circle'){slope=0;yint=2.6;name='Circle';col='#2563eb';desc='plane perpendicular to the axis';}
-    else if(k==='ellipse'){slope=0.5;yint=2.2;name='Ellipse';col='#0d9488';desc='plane tilted, but less than the slant';}
-    else if(k==='parabola'){slope=s;yint=1.0;name='Parabola';col='#7c3aed';desc='plane parallel to a slant edge';}
-    else {slope=3;yint=0.2;name='Hyperbola';col='#ea580c';desc='plane steeper than the slant (cuts both cones)';}
-    p.line(slope,yint,col,3.5);
-    p.label(-7.5,6,name,col,'700 16px system-ui');
-    $('cs_out').innerHTML='<span class="statechip" style="background:'+col+'">'+name+'</span> &mdash; '+desc;
+  const cv=$('cs_cv'), ctx=cv.getContext('2d');
+  const Hc=4, k=0.8, slant=1/k;            // cone half-height, radius/height, slant slope (=1.25)
+  const bInt=1.4;                           // plane intercept z = a*x + b
+  if(cv._yaw===undefined){
+    cv._yaw=0.65; cv._pitch=1.02; cv.style.cursor='grab';
+    cv.onmousedown=e=>{cv._drag=1;cv._lx=e.clientX;cv._ly=e.clientY;cv.style.cursor='grabbing';};
+    window.addEventListener('mousemove',e=>{ if(!cv._drag)return;
+      cv._yaw+=(e.clientX-cv._lx)*0.01;
+      cv._pitch=Math.max(0.25,Math.min(1.45,cv._pitch+(e.clientY-cv._ly)*0.01));
+      cv._lx=e.clientX;cv._ly=e.clientY; if(cv._redraw)cv._redraw(); });
+    window.addEventListener('mouseup',()=>{cv._drag=0;cv.style.cursor='grab';});
   }
-  $('cs_sel').onchange=draw;draw();
+  function classify(a){
+    if(a<0.04) return {key:'circle',name:'Circle',col:'#2563eb',desc:'plane perpendicular to the axis'};
+    if(a<slant-0.06) return {key:'ellipse',name:'Ellipse',col:'#0d9488',desc:'plane tilted, but less than the slant'};
+    if(a<=slant+0.06) return {key:'parabola',name:'Parabola',col:'#7c3aed',desc:'plane parallel to a slant edge'};
+    return {key:'hyperbola',name:'Hyperbola',col:'#ea580c',desc:'plane steeper than the slant — cuts both cones'};
+  }
+  const preset={circle:0,ellipse:0.6,parabola:slant,hyperbola:2.4};
+
+  function draw(){
+    const a=+$('cs_tilts').value;
+    $('cs_tilt').textContent=a.toFixed(2);
+    const info=classify(a);
+    const r=cv.parentElement.getBoundingClientRect();
+    const W=Math.max(60,Math.floor(r.width)),H=Math.max(60,Math.floor(r.height));
+    cv.width=W; cv.height=H; ctx.clearRect(0,0,W,H);
+    const ca=Math.cos(cv._yaw),sa=Math.sin(cv._yaw),cb=Math.cos(cv._pitch),sb=Math.sin(cv._pitch);
+    const SC=Math.min(W,H)/10.2, cx=W/2, cy=H/2;
+    function P(x,y,z){const xr=x*ca-y*sa,yr=x*sa+y*ca;
+      const up=yr*sb+z*cb, dep=yr*cb-z*sb; return {x:cx+SC*xr, y:cy-SC*up, d:dep};}
+    function poly(pts,col,wd){ctx.strokeStyle=col;ctx.lineWidth=wd;ctx.beginPath();
+      pts.forEach((p,i)=>{i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);});ctx.stroke();}
+
+    // --- cone axis (dashed) ---
+    ctx.save();ctx.setLineDash([5,5]);
+    poly([P(0,0,-Hc-0.5),P(0,0,Hc+0.5)],'rgba(120,130,145,.6)',1.2);ctx.restore();
+
+    // --- generator lines (apex to both rims) ---
+    for(let n=0;n<24;n++){const ph=n/24*2*Math.PI,cphi=Math.cos(ph),sphi=Math.sin(ph);
+      const top=P(k*Hc*cphi,k*Hc*sphi,Hc),ap=P(0,0,0),bot=P(k*Hc*cphi,k*Hc*sphi,-Hc);
+      const back=(top.d+bot.d)/2 > 0;          // simple front/back depth cue
+      poly([top,ap,bot], back?'rgba(150,163,178,.45)':'rgba(120,133,150,.9)', 1);
+    }
+    // --- rings at several heights ---
+    [-4,-3,-2,-1,1,2,3,4].forEach(zz=>{
+      const R=k*Math.abs(zz),pts=[];for(let n=0;n<=48;n++){const ph=n/48*2*Math.PI;pts.push(P(R*Math.cos(ph),R*Math.sin(ph),zz));}
+      const back=pts.reduce((s,p)=>s+p.d,0)/pts.length>0;
+      poly(pts, back?'rgba(150,163,178,.5)':'rgba(110,124,142,.95)', 1.2);
+    });
+
+    // --- cutting plane (translucent quad) z = a*x + b ---
+    const Xe=4.2,Ye=3.6;
+    const corners=[[-Xe,-Ye],[Xe,-Ye],[Xe,Ye],[-Xe,Ye]].map(c=>P(c[0],c[1],a*c[0]+bInt));
+    ctx.beginPath();ctx.moveTo(corners[0].x,corners[0].y);for(let i=1;i<4;i++)ctx.lineTo(corners[i].x,corners[i].y);ctx.closePath();
+    ctx.fillStyle=info.col+'2e';   // ~18% alpha
+    ctx.fill();ctx.strokeStyle=info.col;ctx.lineWidth=1.5;ctx.stroke();
+
+    // --- intersection conic: solve x^2+y^2=(k z)^2 with z=a x + b ---
+    function branch(sign){
+      const pts=[];let started=false;
+      for(let x=-5;x<=5;x+=0.02){
+        const z=a*x+bInt; if(Math.abs(z)>Hc){started=false;continue;}
+        const val=k*k*z*z - x*x;
+        if(val<0){started=false;continue;}
+        const y=sign*Math.sqrt(val);
+        const p=P(x,y,z);
+        if(!started){ctx.moveTo(p.x,p.y);started=true;}else ctx.lineTo(p.x,p.y);
+      }
+    }
+    // soft halo then bold curve
+    ctx.lineCap='round';
+    ctx.strokeStyle=info.col+'55';ctx.lineWidth=8;ctx.beginPath();branch(1);branch(-1);ctx.stroke();
+    ctx.strokeStyle=info.col;ctx.lineWidth=3.5;ctx.beginPath();branch(1);branch(-1);ctx.stroke();
+    ctx.lineCap='butt';
+
+    // --- name label ---
+    ctx.fillStyle=info.col;ctx.font='700 17px "Kalam",system-ui';ctx.textAlign='left';
+    ctx.fillText(info.name,14,26);
+
+    // keep the dropdown in sync with the slider, update chip
+    if($('cs_sel').value!==info.key) $('cs_sel').value=info.key;
+    $('cs_out').innerHTML='<span class="statechip" style="background:'+info.col+'">'+info.name+
+      '</span> &mdash; '+info.desc;
+  }
+  cv._redraw=draw;
+  $('cs_sel').onchange=function(){ $('cs_tilts').value=preset[$('cs_sel').value]; draw(); };
+  $('cs_tilts').oninput=draw;
+  draw();
 };
 
 VIZ.fourConics=function(){
@@ -1439,10 +1510,10 @@ VIZ.fourConics=function(){
     const k=$('fc_sel').value;p.clear();p.grid();let eq,e,col;
     if(k==='circle'){col='#2563eb';p.ellipse(0,0,4,4,col,3,'rgba(37,99,235,.07)');p.point(0,0,col,'C');eq='x^2+y^2=16';e='e=0';}
     else if(k==='ellipse'){col='#0d9488';p.ellipse(0,0,6,3.5,col,3,'rgba(13,148,136,.07)');p.point(0,0,col,'C');
-      const c=Math.sqrt(6*6-3.5*3.5);p.point(c,0,'#dc2626','F₂',8,14);p.point(-c,0,'#dc2626','F₁',-26,14);eq='\\dfrac{x^2}{36}+\\dfrac{y^2}{12.25}=1';e='0<e<1';}
+      const c=Math.sqrt(6*6-3.5*3.5);p.point(c,0,'#dc2626','F₂',8,14);p.point(-c,0,'#dc2626','F₁',-26,14);eq='\\dfrac{x^2}{36}+\\dfrac{y^2}{12.25}=1';e='0&lt;e&lt;1';}
     else if(k==='parabola'){col='#7c3aed';p.param(t=>[t*t/4,t],-5,5,80,col,3);p.point(1,0,'#dc2626','F',8,14);p.vline(-1,'#0d9488',2,[6,4]);p.point(0,0,col,'V',-10,16);eq='y^2=4x';e='e=1';}
     else{col='#ea580c';p.param(t=>[3*Math.cosh(t),4*Math.sinh(t)],-2,2,80,col,3);p.param(t=>[-3*Math.cosh(t),4*Math.sinh(t)],-2,2,80,col,3);
-      const c=Math.sqrt(9+16);p.point(c,0,'#dc2626','F₂',8,14);p.point(-c,0,'#dc2626','F₁',-26,14);eq='\\dfrac{x^2}{9}-\\dfrac{y^2}{16}=1';e='e>1';}
+      const c=Math.sqrt(9+16);p.point(c,0,'#dc2626','F₂',8,14);p.point(-c,0,'#dc2626','F₁',-26,14);eq='\\dfrac{x^2}{9}-\\dfrac{y^2}{16}=1';e='e&gt;1';}
     km($('fc_eq'),eq);$('fc_e').innerHTML='<span class="statechip" style="background:'+col+'">'+e+'</span>';
   }
   $('fc_sel').onchange=draw;draw();
@@ -1463,7 +1534,7 @@ VIZ.focusDirectrix=function(){
     const PF=Math.hypot(px-Fx,py),PM=Math.abs(px-dirx);
     const e=PM>0?PF/PM:0;
     km($('fd_out'),'PF='+fmt(PF)+',\\ PM='+fmt(PM)+',\\ e=\\dfrac{PF}{PM}='+fmt(e));
-    let t=Math.abs(e-1)<.06?['e≈1 → parabola','#7c3aed']:e<1?['e<1 → ellipse side','#0d9488']:['e>1 → hyperbola side','#ea580c'];
+    let t=Math.abs(e-1)<.06?['e≈1 → parabola','#7c3aed']:e<1?['e&lt;1 → ellipse side','#0d9488']:['e&gt;1 → hyperbola side','#ea580c'];
     $('fd_type').innerHTML='<span class="statechip" style="background:'+t[1]+'">'+t[0]+'</span>';
   }
   $('fd_pxs').oninput=draw;$('fd_pys').oninput=draw;draw();
@@ -1515,8 +1586,8 @@ VIZ.compareConics=function(){
     p.param(t=>[t*t/4,t],-5,5,70,k==='parabola'?'#7c3aed':faint,k==='parabola'?3.5:1.5);
     p.param(t=>[3*Math.cosh(t),4*Math.sinh(t)],-2,2,60,k==='hyperbola'?'#ea580c':faint,k==='hyperbola'?3.5:1.5);
     p.param(t=>[-3*Math.cosh(t),4*Math.sinh(t)],-2,2,60,k==='hyperbola'?'#ea580c':faint,k==='hyperbola'?3.5:1.5);
-    const info={circle:['Circle','e = 0','#2563eb'],ellipse:['Ellipse','0 < e < 1','#0d9488'],
-      parabola:['Parabola','e = 1','#7c3aed'],hyperbola:['Hyperbola','e > 1','#ea580c']}[k];
+    const info={circle:['Circle','e = 0','#2563eb'],ellipse:['Ellipse','0 &lt; e &lt; 1','#0d9488'],
+      parabola:['Parabola','e = 1','#7c3aed'],hyperbola:['Hyperbola','e &gt; 1','#ea580c']}[k];
     $('co_out').innerHTML='<span class="statechip" style="background:'+info[2]+'">'+info[0]+' · '+info[1]+'</span>';
   }
   $('co_sel').onchange=draw;draw();
