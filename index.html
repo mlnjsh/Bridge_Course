@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bridge Course — Interactive Math for Data Science</title>
+<style>
+  :root {
+    --page:      #16181d;
+    --surface:   rgba(255,255,255,0.045);
+    --surface-2: rgba(255,255,255,0.07);
+    --ink:       #efece4;
+    --ink-2:     #a8a698;
+    --muted:     #837f70;
+    --hairline:  rgba(255,255,255,0.09);
+    --border:    rgba(201,164,92,0.26);
+    --terra:     #c9a45c;
+    --crimson:   #a34d4d;
+    --sage:      #8fc9a2;
+    --card-shadow: 0 1px 2px rgba(0,0,0,0.45), 0 8px 22px rgba(0,0,0,0.35);
+    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(ellipse 90% 70% at 50% 20%, #1d2027 0%, #16181d 72%) fixed var(--page);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: clamp(24px, 5vw, 72px) clamp(18px, 5vw, 40px) 80px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  header { max-width: 760px; margin-bottom: 8px; }
+  .kicker {
+    font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--terra); font-weight: 600;
+  }
+  .kicker::after { content: ""; display: block; width: 44px; height: 2px; background: var(--terra); opacity: 0.5; margin-top: 12px; }
+  h1 {
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(32px, 5.5vw, 52px); line-height: 1.1; margin: 22px 0 16px;
+    background: linear-gradient(115deg, #f5f2e8 35%, #d9b36a 95%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lede { font-family: var(--serif); font-size: clamp(16px, 2.4vw, 19px); color: var(--ink-2); max-width: 720px; }
+  .lede code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.86em; color: var(--terra); background: rgba(0,0,0,0.28); padding: 1px 6px; border-radius: 5px; }
+
+  section { margin-top: clamp(40px, 6vw, 64px); }
+  h2 {
+    font-family: var(--serif); font-weight: 600; font-size: clamp(20px, 3vw, 26px);
+    color: var(--ink); margin-bottom: 4px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  h2 .count { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: 0.04em; }
+  .section-note { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); }
+
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 14px; padding: 20px 20px 18px;
+    box-shadow: var(--card-shadow);
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    position: relative; overflow: hidden;
+  }
+  a.card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--accent, var(--terra)); opacity: 0.7;
+  }
+  a.card:hover { transform: translateY(-3px); border-color: var(--border); background: var(--surface-2); }
+  a.card:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+
+  .card .tag { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent, var(--terra)); font-weight: 600; }
+  .card h3 { font-family: var(--serif); font-weight: 600; font-size: 19px; margin: 9px 0 6px; color: var(--ink); line-height: 1.25; }
+  .card p { font-size: 13.5px; color: var(--ink-2); }
+  .card .sub { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .card .sub a { font-size: 12px; color: var(--muted); text-decoration: none; padding: 3px 9px; border: 1px solid var(--hairline); border-radius: 999px; transition: color .15s, border-color .15s; }
+  .card .sub a:hover { color: var(--ink); border-color: var(--border); }
+
+  .lectures a.card { --accent: var(--terra); }
+  .labs a.card { --accent: var(--sage); }
+  .apps a.card { --accent: var(--crimson); }
+
+  footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--hairline); color: var(--muted); font-size: 13px; }
+  footer a { color: var(--ink-2); text-decoration: none; }
+  footer a:hover { color: var(--terra); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">BITS Pilani · Bridge Course</span>
+    <h1>Interactive Math for Data&nbsp;Science</h1>
+    <p class="lede">A collection of self-contained, interactive lessons and mini-apps bridging into the mathematical foundations of data science. Every page runs on its own — no install, no setup. Pick a topic below.</p>
+  </header>
+
+  <section class="lectures">
+    <h2>Live Lectures <span class="count">6 lessons</span></h2>
+    <p class="section-note">Interactive lecture decks, in course order.</p>
+    <div class="grid">
+      <a class="card" href="Live_Lecture_4.html">
+        <span class="tag">Lecture 4</span>
+        <h3>Coordinate Geometry</h3>
+        <p>Points, lines and the coordinate plane.</p>
+      </a>
+      <a class="card" href="Live_Week_5_Conic_Sections.html">
+        <span class="tag">Week 5</span>
+        <h3>Conic Sections</h3>
+        <p>Circles, parabolas, ellipses and hyperbolas.</p>
+      </a>
+      <a class="card" href="Live_Week_6_Progressions.html">
+        <span class="tag">Week 6</span>
+        <h3>Progressions</h3>
+        <p>Arithmetic and geometric sequences and series.</p>
+      </a>
+      <a class="card" href="Live_Lecture_8_limits.html">
+        <span class="tag">Module 4 · Lecture 8</span>
+        <h3>Limits</h3>
+        <p>The idea of a limit, approaching a value.</p>
+      </a>
+      <a class="card" href="Live_Lecture_9_Math_Foundations.html">
+        <span class="tag">Lecture 9</span>
+        <h3>Mathematical Foundations</h3>
+        <p>Core foundations for data science.</p>
+      </a>
+      <a class="card" href="Live_Lecture_10_Differentiation.html">
+        <span class="tag">Lecture 10</span>
+        <h3>Differentiation</h3>
+        <p>Derivatives, rates of change and slopes.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="labs">
+    <h2>Calculus &amp; Plotting Labs <span class="count">4 labs</span></h2>
+    <p class="section-note">Hands-on labs that build intuition from points to functions to optimisation.</p>
+    <div class="grid">
+      <a class="card" href="plot-points-curve.html">
+        <span class="tag">Plotting</span>
+        <h3>From Points to a Curve</h3>
+        <p>Plotting <code style="font-family:ui-monospace,monospace;font-size:.9em">y = f(x)</code> point by point.</p>
+      </a>
+      <a class="card" href="plot-surface-3d.html">
+        <span class="tag">Plotting · 3D</span>
+        <h3>From Points to a Surface</h3>
+        <p>Plotting <code style="font-family:ui-monospace,monospace;font-size:.9em">z = f(x, y)</code> in three dimensions.</p>
+      </a>
+      <a class="card" href="Gradient_Descent_Fitting_Plane.html">
+        <span class="tag">Optimisation</span>
+        <h3>Gradient Descent — Fitting a Plane</h3>
+        <p>Watch gradient descent fit a plane to data.</p>
+      </a>
+      <a class="card" href="Part-I-Calculus-Lab-Oxford-Slate.html">
+        <span class="tag">Lab · Part I</span>
+        <h3>Calculus to Gradient Descent</h3>
+        <p>An interactive lab from calculus to optimisation.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="apps">
+    <h2>Apps <span class="count">2 apps</span></h2>
+    <p class="section-note">Multi-page interactive decks with their own navigation.</p>
+    <div class="grid">
+      <a class="card" href="StraightLinesApp/index.html">
+        <span class="tag">Coordinate Geometry</span>
+        <h3>Straight Lines &amp; Circles</h3>
+        <p>A guided deck covering lines and circles.</p>
+        <div class="sub">
+          <a href="StraightLinesApp/lines.html">Lines</a>
+          <a href="StraightLinesApp/circles.html">Circles</a>
+          <a href="StraightLinesApp/combined.html">Combined</a>
+        </div>
+      </a>
+      <a class="card" href="ConicSectionsApp/conics.html">
+        <span class="tag">Conic Sections</span>
+        <h3>Conic Sections Explorer</h3>
+        <p>An interactive course on the conics.</p>
+        <div class="sub">
+          <a href="ConicSectionsApp/conics.html">Explorer</a>
+          <a href="ConicSectionsApp/Conic_Sections_Course.html">Full course</a>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    Bridge Course · Interactive math for data science.
+    Source on <a href="https://github.com/mlnjsh/Bridge_Course">GitHub</a>.
+  </footer>
+</div>
+</body>
+</html>
